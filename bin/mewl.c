@@ -1112,6 +1112,13 @@ fail:
  * for Big5 takes 88 40 of Big5-HKSCS for private use, but is not opened
  * as BIG5-HKSCS, since the two map 0xC6A1-0xC8FE differently in glibc
  * and GNU libiconv.
+ * GB2312 and CN-GB are opened as GB18030, which extends GB2312, since
+ * the converter of macOS for GB2312 takes a trailing byte 0x40-0x7E of
+ * GBK for 0xC0-0xFE (B0 40 for B0 C0) and succeeds with another
+ * character.  Mew decodes them as GBK, whose characters GB18030 gives
+ * the same; GBK is not used, since that of glibc takes the byte 0x80
+ * for the euro sign but that of GNU libiconv does not.  Both map A1 A4
+ * to U+00B7 and A1 AA to U+2014, where GB2312 gives U+30FB and U+2015.
  *
  * The NEC and IBM extensions in ISO-2022-JP and EUC-JP, such as the
  * circled digits, are known to CP50221 and EUC-JP-MS, but glibc has no
@@ -1134,7 +1141,8 @@ private struct {
 	{ "iso-2022-jp",	NULL,		"CP50221",	NO	},
 	{ "shift_jis",		NULL,		"CP932",	NO	},
 	{ "euc-jp",		NULL,		"EUC-JP-MS",	NO	},
-	{ "gb2312",		NULL,		"GB18030",	NO	},
+	{ "gb2312",		"GB18030",	NULL,		NO	},
+	{ "cn-gb",		"GB18030",	NULL,		NO	},
 	{ "big5",		NULL,		"BIG5-HKSCS",	NO	}
 };
 
