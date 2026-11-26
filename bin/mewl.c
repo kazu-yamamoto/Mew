@@ -62,7 +62,7 @@ private char version_message[] = "version 7.1 20261120 Mew developing team";
 #endif /* HAVE_FORK */
 
 /****************************************************************
- * 
+ *
  * Macro, structure, and tables
  *
  */
@@ -115,7 +115,8 @@ enum sjis {
 };
 #endif
 
-private char Buf_header[MAX_HEADER + 2]; /* + 1 for an appended LF, + 1 for a NUL */
+/* + 1 for an appended LF, + 1 for a NUL */
+private char Buf_header[MAX_HEADER + 2];
 private char Buf_filenm[MAX_FILE_NAME_LEN];
 private char Buf_filenm2[MAX_FILE_NAME_LEN];
 private char *Mail_home;
@@ -210,7 +211,7 @@ private int  iconv_to_utf8_lenient(const char *, const char *, size_t,
 private int  b64_pton(const char *, unsigned char *, size_t);
 
 /****************************************************************
- * 
+ *
  * options and usages
  *
  */
@@ -240,7 +241,7 @@ help_message[] = {
 	" -v            Display the version.",
 	" -x  <suffix>  Use this suffix.",
 	"",
-	"<range> = N | [start]-[end] | last:N", 
+	"<range> = N | [start]-[end] | last:N",
 	"<pattern> = 'key=val' | 'key!=val' | '!<pattern>' | '(<pattern>)' ",
 	"          | '<pattern>&<pattern>' ",
 	"          | '<pattern>|<pattern>' ",
@@ -249,7 +250,7 @@ help_message[] = {
 	"Default is mdir = ~/Mail,",
 	"length = 5, folder = +inbox, range = 0, bodylen = 20",
 	"field = Subject:,Date:,From:,To:,Cc:,Content-Type:,Content-Transfer-Encoding:,X-Mew-UIDL:,Message-ID:,In-Reply-To:,References:,X-Mew-Ref:",
-	NULL
+	NULL,
 };
 
 private void
@@ -268,7 +269,7 @@ version(const char *progname) {
 }
 
 /****************************************************************
- * 
+ *
  * folder function
  *
  */
@@ -355,7 +356,7 @@ ch_folder(char *folder) {
 }
 
 /****************************************************************
- * 
+ *
  * header sub functions
  *
  */
@@ -451,7 +452,7 @@ read_header(FILE *fp) {
 }
 
 /****************************************************************
- * 
+ *
  * print sub-functions
  *
  */
@@ -556,7 +557,7 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 			p = nextfield(p, limp, &end, NULL, NO);
 
 		if (p == NULL) break; /* for */
-		
+
 		if (*p == LF) {
                         /* header ends */
 			p++;
@@ -603,7 +604,7 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 }
 
 /****************************************************************
- * 
+ *
  * String search
  *
  */
@@ -621,7 +622,7 @@ private char *
 mystrcasechr(char *s, int c) {
 	int lc = tolower((unsigned char)c);
 	int uc = toupper((unsigned char)c);
-	
+
 	do {
 		if ((unsigned char)*s == lc || (unsigned char)*s == uc)
 			return s;
@@ -753,7 +754,7 @@ search_string(char *key, char *value, int case_sensitive) {
 		*end = tmp;
 		return found;
 	}
-		
+
 	for (;;) {
 		if (field_is(key, len, p, limp)) {
 			dec = NULL;
@@ -762,7 +763,8 @@ search_string(char *key, char *value, int case_sensitive) {
 			if (end != NULL)
 				end--;		/* end == LF */
 			else if (p == NULL)
-				end = limp - 1;	/* end == LF, see read_header() */
+				/* end == LF, see read_header() */
+				end = limp - 1;
 			else
 				end = p - 1;	/* end == LF */
 			tmp = *end;
@@ -845,15 +847,17 @@ append_unfolded(struct dbuf *d, const char *start, const char *end) {
 private char *
 decode_field(const char *str) {
 	struct dbuf ret;
-	const char *space = str;	/* the white space before a word */
-	const char *word, *word_end;	/* the word */
-	const char *inner, *inner_end;	/* the word without the "(" at
-					   its start and the ")" at its end */
+	/* the white space before a word */
+	const char *space = str;
+	/* the word */
+	const char *word, *word_end;
+	/* the word without the "(" at its start and the ")" at its end */
+	const char *inner, *inner_end;
 	const char *p;
-	int joinable = NO;	/* the previous word was decoded and has
-				   no ")" after it */
-	int adjacent;		/* the word is right after such a word and
-				   has no "(" at its start */
+	/* the previous word was decoded and has no ")" after it */
+	int joinable = NO;
+	/* the word is right after such a word and has no "(" at its start */
+	int adjacent;
 
 	ret.len = 0;
 	ret.siz = strlen(str) + 1;
@@ -961,6 +965,7 @@ decode_header(char *hdr, char *lim) {
 #define nitems(x)	(sizeof((x)) / sizeof((x)[0]))
 #endif
 
+/* clang-format off */
 #define IS_XDIGIT(c) (                  \
 	(('0' <= (c) && (c) <= '9')) || \
 	(('a' <= (c) && (c) <= 'f')) || \
@@ -969,6 +974,7 @@ decode_header(char *hdr, char *lim) {
 	(('0' <= (c) && (c) <= '9'))? (c) - '0' :      \
 	(('a' <= (c) && (c) <= 'f'))? (c) - 'a' + 10 : \
 	(('A' <= (c) && (c) <= 'F'))? (c) - 'A' + 10 : -1)
+/* clang-format on */
 
 /* Decode the word of "size" bytes at "str" if it is an encoded-word. */
 private int
@@ -1147,7 +1153,7 @@ private struct {
 	{ "euc-jp",		NULL,		"EUC-JP-MS",	NO	},
 	{ "gb2312",		"GB18030",	NULL,		NO	},
 	{ "cn-gb",		"GB18030",	NULL,		NO	},
-	{ "big5",		NULL,		"BIG5-HKSCS",	NO	}
+	{ "big5",		NULL,		"BIG5-HKSCS",	NO	},
 };
 
 /*
@@ -1454,7 +1460,7 @@ iconv_flush(iconv_t ic, struct dbuf *out) {
 private int
 holds_letter(const char *cs) {
 	const char *names[] = {
-		"CP1255", "windows-1255", "MS-HEBR", "CP1258", "windows-1258"
+		"CP1255", "windows-1255", "MS-HEBR", "CP1258", "windows-1258",
 	};
 	size_t i;
 
@@ -1591,7 +1597,7 @@ b64_pton(const char *src, unsigned char *dst, size_t dstsiz) {
 }
 
 /****************************************************************
- * 
+ *
  * print functions
  *
  */
@@ -1659,7 +1665,7 @@ print_for_pick(FILE *fp, char *fname, char *fld) {
 }
 
 /****************************************************************
- * 
+ *
  * scan functions
  *
  */
@@ -1720,7 +1726,8 @@ str_to_uint(const char *s) {
 	unsigned long v;
 	const char *p = s;
 
-	while (isspace((unsigned char)*p)) p++;	/* as strtoul() skips */
+	while (isspace((unsigned char)*p)) /* as strtoul() skips */
+		p++;
 	if (*p == '-')
 		warn_exit("negative number: %s", s);
 	errno = 0;
@@ -1822,7 +1829,7 @@ scan_getfile(char **filename, char **foldername) {
 	}
 
 	*foldername = Folders[j - 1].folder;
-					    
+
 	while (i < Scan_ctx_messages) {
 		snprintf(Buf_filenm, sizeof(Buf_filenm), "%u", *(Scan_ctx_buf + i));
 		snprintf(Buf_filenm2, sizeof(Buf_filenm2), "%u%s", *(Scan_ctx_buf + i), Suffix);
@@ -1848,7 +1855,7 @@ scan_getfile(char **filename, char **foldername) {
 }
 
 /****************************************************************
- * 
+ *
  * exec functions
  *
  */
@@ -1858,7 +1865,8 @@ private int Exec_pid = 0; /* pid of the -e child, 0 if none */
 private char *Argvec[MAX_ARGC];
 
 private void
-exec_init(unsigned int num) { /* num == 0 */
+exec_init(unsigned int num) /* num == 0 */
+{
 	int childpid;
 	int pipes[2];
 
@@ -1876,7 +1884,7 @@ exec_init(unsigned int num) { /* num == 0 */
 		int i = 0;
 		int lim = MAX_ARGC - 2;
 		char *p;
-	
+
 		if (dup2(pipes[WRITE], WRITE) < 0) {
 			warning("can't redirect pipe.");
 			_exit(EXIT_FAILURE);
@@ -1897,7 +1905,7 @@ exec_init(unsigned int num) { /* num == 0 */
 		}
 		Argvec[i++] = Current_folder;
 		Argvec[i++] = NULL;
-		
+
 		execvp(Exec_cmd, Argvec);
 		/* _exit(): exit() would flush stdio buffers inherited from
 		   the parent and run its atexit handlers in the child. */
@@ -1933,7 +1941,8 @@ exec_wait(void) {
 }
 #else  /* HAVE_FORK */
 private void
-exec_init(unsigned int num) { /* num == 0 */
+exec_init(unsigned int num) /* num == 0 */
+{
 	(void)num;	/* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
@@ -2005,13 +2014,14 @@ exec_getfile(char **filename, char **foldername) {
 }
 
 /****************************************************************
- * 
+ *
  * stdin functions
  *
  */
 
 private void
-stdin_init(unsigned int num) { /* num == 0 */
+stdin_init(unsigned int num) /* num == 0 */
+{
 	(void)num;	/* a func_init, as scan_init() */
 	if (strcmp(Input_file, STDINFILE) != 0)
 		if (freopen(Input_file, FDREAD, stdin) == NULL)
@@ -2024,7 +2034,7 @@ stdin_init(unsigned int num) { /* num == 0 */
 }
 
 /****************************************************************
- * 
+ *
  * parser for folder and range
  *
  */
@@ -2062,7 +2072,7 @@ set_fld_rng(struct fld_rng *fr, char *arg1, char *arg2) {
 }
 
 /****************************************************************
- * 
+ *
  * main
  *
  */
@@ -2198,7 +2208,7 @@ main(int argc, char **argv) {
 	if (Suffix == NULL) STRDUP(Suffix, SUFFIX);
 	Suffix_len = strlen(Suffix);
 
-	if (sflag == 0) 
+	if (sflag == 0)
 		switch (rest) { /* lim == 0 */
 		case 0:
 			set_fld_rng(&Folders[lim++], NULL, NULL);
@@ -2230,7 +2240,7 @@ main(int argc, char **argv) {
 
 	init_fields(fields); /* lengthy sometime */
 	free(fields);	/* init_fields() copies the fields */
-	
+
 	if (pattern != NULL) {
 		pattern_init(pattern);
 		func_print = print_for_pick;
@@ -2239,7 +2249,7 @@ main(int argc, char **argv) {
 		func_print = print_for_sort;
 	else
 		func_print = print_for_scan;
-		
+
 	if (dup2(READ, SYNC) < 0)
 		warn_exit("can't duplicate stdin.");
 #ifdef FD_CLOEXEC
@@ -2268,14 +2278,14 @@ main(int argc, char **argv) {
 	exit(exec_wait() ? EXIT_FAILURE : EXIT_SUCCESS);
 }
 
-/* 
+/*
  * Copyright (C) 2000-2005 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -2284,7 +2294,7 @@ main(int argc, char **argv) {
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR

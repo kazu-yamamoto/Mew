@@ -183,7 +183,7 @@ error(const char *fmt, ...)
 }
 
 /****************************************************************
- * 
+ *
  * options and usages
  *
  */
@@ -219,7 +219,7 @@ help_message[] = {
 	"    -p <fmode>    Specify file permission. (for mbox)",
 	"    -o            Use the suffix when creating messages.",
 	"    -x <suffix>   Use this suffix.",
-	NULL
+	NULL,
 };
 
 private void
@@ -273,7 +273,7 @@ mbox_path_list[] = {
 	"/var/mail/",
 	"/var/spool/mail/",
 	"/usr/spool/mail/",
-	NULL
+	NULL,
 };
 
 private void
@@ -565,7 +565,7 @@ new_inbox_file(int seq, char inboxfile[])
 
 /* *WARNING* inboxfile requires PATH_MAX bytes */
 private FILE *
-open_new_inbox_file(int *seq, char inboxfile[]) 
+open_new_inbox_file(int *seq, char inboxfile[])
 {
 	char num[PATH_MAX];
 	int flag = O_EXCL | O_CREAT | O_WRONLY;
@@ -1115,14 +1115,14 @@ main(int argc, char **argv)
 	return EXIT_SUCCESS;
 }
 
-/* 
+/*
  * Copyright (C) 2001-2005 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -1131,7 +1131,7 @@ main(int argc, char **argv)
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR

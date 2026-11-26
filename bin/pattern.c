@@ -14,7 +14,7 @@
 #include <string.h>
 
 /****************************************************************
- * 
+ *
  * Structures
  *
  */
@@ -63,7 +63,7 @@ private struct pat *parse_pattern(char *);
 private int eval_exp(struct pat *);
 
 /****************************************************************
- * 
+ *
  * Utilities for lexical analyzer
  *
  */
@@ -86,7 +86,7 @@ Getc() {
 		/* Return the byte as 0..255 so that 0xFF cannot be
 		   mistaken for EOF (-1) on a signed-char platform. */
 		return (unsigned char)Pvec[Ppos++];
-	else 
+	else
 		return EOF;
 	/* Getc() is to be called even after Getc() returned EOF. */
 }
@@ -100,7 +100,7 @@ Ungetc() {
 }
 
 /****************************************************************
- * 
+ *
  * Lexical analyzer
  *
  */
@@ -127,7 +127,7 @@ token(char **ret) {
 	int c;
 	int type = P_NUL, i = 0, quoted = NO;
 	*ret = NULL;
-	
+
 	while ((c = Getc()) != EOF) {
 		switch (c) {
 		case SP:
@@ -209,8 +209,9 @@ token(char **ret) {
 					type = P_CNE;
 				} else {
 					type = P_NEQ;
+					/* nothing consumed at EOF */
 					if (c != EOF)
-						Ungetc(); /* nothing consumed at EOF */
+						Ungetc();
 				}
 				break;
 			} else {
@@ -251,7 +252,7 @@ token(char **ret) {
 }
 
 /****************************************************************
- * 
+ *
  * Utilities for parser
  *
  */
@@ -259,19 +260,19 @@ token(char **ret) {
 private struct pat *
 get_pat() {
 	struct pat *p;
-	MALLOC(p, sizeof(struct pat)); 
+	MALLOC(p, sizeof(struct pat));
 	memset(p, 0, sizeof(struct pat));
 	return p;
 }
 
 /****************************************************************
- * 
+ *
  * Parser
  *
  */
 
 /*
- * Both key = val and key != val is the most strong. 
+ * Both key = val and key != val is the most strong.
  * This function assumes to be called just once as pre-process
  * before exp_exp().
  *
@@ -420,7 +421,7 @@ exp_not(struct pat *top) {
  *                v
  *               P_ANDb P_EXP2 P_EXP3
  */
- 
+
 private struct pat *
 exp_lao(struct pat *top, enum ptype lao) {
 	struct pat *p = top, *q, *r, *n;
@@ -481,7 +482,7 @@ exp_exp(struct pat *top) {
 }
 
 /****************************************************************
- * 
+ *
  * Starter of the parser
  *
  */
@@ -518,7 +519,7 @@ parse_pattern(char *pattern) {
 }
 
 /****************************************************************
- * 
+ *
  * Evaluator of an expression tree
  *
  */
@@ -575,7 +576,7 @@ eval_exp(struct pat *p) {
 }
 
 /****************************************************************
- * 
+ *
  * External interface
  *
  */
@@ -594,7 +595,7 @@ pattern_match() {
 
 #ifdef DEBUG
 /****************************************************************
- * 
+ *
  * Visualizing parsed pattern
  *
  */
@@ -662,14 +663,14 @@ main(int argc, char *argv[])
 }
 #endif /* DEBUG */
 
-/* 
+/*
  * Copyright (C) 2000-2005 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -678,7 +679,7 @@ main(int argc, char *argv[])
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR

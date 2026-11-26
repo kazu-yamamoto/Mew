@@ -98,7 +98,7 @@ help_message[] = {
 	" -e Encoding <infile>",
 	" -d Decoding <infile> instead of encoding",
 	"    Decoding is the default when called with the decoding",
-	"    program name.", 
+	"    program name.",
 	" -b MIME base64 en/decoding.",
 	" -q MIME quoted-printable en/decoding.",
 	" -g MIME gzip64 en/decoding(not yet specified in RFC).",
@@ -119,7 +119,7 @@ help_message[] = {
 	"Default is Encoding, Base64, Length = 70, Binary.",
 	"If <infile> is \"-\", it means the standard input.",
 	"If <outfile> is \"-\", it means the standard output.",
-	NULL
+	NULL,
 };
 
 private void
@@ -174,7 +174,7 @@ read_text(byte *p, unsigned int max)
 	while (p < lim) {
 		c = getchar();
     		if (cr_in == YES) {
-			cr_in = NO;	
+			cr_in = NO;
 			*p = LF;
 			switch (c) {
 			case EOF:
@@ -194,7 +194,7 @@ read_text(byte *p, unsigned int max)
 				return p - start;
 			case LF:
 				*p = CR;
-				cr_in = YES;				
+				cr_in = YES;
 				ungetc(c, stdin);
 				break;
 			case CR:
@@ -223,7 +223,7 @@ deflate_gzip(byte *p, unsigned int max)
 {
 	static int done = NO;
 	static int initialized = NO;
-	static int finalize = NO;	
+	static int finalize = NO;
 	static uLong crc = 0;
 	static uLong total = 0;
 	static z_stream z;
@@ -284,7 +284,7 @@ deflate_gzip(byte *p, unsigned int max)
 		if (err != Z_OK && err != Z_STREAM_END)
 			warn_exit("inflate error (%d).", err);
 
-		deflated = max - z.avail_out;		
+		deflated = max - z.avail_out;
 
 		if (old == z.avail_out)
 			break;
@@ -293,11 +293,11 @@ deflate_gzip(byte *p, unsigned int max)
 
  finalize:
 	done = YES;
-	
+
 	do {
 		err = deflate(&z, Z_FINISH);
 	} while (err != Z_STREAM_END);
-		
+
 	if (deflateEnd(&z) != Z_OK)
 		warn_exit("deflateEnd error.");
 
@@ -397,7 +397,7 @@ write_base64()
 			putchar(LF);
 			out = 0;
 		}
-		
+
 		while (size >= length) {
 			fwrite(p, sizeof(byte), length, stdout);
 			p += length;
@@ -411,7 +411,7 @@ write_base64()
 
 	if (out != 0) putchar(LF);
 }
-       
+
 private void
 base64_encode(int text, int length)
 {
@@ -482,6 +482,7 @@ xlate(const signed char *tbl, unsigned int size, int c)
  * than left to the default initializer, which would fill it with 0 --
  * the base64 digit for 'A'.
  */
+/* clang-format off */
 private signed char
 base256[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,ELF,OOB, OOB,ECR,OOB,OOB,
@@ -497,7 +498,7 @@ base256[256] = {
       /*      a   b   c    d   e   f   g    h   i   j   k    l   m   n   o */
 	OOB, 26, 27, 28,  29, 30, 31, 32,  33, 34, 35, 36,  37, 38, 39, 40,
       /*  p   q   r   s    t   u   v   w    x   y   z                      */
-	 41, 42, 43, 44,  45, 46, 47, 48,  49, 50, 51,OOB, OOB,OOB,OOB,OOB, 
+	 41, 42, 43, 44,  45, 46, 47, 48,  49, 50, 51,OOB, OOB,OOB,OOB,OOB,
       /*  0x80 to 0xff are not base64 characters                           */
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
@@ -508,6 +509,7 @@ base256[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 };
+/* clang-format on */
 
 private int
 read_base64(byte *p, unsigned int max)
@@ -690,7 +692,7 @@ inflate_gzip(byte *p, unsigned int max)
 		if (err != Z_OK && err != Z_STREAM_END)
 			warn_exit("inflate error (%d).", err);
 
-		inflated = max - z.avail_out;		
+		inflated = max - z.avail_out;
 
 		if (old == z.avail_out)
 			break;
@@ -712,16 +714,16 @@ private void
 write_text()
 {
 	int i, c, size, cr_out = NO;
-	
+
 	while ((size = (*D_ctx.d_func3)(d_buf3, sizeof(d_buf3))) != 0) {
 		for (i = 0; i < size; i++) {
 			c = d_buf3[i];
 			if (cr_out == YES) {
 				cr_out = NO;
 				switch (c) {
-				case LF : 
+				case LF :
 					break;
-				case CR : 
+				case CR :
 					putchar(LF);
 					cr_out = YES;
 					break;
@@ -731,9 +733,9 @@ write_text()
 				}
 				continue;
 			}
-		
+
 			switch (c) {
-			case CR : 
+			case CR :
 				putchar(LF);
 				cr_out = YES;
 				break;
@@ -854,9 +856,9 @@ quoted_printable_encode(int length)
 			Fromix++;
 		else
 			Fromix = 0;
-	
+
 		if (c == DOT && lfdot == LF)
-			lfdot = DOT; 
+			lfdot = DOT;
 		else
 			lfdot = NO;
 
@@ -875,6 +877,7 @@ quoted_printable_encode(int length)
  * The hex digits. Indexed by an octet like base256 above, so it covers
  * all 256 of them in spite of its name.
  */
+/* clang-format off */
 private signed char
 base128[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
@@ -895,6 +898,7 @@ base128[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 };
+/* clang-format on */
 
 private int
 puthexchar(int c1, int c2)
@@ -921,7 +925,7 @@ quoted_printable_decode()
 	int c1, c2, c3;
 
 	/* if an error occurs, print input sequence as it is, anyway, sigh */
-    
+
 	while((c1 = getchar()) != EOF) {
 	skipgetc:
 		if (c1 == EQ) {
@@ -1083,11 +1087,11 @@ main(int argc, char **argv)
 		case '8':
 			action = CHECK8;
 			break;
+		/* atoi() accepted negative numbers and
+		   overflowed; 0 or a bad number means
+		   the default as before. */
 		case 'l':
 			{
-				/* atoi() accepted negative numbers and
-				   overflowed; 0 or a bad number means
-				   the default as before. */
 				char *end;
 				long l = strtol(Optarg, &end, 10);
 				if (end == Optarg || *end != NUL ||
@@ -1204,14 +1208,14 @@ main(int argc, char **argv)
 	exit(EXIT_SUCCESS);
 }
 
-/* 
+/*
  * Copyright (C) 1994-2005 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -1220,7 +1224,7 @@ main(int argc, char **argv)
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
