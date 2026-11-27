@@ -29,16 +29,16 @@ private char version_message[] = "version 7.1 20261120 Mew developing team";
 #define DECODE_NAME "mewdecode"
 #define CAT_NAME    "mewcat"
 
-#define ENCODE   1
-#define DECODE   2
-#define CHECK8   8
+#define ENCODE 1
+#define DECODE 2
+#define CHECK8 8
 
 #define LINELEN 70
 
-#define BASE64	'b'
-#define QP     	'q'
-#define GZIP64	'z'
-#define UU	'u'
+#define BASE64 'b'
+#define QP     'q'
+#define GZIP64 'z'
+#define UU     'u'
 
 #define OOB -1
 #define EOP -2
@@ -56,27 +56,27 @@ typedef unsigned char byte;
 private void usage(const char *);
 private void help(const char *);
 private void version(const char *);
-private int  read_text(byte *, unsigned int);
-private int  read_binary(byte *, unsigned int);
+private int read_text(byte *, unsigned int);
+private int read_binary(byte *, unsigned int);
 #ifdef HAVE_LIBZ
-private int  deflate_gzip(byte *, unsigned int);
+private int deflate_gzip(byte *, unsigned int);
 #endif /* HAVE_LIBZ */
-private int  encode_base64(byte *, unsigned int);
+private int encode_base64(byte *, unsigned int);
 private void write_base64(void);
 private void base64_encode(int, int);
 private void gzip64_encode(int, int);
-private int  read_base64(byte *, unsigned int);
-private int  decode_base64(byte *, unsigned int);
+private int read_base64(byte *, unsigned int);
+private int decode_base64(byte *, unsigned int);
 #ifdef HAVE_LIBZ
-private int  inflate_gzip(byte *, unsigned int);
+private int inflate_gzip(byte *, unsigned int);
 #endif /* HAVE_LIBZ */
 private void write_text(void);
 private void write_binary(void);
 private void base64_decode(int);
 private void gzip64_decode(int);
 private void quoted_printable_encode(int);
-private int  xlate(const signed char *, unsigned int, int);
-private int  puthexchar(int, int);
+private int xlate(const signed char *, unsigned int, int);
+private int puthexchar(int, int);
 private void quoted_printable_decode(void);
 private void uu_decode(void);
 private void check_8bit(void);
@@ -90,11 +90,12 @@ private void check_8bit(void);
 private void
 usage(const char *progname)
 {
-	fprintf(stderr, "Usage: %s [-e|-d|-8] [-b|-q|-g|-u] [-l length] [-t] [infile [outfile]]\n", progname);
+	fprintf(stderr,
+	    "Usage: %s [-e|-d|-8] [-b|-q|-g|-u] [-l length] [-t] [infile [outfile]]\n",
+	    progname);
 }
 
-private const char *
-help_message[] = {
+private const char *help_message[] = {
 	" -e Encoding <infile>",
 	" -d Decoding <infile> instead of encoding",
 	"    Decoding is the default when called with the decoding",
@@ -130,7 +131,8 @@ help(const char *progname)
 	fprintf(stderr, "Help: %s\n\n", progname);
 	fprintf(stderr, " MIME encoder/decoder.\n\n");
 	usage(progname);
-	while (*p) fprintf(stderr, "%s\n", *p++);
+	while (*p)
+		fprintf(stderr, "%s\n", *p++);
 }
 
 private void
@@ -158,8 +160,8 @@ private byte e_buf1[BUFSIZ];
 private byte e_buf2[BUFSIZ];
 private byte e_buf3[BUFSIZ];
 
-private char
-base64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+private char base64[] =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 private int
 read_text(byte *p, unsigned int max)
@@ -169,11 +171,12 @@ read_text(byte *p, unsigned int max)
 	int c;
 	byte *start = p, *lim = p + max;
 
-	if (done) return 0;
+	if (done)
+		return 0;
 
 	while (p < lim) {
 		c = getchar();
-    		if (cr_in == YES) {
+		if (cr_in == YES) {
 			cr_in = NO;
 			*p = LF;
 			switch (c) {
@@ -231,7 +234,8 @@ deflate_gzip(byte *p, unsigned int max)
 	uInt old;
 	byte *q;
 
-	if (done == YES) return 0;
+	if (done == YES)
+		return 0;
 
 	if (initialized == NO) {
 		initialized = YES;
@@ -242,10 +246,10 @@ deflate_gzip(byte *p, unsigned int max)
 		z.opaque = (voidpf)0;
 		z.avail_in = 0;
 
-		err = deflateInit2(&z, Z_DEFAULT_COMPRESSION,
-				   Z_DEFLATED, -MAX_WBITS,
-				   8, Z_DEFAULT_STRATEGY);
-		if (err != Z_OK) warn_exit("deflateInit2 error.");
+		err = deflateInit2(&z, Z_DEFAULT_COMPRESSION, Z_DEFLATED,
+		    -MAX_WBITS, 8, Z_DEFAULT_STRATEGY);
+		if (err != Z_OK)
+			warn_exit("deflateInit2 error.");
 		*p++ = 0x1f;
 		*p++ = 0x8b;
 		*p++ = Z_DEFLATED;
@@ -262,17 +266,19 @@ deflate_gzip(byte *p, unsigned int max)
 	z.next_out = p;
 	z.avail_out = max;
 
-	if (finalize == YES) goto finalize;
+	if (finalize == YES)
+		goto finalize;
 
 	while (z.avail_out != 0) {
 		if (z.avail_in == 0) {
 			size = (*E_ctx.e_func1)(e_buf1, sizeof(e_buf1));
 			if (size == 0) {
 				finalize = YES;
-				if (deflated == 0) goto finalize;
+				if (deflated == 0)
+					goto finalize;
 				return deflated;
 			}
-			z.next_in  = e_buf1;
+			z.next_in = e_buf1;
 			z.avail_in = size;
 			total += size;
 			crc = crc32(crc, e_buf1, (uInt)size);
@@ -291,7 +297,7 @@ deflate_gzip(byte *p, unsigned int max)
 	}
 	return deflated;
 
- finalize:
+finalize:
 	done = YES;
 
 	do {
@@ -325,7 +331,8 @@ encode_base64(byte *p, unsigned int max)
 	unsigned int i, size, out = 0;
 	byte c1, c2, c3, *r, *lim = p + max;
 
-	if (done == YES) return 0;
+	if (done == YES)
+		return 0;
 
 	while (p + 4 < lim) {
 		if (avail < 3) {
@@ -353,7 +360,7 @@ encode_base64(byte *p, unsigned int max)
 					c2 = *q++;
 					*p++ = base64[c1 >> 2];
 					*p++ = base64[((c1 & 0x3) << 4) |
-						     ((c2 & 0xf0) >> 4)];
+					    ((c2 & 0xf0) >> 4)];
 					*p++ = base64[((c2 & 0xf) << 2)];
 					*p++ = EQ;
 					return out + 4;
@@ -409,7 +416,8 @@ write_base64()
 		out = size;
 	}
 
-	if (out != 0) putchar(LF);
+	if (out != 0)
+		putchar(LF);
 }
 
 private void
@@ -419,7 +427,7 @@ base64_encode(int text, int length)
 	if (text == YES)
 		E_ctx.e_func2 = read_text;
 	else
-		E_ctx.e_func2= read_binary;
+		E_ctx.e_func2 = read_binary;
 	E_ctx.e_func3 = encode_base64;
 	E_ctx.e_length = length;
 	write_base64();
@@ -432,14 +440,14 @@ gzip64_encode(int text, int length)
 	if (text == YES)
 		E_ctx.e_func1 = read_text;
 	else
-		E_ctx.e_func1= read_binary;
+		E_ctx.e_func1 = read_binary;
 	E_ctx.e_func2 = deflate_gzip;
 	E_ctx.e_func3 = encode_base64;
 	E_ctx.e_length = length;
 	write_base64();
-#else /* HAVE_LIBZ */
-	(void)text;	/* used only with zlib */
-	(void)length;	/* used only with zlib */
+#else  /* HAVE_LIBZ */
+	(void)text;   /* used only with zlib */
+	(void)length; /* used only with zlib */
 	warn_exit("not linked to zlib.");
 #endif /* HAVE_LIBZ */
 }
@@ -474,7 +482,7 @@ xlate(const signed char *tbl, unsigned int size, int c)
 	return ((unsigned int)c < size) ? tbl[c] : OOB;
 }
 
-#define XLATE(tbl, c)	xlate((tbl), sizeof(tbl), (c))
+#define XLATE(tbl, c) xlate((tbl), sizeof(tbl), (c))
 
 /*
  * getchar() yields any of the 256 octets, so a table it indexes has to
@@ -518,7 +526,8 @@ read_base64(byte *p, unsigned int max)
 	int c, d, out = 0, lf = 0, cr = 0;
 	byte *lim = p + max;
 
-	if (done == YES) return 0;
+	if (done == YES)
+		return 0;
 
 	while (p < lim) {
 		c = getchar();
@@ -536,10 +545,12 @@ read_base64(byte *p, unsigned int max)
 		case ELF:
 			/* If cnt == 0, unnecessary null lines are
 			   prepended. */
-			if (++lf >= 2 && cnt > 0) goto skiptail;
+			if (++lf >= 2 && cnt > 0)
+				goto skiptail;
 			continue;
 		case ECR:
-			if (++cr >= 2 && cnt > 0) goto skiptail;
+			if (++cr >= 2 && cnt > 0)
+				goto skiptail;
 			continue;
 		}
 		lf = cr = 0;
@@ -548,7 +559,7 @@ read_base64(byte *p, unsigned int max)
 		cnt = 1; /* only tested against 0; ++ could overflow */
 	}
 	return out;
- skiptail:
+skiptail:
 	done = YES;
 	return out;
 }
@@ -562,7 +573,8 @@ decode_base64(byte *p, unsigned int max)
 	unsigned int i, size, out = 0;
 	byte c1, c2, c3, c4, *r, *lim = p + max;
 
-	if (done == YES) return 0;
+	if (done == YES)
+		return 0;
 
 	while (p + 3 < lim) {
 		if (avail < 4) {
@@ -592,7 +604,7 @@ decode_base64(byte *p, unsigned int max)
 					c3 = *q++;
 					*p++ = (c1 << 2) | ((c2 & 0x30) >> 4);
 					*p++ = ((c2 & 0x0f) << 4) |
-						((c3 & 0x3c) >> 2);
+					    ((c3 & 0x3c) >> 2);
 					return out + 2;
 				}
 			}
@@ -623,7 +635,8 @@ inflate_gzip(byte *p, unsigned int max)
 	int err, size, inflated = 0;
 	uInt old;
 
-	if (done == YES) return 0;
+	if (done == YES)
+		return 0;
 
 	if (initialized == NO) {
 		byte flag = 0;
@@ -635,16 +648,21 @@ inflate_gzip(byte *p, unsigned int max)
 		z.zfree = (free_func)0;
 		z.opaque = (voidpf)0;
 		err = inflateInit2(&z, -MAX_WBITS);
-		if (err != Z_OK) warn_exit("inflateInit2 error.");
+		if (err != Z_OK)
+			warn_exit("inflateInit2 error.");
 		size = (*D_ctx.d_func2)(d_buf2, sizeof(d_buf2));
 		q = d_buf2;
 		r = q + size;
 		/* The header must be in the first buffer; each step is
 		   checked against r not to read past the decoded data. */
-		if (r - q < 10) warn_exit("not gzip format (too short).");
-		if (*q++ != 0x1f) warn_exit("not gzip format (ID1).");
-		if (*q++ != 0x8b) warn_exit("not gzip format (ID2).");
-		if (*q++ != Z_DEFLATED) warn_exit("not gzip format (CM).");
+		if (r - q < 10)
+			warn_exit("not gzip format (too short).");
+		if (*q++ != 0x1f)
+			warn_exit("not gzip format (ID1).");
+		if (*q++ != 0x8b)
+			warn_exit("not gzip format (ID2).");
+		if (*q++ != Z_DEFLATED)
+			warn_exit("not gzip format (CM).");
 		flag = *q++;
 		q += 6; /* mtime, xf, os */
 
@@ -652,7 +670,8 @@ inflate_gzip(byte *p, unsigned int max)
 		 * Optional header, probably omitted.
 		 */
 		if (flag & 0x04) { /* xlen */
-			if (r - q < 2) warn_exit("broken gzip header (XLEN).");
+			if (r - q < 2)
+				warn_exit("broken gzip header (XLEN).");
 			len = *q++;
 			len = len + (*q++ << 8);
 			if ((uInt)(r - q) < len)
@@ -660,19 +679,24 @@ inflate_gzip(byte *p, unsigned int max)
 			q += len;
 		}
 		if (flag & 0x08) { /* file name */
-			while (q < r && *q != NUL) q++;
-			if (q++ == r) warn_exit("broken gzip header (FNAME).");
+			while (q < r && *q != NUL)
+				q++;
+			if (q++ == r)
+				warn_exit("broken gzip header (FNAME).");
 		}
 		if (flag & 0x10) { /* comment */
-			while (q < r && *q != NUL) q++;
-			if (q++ == r) warn_exit("broken gzip header (FCOMMENT).");
+			while (q < r && *q != NUL)
+				q++;
+			if (q++ == r)
+				warn_exit("broken gzip header (FCOMMENT).");
 		}
 		if (flag & 0x02) { /* crc */
-			if (r - q < 2) warn_exit("broken gzip header (HCRC).");
+			if (r - q < 2)
+				warn_exit("broken gzip header (HCRC).");
 			q += 2;
 		}
 
-		z.next_in  = q;
+		z.next_in = q;
 		z.avail_in = r - q;
 	}
 
@@ -682,7 +706,7 @@ inflate_gzip(byte *p, unsigned int max)
 	while (z.avail_out != 0) {
 		if (z.avail_in == 0) {
 			size = (*D_ctx.d_func2)(d_buf2, sizeof(d_buf2));
-			z.next_in  = d_buf2;
+			z.next_in = d_buf2;
 			z.avail_in = size;
 		}
 
@@ -721,9 +745,9 @@ write_text()
 			if (cr_out == YES) {
 				cr_out = NO;
 				switch (c) {
-				case LF :
+				case LF:
 					break;
-				case CR :
+				case CR:
 					putchar(LF);
 					cr_out = YES;
 					break;
@@ -735,7 +759,7 @@ write_text()
 			}
 
 			switch (c) {
-			case CR :
+			case CR:
 				putchar(LF);
 				cr_out = YES;
 				break;
@@ -779,8 +803,8 @@ gzip64_decode(int text)
 		write_text();
 	else
 		write_binary();
-#else /* HAVE_LIBZ */
-	(void)text;	/* used only with zlib */
+#else  /* HAVE_LIBZ */
+	(void)text; /* used only with zlib */
 	warn_exit("not linked to zlib.");
 #endif /* HAVE_LIBZ */
 }
@@ -793,7 +817,11 @@ gzip64_decode(int text)
 private char base16[] = "0123456789ABCDEF";
 private char From[] = "\nFrom ";
 
-#define softbreak() {putchar(EQ); putchar(LF);}
+#define softbreak()          \
+	{                    \
+		putchar(EQ); \
+		putchar(LF); \
+	}
 
 private void
 quoted_printable_encode(int length)
@@ -870,7 +898,8 @@ quoted_printable_encode(int length)
 			softbreak();
 		}
 	}
-	if (len > 0) softbreak(); /* ignored by decoder */
+	if (len > 0)
+		softbreak(); /* ignored by decoder */
 }
 
 /*
@@ -912,7 +941,8 @@ puthexchar(int c1, int c2)
 		return TRUE;
 	} else {
 		if (warned == NO) { /* warn just once */
-			warning("can't translate hex to character: %c%c", c1, c2);
+			warning("can't translate hex to character: %c%c", c1,
+			    c2);
 			warned = YES;
 		}
 		return FALSE;
@@ -926,23 +956,24 @@ quoted_printable_decode()
 
 	/* if an error occurs, print input sequence as it is, anyway, sigh */
 
-	while((c1 = getchar()) != EOF) {
+	while ((c1 = getchar()) != EOF) {
 	skipgetc:
 		if (c1 == EQ) {
 			if ((c2 = getchar()) == EOF) {
 				putchar(EQ);
 				warn_exit("end of file after =.");
 			}
-			if (c2 == LF) continue;
+			if (c2 == LF)
+				continue;
 			if (c2 == CR) {
-				if ((c3 = getchar()) == EOF) break;
+				if ((c3 = getchar()) == EOF)
+					break;
 				if (c3 == LF) {
 					continue;
 				} else {
 					ungetc(c3, stdin);
 					continue;
 				}
-
 			}
 			if ((c3 = getchar()) == EOF) {
 				putchar(EQ);
@@ -1000,16 +1031,16 @@ uu_decode(void)
 				c3 = uuchar(*p++);
 				c4 = uuchar(*p++);
 				putchar(((c1 << 2) | ((c2 & 0x30) >> 4)));
-				putchar((((c2 & 0x0f) << 4) |
-					 ((c3 & 0x3c) >> 2)));
+				putchar(
+				    (((c2 & 0x0f) << 4) | ((c3 & 0x3c) >> 2)));
 				putchar((((c3 & 0x03) << 6) | c4));
 			} else if (n == 2) {
 				c1 = uuchar(*p++);
 				c2 = uuchar(*p++);
 				c3 = uuchar(*p++);
 				putchar(((c1 << 2) | ((c2 & 0x30) >> 4)));
-				putchar((((c2 & 0x0f) << 4) |
-					 ((c3 & 0x3c) >> 2)));
+				putchar(
+				    (((c2 & 0x0f) << 4) | ((c3 & 0x3c) >> 2)));
 			} else {
 				c1 = uuchar(*p++);
 				c2 = uuchar(*p++);
@@ -1054,16 +1085,16 @@ main(int argc, char **argv)
 	/*
 	 * default option values
 	 */
-	int  action = ENCODE;
-	char encode = BASE64;	/* -b -q -g */
-	int  length = LINELEN;	/* -l num */
-	int  text   = NO;	/* -t */
+	int action = ENCODE;
+	char encode = BASE64; /* -b -q -g */
+	int length = LINELEN; /* -l num */
+	int text = NO;        /* -t */
 	static char default_name[] = ENCODE_NAME;
 	char *progname = getprognm(argc > 0 ? argv[0] : default_name);
 
 	warn_prog = progname;
 
-	while((optc = Getopt(argc, argv, "esdbqgzl:tuhv8")) != EOF) {
+	while ((optc = Getopt(argc, argv, "esdbqgzl:tuhv8")) != EOF) {
 		switch (optc) {
 		case 'e':
 			action = ENCODE;
@@ -1094,8 +1125,8 @@ main(int argc, char **argv)
 			{
 				char *end;
 				long l = strtol(Optarg, &end, 10);
-				if (end == Optarg || *end != NUL ||
-				    l <= 0 || l > INT_MAX)
+				if (end == Optarg || *end != NUL || l <= 0 ||
+				    l > INT_MAX)
 					length = LINELEN;
 				else
 					length = (int)l;
@@ -1132,7 +1163,7 @@ main(int argc, char **argv)
 		}
 	}
 
-	switch(file_count) {
+	switch (file_count) {
 	case 0:
 		break;
 	case 1:

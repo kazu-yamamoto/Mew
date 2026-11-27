@@ -43,7 +43,7 @@ private char version_message[] = "version 7.1 20261120 Mew developing team";
 # ifdef HAVE_NDIR_H
 #  include <ndir.h>
 # endif /* HAVE_NDIR_H */
-#endif /* HAVE_DIRENT_H */
+#endif  /* HAVE_DIRENT_H */
 #ifdef HAVE_DIRECT_H
 #include <direct.h>
 #endif
@@ -67,25 +67,25 @@ private char version_message[] = "version 7.1 20261120 Mew developing team";
  *
  */
 
-#define MAILHOME "Mail"
-#define CHDIR    "CD:"
-#define INBOX    "+inbox"
-#define STDINFILE "-"
-#define HEAD     "head"
+#define MAILHOME       "Mail"
+#define CHDIR          "CD:"
+#define INBOX          "+inbox"
+#define STDINFILE      "-"
+#define HEAD           "head"
 #define FILE_SEPARATOR '\7'
 
 /* 64k, now even 16k is not enough. */
-#define MAX_HEADER         65536
-#define MAX_FIELD_LEN          5
-#define MAX_BODY_LEN          20
-#define MAX_FOLDER            16
-#define NUMBER_OF_FILE       128
-#define MAX_ARGC	      16
+#define MAX_HEADER     65536
+#define MAX_FIELD_LEN  5
+#define MAX_BODY_LEN   20
+#define MAX_FOLDER     16
+#define NUMBER_OF_FILE 128
+#define MAX_ARGC       16
 
 #ifdef PATH_MAX
-# define MAX_FILE_NAME_LEN    PATH_MAX
+# define MAX_FILE_NAME_LEN PATH_MAX
 #else
-# define MAX_FILE_NAME_LEN    1024
+# define MAX_FILE_NAME_LEN 1024
 #endif
 
 #define DEFAULT_FIELDS \
@@ -102,7 +102,7 @@ struct fld_rng {
 
 struct dbuf {
 	char *buf;
-	size_t len;	/* excluding the terminating NUL */
+	size_t len; /* excluding the terminating NUL */
 	size_t siz;
 };
 
@@ -110,8 +110,8 @@ struct dbuf {
 /* how to rewrite an encoded-word into Shift_JIS (see to_sjis()) */
 enum sjis {
 	SJIS_NONE,
-	SJIS_ISO2022,	/* rewrite ISO-2022-JP into Shift_JIS */
-	SJIS_EUC	/* rewrite EUC-JP into Shift_JIS */
+	SJIS_ISO2022, /* rewrite ISO-2022-JP into Shift_JIS */
+	SJIS_EUC      /* rewrite EUC-JP into Shift_JIS */
 };
 #endif
 
@@ -153,8 +153,8 @@ private void ch_folder(char *);
 private char *nextline(char *, char *, int);
 private char *nextfield(char *, char *, char **, char **, int);
 private char *eoh(char *, char *);
-private int  read_header(FILE *);
-private int  field_is(const char *, unsigned int, char *, char *);
+private int read_header(FILE *);
+private int field_is(const char *, unsigned int, char *, char *);
 private void init_fields(char *);
 private void print_field(char *, int, char *, char *);
 private void init_search(char *, int);
@@ -164,23 +164,23 @@ private char *mystrcasestr(char *, char *);
 private char *map_utf8(const char *, utf8proc_option_t);
 private void free_utf8(char *);
 #endif /* HAVE_UTF8PROC */
-private int  field_match(char *, char *, int);
-private int  print_for_scan(FILE *, char *, char *);
-private int  print_for_sort(FILE *, char *, char *);
-private int  print_for_pick(FILE *, char *, char *);
-private int  scan_numfile(char *, unsigned int, unsigned int, unsigned int *);
-private int  scan_intcompare(const void *, const void *);
+private int field_match(char *, char *, int);
+private int print_for_scan(FILE *, char *, char *);
+private int print_for_sort(FILE *, char *, char *);
+private int print_for_pick(FILE *, char *, char *);
+private int scan_numfile(char *, unsigned int, unsigned int, unsigned int *);
+private int scan_intcompare(const void *, const void *);
 private unsigned int str_to_uint(const char *);
-private int  scan_folder(struct fld_rng *);
+private int scan_folder(struct fld_rng *);
 private void scan_init(unsigned int);
 private FILE *open_message(const char *);
 private FILE *scan_getfile(char **, char **);
 private void exec_init(unsigned int);
 private char *read_filename_line(char *, size_t);
 private FILE *exec_getfile(char **, char **);
-private int  exec_wait(void);
+private int exec_wait(void);
 private void stdin_init(unsigned int);
-private int  hexval(int);
+private int hexval(int);
 private char *unhex(const char *);
 private void set_fld_rng(struct fld_rng *, char *, char *);
 private void dbuf_reserve(struct dbuf *, size_t);
@@ -188,27 +188,27 @@ private void dbuf_append(struct dbuf *, const char *, size_t);
 private void append_unfolded(struct dbuf *, const char *, const char *);
 private char *decode_field(const char *);
 private char *decode_header(char *, char *);
-private int  decode_word(const char *, size_t, struct dbuf *);
+private int decode_word(const char *, size_t, struct dbuf *);
 #ifdef HAVE_ICONV
-private int  charset_to_utf8(const char *, const char *, size_t, struct dbuf *);
-private int  charset_to_utf8_strict(const char *, enum sjis, const char *,
+private int charset_to_utf8(const char *, const char *, size_t, struct dbuf *);
+private int charset_to_utf8_strict(const char *, enum sjis, const char *,
     size_t, struct dbuf *);
 private const char *utf16_by_bom(const char **, size_t *);
-private int  looks_like_euc_kr(const char *, size_t);
-private int  leaks_ascii(const char *, size_t, const char *, size_t);
-private int  to_sjis(enum sjis, const char *, size_t, char *, size_t *);
-private int  sjis_to_utf8(enum sjis, const char *, size_t, struct dbuf *);
+private int looks_like_euc_kr(const char *, size_t);
+private int leaks_ascii(const char *, size_t, const char *, size_t);
+private int to_sjis(enum sjis, const char *, size_t, char *, size_t *);
+private int sjis_to_utf8(enum sjis, const char *, size_t, struct dbuf *);
 private iconv_t get_iconv_to_utf8(const char *);
 private void iconv_flush(iconv_t, struct dbuf *);
-private int  holds_letter(const char *);
-private int  iconv_to_utf8(const char *, const char *, size_t, struct dbuf *,
+private int holds_letter(const char *);
+private int iconv_to_utf8(const char *, const char *, size_t, struct dbuf *,
     int);
-private int  iconv_to_utf8_strict(const char *, const char *, size_t,
+private int iconv_to_utf8_strict(const char *, const char *, size_t,
     struct dbuf *);
-private int  iconv_to_utf8_lenient(const char *, const char *, size_t,
+private int iconv_to_utf8_lenient(const char *, const char *, size_t,
     struct dbuf *);
 #endif /* HAVE_ICONV */
-private int  b64_pton(const char *, unsigned char *, size_t);
+private int b64_pton(const char *, unsigned char *, size_t);
 
 /****************************************************************
  *
@@ -217,12 +217,12 @@ private int  b64_pton(const char *, unsigned char *, size_t);
  */
 
 private void
-usage(const char *progname) {
+usage(const char *progname)
+{
 	fprintf(stderr, "Usage: %s [options] [folder [range]]\n", progname);
 }
 
-private const char *
-help_message[] = {
+private const char *help_message[] = {
 	" -a            Print all necessary fields when picking.",
 	" -b  <mdir>    Mail home.",
 	" -c  <bodylen> Max body length to dump.",
@@ -254,17 +254,20 @@ help_message[] = {
 };
 
 private void
-help(const char *progname) {
+help(const char *progname)
+{
 	const char **p = help_message;
 
 	fprintf(stderr, "Help: %s\n\n", progname);
 	fprintf(stderr, " Message scanner.\n\n");
 	usage(progname);
-	while (*p) fprintf(stderr, "%s\n", *p++);
+	while (*p)
+		fprintf(stderr, "%s\n", *p++);
 }
 
 private void
-version(const char *progname) {
+version(const char *progname)
+{
 	fprintf(stderr, "%s %s\n", progname, version_message);
 }
 
@@ -275,12 +278,13 @@ version(const char *progname) {
  */
 
 private void
-ch_home() {
+ch_home()
+{
 	char *home = getenv("HOME");
 #ifdef HAVE_GETPWUID
-	if(home == NULL || home[0] == NUL) {
+	if (home == NULL || home[0] == NUL) {
 		struct passwd *pw = getpwuid(getuid());
-		if(pw == NULL)
+		if (pw == NULL)
 			warn_exit("failed in getting home directory.");
 		home = pw->pw_dir;
 	}
@@ -292,10 +296,12 @@ ch_home() {
 }
 
 private void
-ch_mail_home(char *dir) {
+ch_mail_home(char *dir)
+{
 	char *p, c;
 
-	if (dir == NULL) warn_exit("mail home directory is not set.");
+	if (dir == NULL)
+		warn_exit("mail home directory is not set.");
 	p = dir + 1;
 	c = *dir;
 	switch (c) {
@@ -323,7 +329,8 @@ ch_mail_home(char *dir) {
 }
 
 private void
-ch_folder(char *folder) {
+ch_folder(char *folder)
+{
 	char c = *folder, *p = folder + 1;
 	switch (c) {
 	case '+':
@@ -331,7 +338,7 @@ ch_folder(char *folder) {
 		if (*p == NUL)
 			break;
 		if (chdir(p) != 0) {
-			if( no_fld_flag != 0 )
+			if (no_fld_flag != 0)
 				default_fld_error_flag = 1;
 			else
 				warn_exit("can't change folder to %s.", folder);
@@ -371,7 +378,8 @@ ch_folder(char *folder) {
  */
 
 private char *
-nextline(char *p, char *lim, int hdr_only) {
+nextline(char *p, char *lim, int hdr_only)
+{
 	if (p == lim)
 		return NULL;
 	if (*p == LF && hdr_only == YES)
@@ -404,7 +412,9 @@ nextline(char *p, char *lim, int hdr_only) {
  */
 
 private char *
-nextfield(char *p, char *lim, char **truncated_end, char **prev_beg, int hdr_only) {
+nextfield(char *p, char *lim, char **truncated_end, char **prev_beg,
+    int hdr_only)
+{
 	unsigned int i = 0;
 	char *q;
 	*truncated_end = NULL;
@@ -412,17 +422,20 @@ nextfield(char *p, char *lim, char **truncated_end, char **prev_beg, int hdr_onl
 	do {
 		q = p;
 		p = nextline(p, lim, hdr_only);
-		if (p == NULL) break;
+		if (p == NULL)
+			break;
 		i++;
 		if (Field_len != 0 && i == Field_len)
 			*truncated_end = p;
 	} while (*p == SP || *p == TAB);
-	if (prev_beg != NULL) *prev_beg = q;
+	if (prev_beg != NULL)
+		*prev_beg = q;
 	return p;
 }
 
 private char *
-eoh(char *p, char *lim) {
+eoh(char *p, char *lim)
+{
 	if (p < lim && *p == LF)
 		return p + 1; /* empty header: the body begins immediately */
 	while (p < lim) {
@@ -430,7 +443,7 @@ eoh(char *p, char *lim) {
 			return p + 1;
 		p++;
 	}
-	return lim;	/* Buf_header keeps a NUL there */
+	return lim; /* Buf_header keeps a NUL there */
 }
 
 /*
@@ -439,7 +452,8 @@ eoh(char *p, char *lim) {
  * what was read, even when it is empty.
  */
 private int
-read_header(FILE *fp) {
+read_header(FILE *fp)
+{
 	int lim = fread(Buf_header, sizeof(char), MAX_HEADER, fp);
 
 	/* End the data with a newline when it has none, so that the line
@@ -466,7 +480,8 @@ private unsigned int Scan_ctx_ptr_size;
 private unsigned int Scan_ctx_fld_num;
 
 private void
-init_fields(char *fields) {
+init_fields(char *fields)
+{
 	unsigned int i;
 	char *start, *p;
 
@@ -483,17 +498,18 @@ init_fields(char *fields) {
 
 	Scan_ctx_ptr_size = Scan_ctx_fld_num * sizeof(char *);
 
-	MALLOC(Scan_ctx_fields,   Scan_ctx_ptr_size);
-	MALLOC(Scan_ctx_slen,     Scan_ctx_fld_num * sizeof(int));
-	MALLOC(Scan_ctx_beg,      Scan_ctx_ptr_size);
-	MALLOC(Scan_ctx_end,      Scan_ctx_ptr_size);
+	MALLOC(Scan_ctx_fields, Scan_ctx_ptr_size);
+	MALLOC(Scan_ctx_slen, Scan_ctx_fld_num * sizeof(int));
+	MALLOC(Scan_ctx_beg, Scan_ctx_ptr_size);
+	MALLOC(Scan_ctx_end, Scan_ctx_ptr_size);
 
 	i = 0;
 	p = start;
 	do {
 		Scan_ctx_fields[i] = p;
-		Scan_ctx_slen[i]   = strlen(p);
-		if (strcmp(p, REFERENCES) == 0) Scan_ctx_ref_idx = i;
+		Scan_ctx_slen[i] = strlen(p);
+		if (strcmp(p, REFERENCES) == 0)
+			Scan_ctx_ref_idx = i;
 		p = strchr(p, NUL);
 		p++;
 		i++;
@@ -501,7 +517,8 @@ init_fields(char *fields) {
 }
 
 private void
-print_field(char *buf, int lim, char *fname, char *fld) {
+print_field(char *buf, int lim, char *fname, char *fld)
+{
 	unsigned int i;
 	int match;
 	char *p, *q, *limp, *end, *prev, *body_beg = NULL;
@@ -517,7 +534,7 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 		match = NO;
 		while (i < Scan_ctx_fld_num) {
 			if (strncasecmp(Scan_ctx_fields[i], p,
-					Scan_ctx_slen[i]) == 0) {
+			        Scan_ctx_slen[i]) == 0) {
 				match = YES;
 				break;
 			}
@@ -534,8 +551,8 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 				if (Scan_ctx_beg[i] == prev)
 					/* Skip the field name since
 					   it will be printed below. */
-					Scan_ctx_beg[i]	= Scan_ctx_beg[i]
-						        + Scan_ctx_slen[i];
+					Scan_ctx_beg[i] =
+					    Scan_ctx_beg[i] + Scan_ctx_slen[i];
 				else
 					/* The last line only */
 					Scan_ctx_beg[i] = prev;
@@ -556,10 +573,11 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 			/* not a target field. let's skip this */
 			p = nextfield(p, limp, &end, NULL, NO);
 
-		if (p == NULL) break; /* for */
+		if (p == NULL)
+			break; /* for */
 
 		if (*p == LF) {
-                        /* header ends */
+			/* header ends */
 			p++;
 			body_beg = p;
 			break; /* for */
@@ -585,7 +603,8 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 			q = p;
 			p = nextline(q, limp, NO);
 			/* Double a leading dot, also on the last line. */
-			if (q < limp && *q == '.') printf(".");
+			if (q < limp && *q == '.')
+				printf(".");
 			if (p == NULL) {
 				while (q < limp) {
 					putchar(*q);
@@ -613,13 +632,15 @@ private char *Search_ctx_buf;
 private int Search_ctx_lim;
 
 private void
-init_search(char *buf, int lim) {
+init_search(char *buf, int lim)
+{
 	Search_ctx_buf = buf;
 	Search_ctx_lim = lim;
 }
 
 private char *
-mystrcasechr(char *s, int c) {
+mystrcasechr(char *s, int c)
+{
 	int lc = tolower((unsigned char)c);
 	int uc = toupper((unsigned char)c);
 
@@ -631,7 +652,8 @@ mystrcasechr(char *s, int c) {
 }
 
 private char *
-mystrcasestr(char *s1, char *s2) {
+mystrcasestr(char *s1, char *s2)
+{
 	char *p;
 	unsigned int len = strlen(s2);
 
@@ -649,11 +671,12 @@ mystrcasestr(char *s1, char *s2) {
  * allocates nothing.
  */
 private char *
-map_utf8(const char *s, utf8proc_option_t options) {
+map_utf8(const char *s, utf8proc_option_t options)
+{
 	utf8proc_uint8_t *out;
 
 	if (utf8proc_map((const utf8proc_uint8_t *)s, 0, &out,
-	    UTF8PROC_NULLTERM | UTF8PROC_STABLE | options) < 0)
+	        UTF8PROC_NULLTERM | UTF8PROC_STABLE | options) < 0)
 		return NULL;
 	return (char *)out;
 }
@@ -664,7 +687,8 @@ map_utf8(const char *s, utf8proc_option_t options) {
  * uses, which matters when that is not the one mewl is linked with.
  */
 private void
-free_utf8(char *s) {
+free_utf8(char *s)
+{
 #ifdef HAVE_UTF8PROC_FREE
 	utf8proc_free((utf8proc_uint8_t *)s);
 #else
@@ -692,7 +716,8 @@ free_utf8(char *s) {
  * only.
  */
 private int
-field_match(char *s, char *value, int case_sensitive) {
+field_match(char *s, char *value, int case_sensitive)
+{
 #ifdef HAVE_UTF8PROC
 	utf8proc_option_t options = UTF8PROC_COMPOSE;
 	char *fs, *fv;
@@ -725,7 +750,8 @@ field_match(char *s, char *value, int case_sensitive) {
  * may spell the ":" out itself, as "to:" does.
  */
 private int
-field_is(const char *key, unsigned int len, char *p, char *limp) {
+field_is(const char *key, unsigned int len, char *p, char *limp)
+{
 	if (len == 0 || p >= limp || len >= (unsigned int)(limp - p))
 		return FALSE;
 	if (strncasecmp(key, p, len) != 0)
@@ -734,7 +760,8 @@ field_is(const char *key, unsigned int len, char *p, char *limp) {
 }
 
 public int
-search_string(char *key, char *value, int case_sensitive) {
+search_string(char *key, char *value, int case_sensitive)
+{
 	unsigned int len = strlen(key);
 	char *beg = NULL, *end = NULL, *val = NULL, *dec;
 	char *p = Search_ctx_buf, *limp = p + Search_ctx_lim, tmp;
@@ -761,19 +788,19 @@ search_string(char *key, char *value, int case_sensitive) {
 			beg = p + len;
 			p = nextfield(p, limp, &end, NULL, YES);
 			if (end != NULL)
-				end--;		/* end == LF */
+				end--; /* end == LF */
 			else if (p == NULL)
 				/* end == LF, see read_header() */
 				end = limp - 1;
 			else
-				end = p - 1;	/* end == LF */
+				end = p - 1; /* end == LF */
 			tmp = *end;
 			*end = NUL;
 
 			if (strstr(beg, "=?") != NULL)
 				/* the field body begins after ":" */
-				val = dec = decode_field(*beg == ':' ?
-				    beg + 1 : beg);
+				val = dec =
+				    decode_field(*beg == ':' ? beg + 1 : beg);
 			else
 				val = beg;
 
@@ -790,16 +817,19 @@ search_string(char *key, char *value, int case_sensitive) {
 			break;
 	}
 	return FALSE;
-  }
+}
 
-private
-int ends_with(const char *str, const char *suffix) {
-	if (!str || !suffix) return FALSE;
+private int
+ends_with(const char *str, const char *suffix)
+{
+	if (!str || !suffix)
+		return FALSE;
 
 	size_t str_len = strlen(str);
 	size_t suffix_len = strlen(suffix);
 
-	if (str_len < suffix_len) return FALSE;
+	if (str_len < suffix_len)
+		return FALSE;
 	return strncmp(str + str_len - suffix_len, suffix, suffix_len) == 0;
 }
 
@@ -811,7 +841,8 @@ int ends_with(const char *str, const char *suffix) {
 
 /* Make room for "n" more bytes, growing the buffer as needed. */
 private void
-dbuf_reserve(struct dbuf *d, size_t n) {
+dbuf_reserve(struct dbuf *d, size_t n)
+{
 	while (d->len + n > d->siz) {
 		d->siz *= 2;
 		REALLOC(d->buf, d->siz);
@@ -819,18 +850,20 @@ dbuf_reserve(struct dbuf *d, size_t n) {
 }
 
 private void
-dbuf_append(struct dbuf *d, const char *s, size_t n) {
+dbuf_append(struct dbuf *d, const char *s, size_t n)
+{
 	dbuf_reserve(d, n + 1);
 	memcpy(d->buf + d->len, s, n);
 	d->len += n;
 	d->buf[d->len] = NUL;
 }
 
-#define IS_LWSP(c)	((c) == SP || (c) == TAB || (c) == CR || (c) == LF)
+#define IS_LWSP(c) ((c) == SP || (c) == TAB || (c) == CR || (c) == LF)
 
 /* Append the white space from "start" up to "end", unfolding it. */
 private void
-append_unfolded(struct dbuf *d, const char *start, const char *end) {
+append_unfolded(struct dbuf *d, const char *start, const char *end)
+{
 	const char *p;
 
 	for (p = start; p < end; p++) {
@@ -845,7 +878,8 @@ append_unfolded(struct dbuf *d, const char *start, const char *end) {
  * (RFC 2047 5(3)), so these are kept around the decoded text.
  */
 private char *
-decode_field(const char *str) {
+decode_field(const char *str)
+{
 	struct dbuf ret;
 	/* the white space before a word */
 	const char *space = str;
@@ -884,14 +918,14 @@ decode_field(const char *str) {
 		adjacent = (joinable == YES && inner == word) ? YES : NO;
 		if (adjacent == NO) {
 			append_unfolded(&ret, space, word);
-			dbuf_append(&ret, word, inner - word);	/* "(" */
+			dbuf_append(&ret, word, inner - word); /* "(" */
 		}
 		if (inner < inner_end &&
 		    decode_word(inner, inner_end - inner, &ret) == 0) {
 			dbuf_append(&ret, inner_end, word_end - inner_end);
 			joinable = (inner_end == word_end) ? YES : NO;
 		} else {
-			if (adjacent == YES)	/* there is no "(" */
+			if (adjacent == YES) /* there is no "(" */
 				append_unfolded(&ret, space, word);
 			dbuf_append(&ret, inner, word_end - inner);
 			joinable = NO;
@@ -912,11 +946,12 @@ decode_field(const char *str) {
  * encoded-word, in which case the header is to be compared as it is.
  */
 private char *
-decode_header(char *hdr, char *lim) {
+decode_header(char *hdr, char *lim)
+{
 	struct dbuf ret;
-	char *p;		/* a field */
-	char *next;		/* the next field, the blank line or lim */
-	char *lf;		/* the LF ending the field */
+	char *p;    /* a field */
+	char *next; /* the next field, the blank line or lim */
+	char *lf;   /* the LF ending the field */
 	char *colon, *dec, *dummy;
 	int any = NO;
 
@@ -926,11 +961,11 @@ decode_header(char *hdr, char *lim) {
 	ret.buf[0] = NUL;
 	for (p = hdr; p < lim && *p != LF; p = next) {
 		next = nextfield(p, lim, &dummy, NULL, YES);
-		if (next == NULL)	/* the last field */
+		if (next == NULL) /* the last field */
 			next = lim;
 		colon = NULL;
 		dec = NULL;
-		lf = next - 1;		/* see read_header() */
+		lf = next - 1; /* see read_header() */
 		if (lf > p && *lf == LF) {
 			*lf = NUL;
 			colon = strchr(p, ':');
@@ -954,15 +989,14 @@ decode_header(char *hdr, char *lim) {
 	return ret.buf;
 }
 
-#define CHARSET_MAX	64
+#define CHARSET_MAX 64
 
 /* token of RFC 2047, with "\" of erratum 506 */
-#define IS_TOKEN(c) (						\
-	(c) > SP && (c) < DEL &&				\
-	strchr("()<>@,;:\\\"/[]?.=", (c)) == NULL)
+#define IS_TOKEN(c) \
+	((c) > SP && (c) < DEL && strchr("()<>@,;:\\\"/[]?.=", (c)) == NULL)
 
 #ifndef nitems
-#define nitems(x)	(sizeof((x)) / sizeof((x)[0]))
+#define nitems(x) (sizeof((x)) / sizeof((x)[0]))
 #endif
 
 /* clang-format off */
@@ -978,7 +1012,8 @@ decode_header(char *hdr, char *lim) {
 
 /* Decode the word of "size" bytes at "str" if it is an encoded-word. */
 private int
-decode_word(const char *str, size_t size, struct dbuf *out) {
+decode_word(const char *str, size_t size, struct dbuf *out)
+{
 	int i, j, len, enc, retsz;
 	const char *p;
 	char cs[CHARSET_MAX];
@@ -990,7 +1025,7 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 	    str[size - 2] != '?' || str[size - 1] != '=')
 		goto fail;
 	p = str + 2;
-	len = size - 2;		/* where the last "?" is */
+	len = size - 2; /* where the last "?" is */
 
 	/* charset, ignoring the language of RFC 2231 */
 	for (i = 0; p[i] != '?'; i++) {
@@ -998,7 +1033,7 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 			goto fail;
 	}
 	if (i + 5 >= len)
-		goto fail;	/* no encoding or empty encoded-text */
+		goto fail; /* no encoding or empty encoded-text */
 	for (j = 0; j < i && p[j] != '*'; j++)
 		;
 	if (j == 0 || j >= (int)sizeof(cs))
@@ -1015,14 +1050,14 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 		p += 2;
 		len -= 4;
 	} else
-		goto fail;	/* unknown encoding */
+		goto fail; /* unknown encoding */
 	/* Never true after the check of i + 5 above, but gcc cannot
 	   see that and warns about the memcpy() of the "B" encoding. */
 	if (len <= 0)
 		goto fail;
 
 	switch (enc) {
-	case 'B':	/* "B" encoding, similar to base64 */
+	case 'B': /* "B" encoding, similar to base64 */
 		tmpsz = 4 * ((len + 3) / 4) + 1;
 		MALLOC(tmp, tmpsz);
 		/* repair the padding of a buggy client, as Mew does */
@@ -1044,7 +1079,7 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 		in = tmp;
 		insz = retsz;
 		break;
-	case 'Q':	/* "Q" encoding, similar to quoted printable */
+	case 'Q': /* "Q" encoding, similar to quoted printable */
 		tmpsz = len + 1;
 		MALLOC(tmp, tmpsz);
 		memcpy(tmp, p, len);
@@ -1066,7 +1101,7 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 			    (unsigned char)tmp[i] < DEL && tmp[i] != '?')
 				tmp[j++] = tmp[i++];
 			else
-				goto fail;	/* not in encoded-text */
+				goto fail; /* not in encoded-text */
 		}
 		tmp[j] = NUL;
 		in = tmp;
@@ -1080,8 +1115,8 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 	olen = out->len;
 #ifdef HAVE_ICONV
 	if (charset_to_utf8(cs, in, insz, out) != 0)
-		goto fail;	/* unknown charset */
-#else /* HAVE_ICONV */
+		goto fail; /* unknown charset */
+#else  /* HAVE_ICONV */
 	/*
 	 * Without iconv, append the bytes as they are whatever the charset
 	 * is: UTF-8 and US-ASCII are right as they are, and ASCII in the
@@ -1138,22 +1173,22 @@ fail:
  */
 private struct {
 	const char *mime;
-	const char *iconv;		/* NULL: as it is */
-	const char *retry;		/* NULL: no retry */
-	int subset;			/* the retry is a subset */
+	const char *iconv; /* NULL: as it is */
+	const char *retry; /* NULL: no retry */
+	int subset;        /* the retry is a subset */
 } rfc2047_charsets[] = {
-	{ "ks_c_5601-1987",	"CP949",	"EUC-KR",	YES	},
-	{ "euc-kr",		"CP949",	"EUC-KR",	YES	},
-	{ "windows-31j",	"CP932",	NULL,		NO	},
-	{ "iso-8859-8-i",	"ISO-8859-8",	NULL,		NO	},
-	{ "utf8",		"UTF-8",	NULL,		NO	},
-	{ "tis-620",		"CP874",	NULL,		NO	},
-	{ "iso-2022-jp",	NULL,		"CP50221",	NO	},
-	{ "shift_jis",		NULL,		"CP932",	NO	},
-	{ "euc-jp",		NULL,		"EUC-JP-MS",	NO	},
-	{ "gb2312",		"GB18030",	NULL,		NO	},
-	{ "cn-gb",		"GB18030",	NULL,		NO	},
-	{ "big5",		NULL,		"BIG5-HKSCS",	NO	},
+	{ "ks_c_5601-1987", "CP949",      "EUC-KR",     YES },
+	{ "euc-kr",         "CP949",      "EUC-KR",     YES },
+	{ "windows-31j",    "CP932",      NULL,         NO  },
+	{ "iso-8859-8-i",   "ISO-8859-8", NULL,         NO  },
+	{ "utf8",           "UTF-8",      NULL,         NO  },
+	{ "tis-620",        "CP874",      NULL,         NO  },
+	{ "iso-2022-jp",    NULL,         "CP50221",    NO  },
+	{ "shift_jis",      NULL,         "CP932",      NO  },
+	{ "euc-jp",         NULL,         "EUC-JP-MS",  NO  },
+	{ "gb2312",         "GB18030",    NULL,         NO  },
+	{ "cn-gb",          "GB18030",    NULL,         NO  },
+	{ "big5",           NULL,         "BIG5-HKSCS", NO  },
 };
 
 /*
@@ -1161,7 +1196,8 @@ private struct {
  * Return -1, leaving "out" as it was, if the charset is unknown.
  */
 private int
-charset_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out) {
+charset_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out)
+{
 	const char *name = cs, *retry = NULL;
 	int i, r, subset = NO;
 	enum sjis sjis = SJIS_NONE;
@@ -1229,7 +1265,8 @@ charset_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out) {
  */
 private int
 charset_to_utf8_strict(const char *cs, enum sjis how, const char *in,
-    size_t insz, struct dbuf *out) {
+    size_t insz, struct dbuf *out)
+{
 	size_t olen = out->len;
 
 	if (iconv_to_utf8_strict(cs, in, insz, out) == -1)
@@ -1252,7 +1289,8 @@ charset_to_utf8_strict(const char *cs, enum sjis how, const char *in,
  * explicit order keep it as U+FEFF.
  */
 private const char *
-utf16_by_bom(const char **in, size_t *insz) {
+utf16_by_bom(const char **in, size_t *insz)
+{
 	const unsigned char *p = (const unsigned char *)*in;
 
 	if (*insz < 2)
@@ -1274,7 +1312,8 @@ utf16_by_bom(const char **in, size_t *insz) {
  * a pair of bytes 0xA1-0xFE, as in EUC-KR, or NO otherwise.
  */
 private int
-looks_like_euc_kr(const char *in, size_t insz) {
+looks_like_euc_kr(const char *in, size_t insz)
+{
 	const unsigned char *p = (const unsigned char *)in, *lim = p + insz;
 
 	while (p < lim) {
@@ -1282,8 +1321,8 @@ looks_like_euc_kr(const char *in, size_t insz) {
 			p++;
 			continue;
 		}
-		if (lim - p < 2 || *p < 0xA1 || *p > 0xFE ||
-		    p[1] < 0xA1 || p[1] > 0xFE)
+		if (lim - p < 2 || *p < 0xA1 || *p > 0xFE || p[1] < 0xA1 ||
+		    p[1] > 0xFE)
 			return NO;
 		p += 2;
 	}
@@ -1302,7 +1341,8 @@ looks_like_euc_kr(const char *in, size_t insz) {
  * 0201 Roman only make the ASCII fewer.
  */
 private int
-leaks_ascii(const char *in, size_t insz, const char *out, size_t outsz) {
+leaks_ascii(const char *in, size_t insz, const char *out, size_t outsz)
+{
 	const unsigned char *p = (const unsigned char *)in, *lim = p + insz;
 	size_t n = 0;
 	int ascii = YES;
@@ -1333,10 +1373,11 @@ leaks_ascii(const char *in, size_t insz, const char *out, size_t outsz) {
  * Return -1 if a byte has no place in Shift_JIS, such as JIS X 0212.
  */
 private int
-to_sjis(enum sjis how, const char *in, size_t insz, char *buf, size_t *len) {
+to_sjis(enum sjis how, const char *in, size_t insz, char *buf, size_t *len)
+{
 	const unsigned char *p = (const unsigned char *)in, *lim = p + insz;
 	unsigned char *q = (unsigned char *)buf;
-	int c1, c2, mode = 0;	/* ISO-2022-JP: 0 ASCII, 1 kanji, 2 kana */
+	int c1, c2, mode = 0; /* ISO-2022-JP: 0 ASCII, 1 kanji, 2 kana */
 
 	while (p < lim) {
 		if (how == SJIS_EUC) {
@@ -1344,9 +1385,9 @@ to_sjis(enum sjis how, const char *in, size_t insz, char *buf, size_t *len) {
 				*q++ = *p++;
 				continue;
 			}
-			if (*p == 0x8E && lim - p >= 2 &&
-			    p[1] >= 0xA1 && p[1] <= 0xDF) {
-				*q++ = p[1];	/* half-width katakana */
+			if (*p == 0x8E && lim - p >= 2 && p[1] >= 0xA1 &&
+			    p[1] <= 0xDF) {
+				*q++ = p[1]; /* half-width katakana */
 				p += 2;
 				continue;
 			}
@@ -1380,8 +1421,8 @@ to_sjis(enum sjis how, const char *in, size_t insz, char *buf, size_t *len) {
 			*q++ = *p++ + 0x80;
 			continue;
 		} else {
-			if (*p > 0x7E || lim - p < 2 ||
-			    p[1] < 0x21 || p[1] > 0x7E)
+			if (*p > 0x7E || lim - p < 2 || p[1] < 0x21 ||
+			    p[1] > 0x7E)
 				return -1;
 			c1 = p[0];
 			c2 = p[1];
@@ -1397,7 +1438,8 @@ to_sjis(enum sjis how, const char *in, size_t insz, char *buf, size_t *len) {
 
 /* Append ISO-2022-JP or EUC-JP to "out" through Shift_JIS and CP932. */
 private int
-sjis_to_utf8(enum sjis how, const char *in, size_t insz, struct dbuf *out) {
+sjis_to_utf8(enum sjis how, const char *in, size_t insz, struct dbuf *out)
+{
 	char *buf;
 	size_t len;
 	int ret = -1;
@@ -1410,11 +1452,12 @@ sjis_to_utf8(enum sjis how, const char *in, size_t insz, struct dbuf *out) {
 }
 
 private iconv_t
-get_iconv_to_utf8(const char *cs) {
+get_iconv_to_utf8(const char *cs)
+{
 	static char last[CHARSET_MAX];
 	static iconv_t ic = (iconv_t)-1;
 
-	if (strcmp(last, cs) == 0) {	/* also remembers a failure */
+	if (strcmp(last, cs) == 0) { /* also remembers a failure */
 		if (ic != (iconv_t)-1)
 			iconv(ic, NULL, NULL, NULL, NULL); /* initial state */
 		return ic;
@@ -1432,13 +1475,14 @@ get_iconv_to_utf8(const char *cs) {
  * letter, since a combining mark that follows could compose with it.
  */
 private void
-iconv_flush(iconv_t ic, struct dbuf *out) {
+iconv_flush(iconv_t ic, struct dbuf *out)
+{
 	char *op;
 	size_t outsz;
 
 	for (;;) {
 		op = out->buf + out->len;
-		outsz = out->siz - out->len - 1;	/* keep room for NUL */
+		outsz = out->siz - out->len - 1; /* keep room for NUL */
 		if (iconv(ic, NULL, NULL, &op, &outsz) != (size_t)-1) {
 			out->len = op - out->buf;
 			break;
@@ -1458,9 +1502,14 @@ iconv_flush(iconv_t ic, struct dbuf *out) {
  * letters too, but has no invalid byte.
  */
 private int
-holds_letter(const char *cs) {
+holds_letter(const char *cs)
+{
 	const char *names[] = {
-		"CP1255", "windows-1255", "MS-HEBR", "CP1258", "windows-1258",
+		"CP1255",
+		"windows-1255",
+		"MS-HEBR",
+		"CP1258",
+		"windows-1258",
 	};
 	size_t i;
 
@@ -1472,23 +1521,24 @@ holds_letter(const char *cs) {
 
 private int
 iconv_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out,
-    int keep_invalid) {
+    int keep_invalid)
+{
 	iconv_t ic;
 	char *ip = (char *)in, *op, *prev;
 	size_t outsz, olen = out->len, r;
 
 	if ((ic = get_iconv_to_utf8(cs)) == (iconv_t)-1)
 		return -1;
-	dbuf_reserve(out, insz + 1);	/* just a guess, grows on E2BIG */
+	dbuf_reserve(out, insz + 1); /* just a guess, grows on E2BIG */
 	for (;;) {
 		op = out->buf + out->len;
-		outsz = out->siz - out->len - 1;	/* keep room for NUL */
+		outsz = out->siz - out->len - 1; /* keep room for NUL */
 		prev = ip;
 		/* void * absorbs char ** or const char ** of the prototype */
 		r = iconv(ic, (void *)&ip, &insz, &op, &outsz);
 		out->len = op - out->buf;
 		if (r != (size_t)-1)
-			break;			/* all converted */
+			break; /* all converted */
 		if (errno == E2BIG) {
 			dbuf_reserve(out, out->siz - out->len + 1); /* double */
 			continue;
@@ -1496,7 +1546,7 @@ iconv_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out,
 		if (keep_invalid == NO || (errno != EILSEQ && errno != EINVAL))
 			goto fail;
 		if (errno == EINVAL)
-			break;			/* truncated at the end */
+			break; /* truncated at the end */
 		/*
 		 * EILSEQ.  If ip has moved, go on from there: the converter
 		 * has converted the bytes before the invalid ones, or
@@ -1504,7 +1554,7 @@ iconv_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out,
 		 * such as CP949, do.  Otherwise keep the invalid byte at ip.
 		 */
 		if (ip == prev) {
-			if (holds_letter(cs))	/* the letter before it */
+			if (holds_letter(cs)) /* the letter before it */
 				iconv_flush(ic, out);
 			dbuf_append(out, ip, 1);
 			ip++;
@@ -1512,7 +1562,7 @@ iconv_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out,
 		}
 	}
 	iconv_flush(ic, out);
-	dbuf_append(out, ip, insz);	/* the truncated bytes, if any */
+	dbuf_append(out, ip, insz); /* the truncated bytes, if any */
 	return 0;
 fail:
 	out->len = olen;
@@ -1523,7 +1573,8 @@ fail:
 /* Fail on an invalid or truncated sequence. */
 private int
 iconv_to_utf8_strict(const char *cs, const char *in, size_t insz,
-    struct dbuf *out) {
+    struct dbuf *out)
+{
 	return iconv_to_utf8(cs, in, insz, out, NO);
 }
 
@@ -1533,13 +1584,15 @@ iconv_to_utf8_strict(const char *cs, const char *in, size_t insz,
  */
 private int
 iconv_to_utf8_lenient(const char *cs, const char *in, size_t insz,
-    struct dbuf *out) {
+    struct dbuf *out)
+{
 	return iconv_to_utf8(cs, in, insz, out, YES);
 }
 #endif /* HAVE_ICONV */
 
 private int
-b64_pton(const char *src, unsigned char *dst, size_t dstsiz) {
+b64_pton(const char *src, unsigned char *dst, size_t dstsiz)
+{
 	int i, j, k, pad = 0;
 	unsigned int val3 = 0;
 	const char b64_tbl[] =
@@ -1603,20 +1656,22 @@ b64_pton(const char *src, unsigned char *dst, size_t dstsiz) {
  */
 
 private int
-print_for_scan(FILE *fp, char *fname, char *fld) {
+print_for_scan(FILE *fp, char *fname, char *fld)
+{
 	int lim = read_header(fp);
 	print_field(Buf_header, lim, fname, fld);
 	return TRUE;
 }
 
 private int
-print_for_sort(FILE *fp, char *fname, char *fld) {
+print_for_sort(FILE *fp, char *fname, char *fld)
+{
 	int lim = read_header(fp);
 	unsigned int len = strlen(Key_field);
 	char *beg = NULL, *end = NULL;
 	char *p = Buf_header, *limp = p + lim;
 
-	(void)fld;	/* a func_print, as print_for_pick() */
+	(void)fld; /* a func_print, as print_for_pick() */
 	for (;;) {
 		if (field_is(Key_field, len, p, limp)) {
 			beg = p + len;
@@ -1648,7 +1703,8 @@ print_for_sort(FILE *fp, char *fname, char *fld) {
 }
 
 private int
-print_for_pick(FILE *fp, char *fname, char *fld) {
+print_for_pick(FILE *fp, char *fname, char *fld)
+{
 	int lim = read_header(fp);
 
 	init_search(Buf_header, lim);
@@ -1676,7 +1732,8 @@ private unsigned int Scan_ctx_buf_size;
 private unsigned int *Scan_ctx_buf;
 
 private int
-scan_numfile(char *s, unsigned int first, unsigned int last, unsigned int *out) {
+scan_numfile(char *s, unsigned int first, unsigned int last, unsigned int *out)
+{
 	unsigned int num = 0, d;
 	unsigned char c;
 
@@ -1705,7 +1762,8 @@ scan_numfile(char *s, unsigned int first, unsigned int last, unsigned int *out) 
 }
 
 private int
-scan_intcompare(const void *a, const void *b) {
+scan_intcompare(const void *a, const void *b)
+{
 	unsigned int i = *(const unsigned int *)a;
 	unsigned int j = *(const unsigned int *)b;
 	if (i > j)
@@ -1721,7 +1779,8 @@ scan_intcompare(const void *a, const void *b) {
  * on overflow or a negative value instead of silently wrapping.
  */
 private unsigned int
-str_to_uint(const char *s) {
+str_to_uint(const char *s)
+{
 	char *end;
 	unsigned long v;
 	const char *p = s;
@@ -1740,7 +1799,8 @@ str_to_uint(const char *s) {
 }
 
 private int
-scan_folder(struct fld_rng *fr) {
+scan_folder(struct fld_rng *fr)
+{
 	unsigned int num = 0, msgnum;
 	unsigned int first = fr->first, last = fr->last;
 	DIR *dirp;
@@ -1759,7 +1819,8 @@ scan_folder(struct fld_rng *fr) {
 		if (scan_numfile(fname, first, last, &msgnum)) {
 			if (num == Scan_ctx_buf_size) {
 				Scan_ctx_buf_size += NUMBER_OF_FILE;
-				REALLOC(Scan_ctx_buf, Scan_ctx_buf_size * sizeof(unsigned int));
+				REALLOC(Scan_ctx_buf,
+				    Scan_ctx_buf_size * sizeof(unsigned int));
 			}
 			*(Scan_ctx_buf + num) = msgnum;
 			num++;
@@ -1771,7 +1832,7 @@ scan_folder(struct fld_rng *fr) {
 
 	if (fr->num > 0 && fr->num < num) {
 		for (i = 0; i < fr->num; i++)
-			Scan_ctx_buf[i] = Scan_ctx_buf[num - fr->num + i] ;
+			Scan_ctx_buf[i] = Scan_ctx_buf[num - fr->num + i];
 		num = fr->num;
 	}
 
@@ -1783,7 +1844,8 @@ scan_folder(struct fld_rng *fr) {
 }
 
 private void
-scan_init(unsigned int folders) {
+scan_init(unsigned int folders)
+{
 	Scan_ctx_folders = folders;
 	Scan_ctx_messages = 0;
 	Scan_ctx_buf_size = NUMBER_OF_FILE;
@@ -1799,7 +1861,8 @@ scan_init(unsigned int folders) {
  * reads from regular files.
  */
 private FILE *
-open_message(const char *name) {
+open_message(const char *name)
+{
 #if defined(HAVE_FCNTL_H) && defined(O_NONBLOCK)
 	int fd = open(name, O_RDONLY | O_NONBLOCK);
 	FILE *fp;
@@ -1815,11 +1878,12 @@ open_message(const char *name) {
 }
 
 private FILE *
-scan_getfile(char **filename, char **foldername) {
+scan_getfile(char **filename, char **foldername)
+{
 	static unsigned int i = 0, j = 0;
 	FILE *fp;
 
- again:
+again:
 	if (i == Scan_ctx_messages) {
 		if (j < Scan_ctx_folders) {
 			Scan_ctx_messages = scan_folder(&Folders[j++]);
@@ -1831,19 +1895,25 @@ scan_getfile(char **filename, char **foldername) {
 	*foldername = Folders[j - 1].folder;
 
 	while (i < Scan_ctx_messages) {
-		snprintf(Buf_filenm, sizeof(Buf_filenm), "%u", *(Scan_ctx_buf + i));
-		snprintf(Buf_filenm2, sizeof(Buf_filenm2), "%u%s", *(Scan_ctx_buf + i), Suffix);
+		snprintf(Buf_filenm, sizeof(Buf_filenm), "%u",
+		    *(Scan_ctx_buf + i));
+		snprintf(Buf_filenm2, sizeof(Buf_filenm2), "%u%s",
+		    *(Scan_ctx_buf + i), Suffix);
 		fp = open_message(Buf_filenm2);
-		if (fp == NULL) fp = open_message(Buf_filenm);
+		if (fp == NULL)
+			fp = open_message(Buf_filenm);
 		if (fp != NULL) {
 			i++;
 			*filename = Buf_filenm;
 			return fp;
 		}
-		snprintf(Buf_filenm, sizeof(Buf_filenm), "0%u", *(Scan_ctx_buf + i));
-		snprintf(Buf_filenm2, sizeof(Buf_filenm2), "0%u%s", *(Scan_ctx_buf + i), Suffix);
+		snprintf(Buf_filenm, sizeof(Buf_filenm), "0%u",
+		    *(Scan_ctx_buf + i));
+		snprintf(Buf_filenm2, sizeof(Buf_filenm2), "0%u%s",
+		    *(Scan_ctx_buf + i), Suffix);
 		fp = open_message(Buf_filenm2);
-		if (fp == NULL) fp = open_message(Buf_filenm);
+		if (fp == NULL)
+			fp = open_message(Buf_filenm);
 		if (fp != NULL) {
 			i++;
 			*filename = Buf_filenm;
@@ -1870,15 +1940,17 @@ exec_init(unsigned int num) /* num == 0 */
 	int childpid;
 	int pipes[2];
 
-	(void)num;	/* a func_init, as scan_init() */
+	(void)num; /* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
 	ch_folder(Current_folder);
 
-	if (pipe(pipes) != 0) warn_exit("can't open pipe.");
+	if (pipe(pipes) != 0)
+		warn_exit("can't open pipe.");
 	childpid = fork();
-	if (childpid < 0) warn_exit("can't fork.");
+	if (childpid < 0)
+		warn_exit("can't fork.");
 
 	if (childpid == 0) { /* I'm the child. */
 		int i = 0;
@@ -1898,7 +1970,8 @@ exec_init(unsigned int num) /* num == 0 */
 			p = Exec_arg;
 			Argvec[i++] = p;
 			while (i < lim) {
-				if ((p = strchr(p, SP)) == NULL) break;
+				if ((p = strchr(p, SP)) == NULL)
+					break;
 				*p++ = NUL;
 				Argvec[i++] = p;
 			}
@@ -1928,7 +2001,8 @@ exec_init(unsigned int num) /* num == 0 */
  * mewl's own exit status reflects it.
  */
 private int
-exec_wait(void) {
+exec_wait(void)
+{
 	int status;
 
 	if (Exec_pid <= 0)
@@ -1943,7 +2017,7 @@ exec_wait(void) {
 private void
 exec_init(unsigned int num) /* num == 0 */
 {
-	(void)num;	/* a func_init, as scan_init() */
+	(void)num; /* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
@@ -1951,7 +2025,8 @@ exec_init(unsigned int num) /* num == 0 */
 }
 
 private int
-exec_wait(void) {
+exec_wait(void)
+{
 	return 0; /* no child without fork() */
 }
 #endif /* HAVE_FORK */
@@ -1964,7 +2039,8 @@ exec_wait(void) {
  * rest is consumed.  Returns NULL only at end of input with no data.
  */
 private char *
-read_filename_line(char *buf, size_t size) {
+read_filename_line(char *buf, size_t size)
+{
 	size_t n = 0;
 	int c;
 
@@ -1978,17 +2054,20 @@ read_filename_line(char *buf, size_t size) {
 }
 
 private FILE *
-exec_getfile(char **filename, char **foldername) {
+exec_getfile(char **filename, char **foldername)
+{
 	FILE *fp;
 	char *p, *r;
 
 	*foldername = Current_folder;
-	while ((p = read_filename_line(Buf_filenm, sizeof(Buf_filenm))) != NULL) {
+	while (
+	    (p = read_filename_line(Buf_filenm, sizeof(Buf_filenm))) != NULL) {
 		if (STRCMP(p, CHDIR) == 0) {
 			no_fld_flag = 0;
 			default_fld_error_flag = 0;
 			p = p + strlen(CHDIR);
-			while (*p == SP || *p == TAB) p++;
+			while (*p == SP || *p == TAB)
+				p++;
 			if (strlen(p) >= sizeof(Current_folder))
 				warn_exit("folder name is too long.");
 			STRCPY(Current_folder, p);
@@ -1996,19 +2075,23 @@ exec_getfile(char **filename, char **foldername) {
 			*foldername = Current_folder;
 			continue;
 		}
-		if(default_fld_error_flag != 0)
+		if (default_fld_error_flag != 0)
 			warn_exit("default folder is not exist.");
-		while (*p == SP || *p == TAB) p++;
+		while (*p == SP || *p == TAB)
+			p++;
 		*filename = p;
 		if (ends_with(p, Suffix))
 			r = p + strlen(p) - Suffix_len;
 		else
 			r = NULL;
 		fp = open_message(*filename);
-		if (r != NULL) *r = NUL; /* remove suffix */
-		if (fp != NULL) return fp;
+		if (r != NULL)
+			*r = NUL; /* remove suffix */
+		if (fp != NULL)
+			return fp;
 		fp = open_message(*filename); /* try again without suffix */
-		if (fp != NULL) return fp;
+		if (fp != NULL)
+			return fp;
 	}
 	return NULL;
 }
@@ -2022,7 +2105,7 @@ exec_getfile(char **filename, char **foldername) {
 private void
 stdin_init(unsigned int num) /* num == 0 */
 {
-	(void)num;	/* a func_init, as scan_init() */
+	(void)num; /* a func_init, as scan_init() */
 	if (strcmp(Input_file, STDINFILE) != 0)
 		if (freopen(Input_file, FDREAD, stdin) == NULL)
 			warn_exit("can't open %s.", Input_file);
@@ -2040,12 +2123,14 @@ stdin_init(unsigned int num) /* num == 0 */
  */
 
 private void
-set_fld_rng(struct fld_rng *fr, char *arg1, char *arg2) {
+set_fld_rng(struct fld_rng *fr, char *arg1, char *arg2)
+{
 	char *folder = arg1;
 	char *range = NULL, *last = NULL;
 	char *p;
 
-	if (arg1 != NULL) range = strchr(arg1, SP);
+	if (arg1 != NULL)
+		range = strchr(arg1, SP);
 	if (range == NULL)
 		range = arg2;
 	else
@@ -2066,9 +2151,11 @@ set_fld_rng(struct fld_rng *fr, char *arg1, char *arg2) {
 		fr->num = 0;
 	}
 
-	if (folder == NULL) folder = INBOX;
+	if (folder == NULL)
+		folder = INBOX;
 	STRDUP(fr->folder, folder);
-	while ((p = strchr(fr->folder, FILE_SEPARATOR)) != NULL) *p = SP;
+	while ((p = strchr(fr->folder, FILE_SEPARATOR)) != NULL)
+		*p = SP;
 }
 
 /****************************************************************
@@ -2082,15 +2169,20 @@ set_fld_rng(struct fld_rng *fr, char *arg1, char *arg2) {
  * mangles UTF-8.  So Mew may send the pattern as hex digits instead.
  */
 private int
-hexval(int c) {
-	if (c >= '0' && c <= '9') return c - '0';
-	if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-	if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+hexval(int c)
+{
+	if (c >= '0' && c <= '9')
+		return c - '0';
+	if (c >= 'a' && c <= 'f')
+		return c - 'a' + 10;
+	if (c >= 'A' && c <= 'F')
+		return c - 'A' + 10;
 	return -1;
 }
 
 private char *
-unhex(const char *hex) {
+unhex(const char *hex)
+{
 	size_t len = strlen(hex), i;
 	char *buf;
 
@@ -2108,13 +2200,14 @@ unhex(const char *hex) {
 }
 
 int
-main(int argc, char **argv) {
+main(int argc, char **argv)
+{
 	int optc, rest;
 	int eflag = 0, nflag = 1, sflag = 0, wflag = 0;
 	int wait;
 	unsigned int lim = 0;
 	struct stat st;
-	int  (*func_print)(FILE *, char *, char *);
+	int (*func_print)(FILE *, char *, char *);
 	void (*func_init)(unsigned int);
 	FILE *(*func_getfile)(char **, char **);
 	FILE *fp, *sync = NULL;
@@ -2125,7 +2218,8 @@ main(int argc, char **argv) {
 	warn_prog = progname;
 	STRDUP(Mail_home, MAILHOME);
 
-	while ((optc = Getopt(argc, argv, "ab:c:d:e:f:hi:l:m:np:P:s:vwx:")) != EOF) {
+	while ((optc = Getopt(argc, argv, "ab:c:d:e:f:hi:l:m:np:P:s:vwx:")) !=
+	    EOF) {
 		switch (optc) {
 		case 'a':
 			All_fields++;
@@ -2182,7 +2276,7 @@ main(int argc, char **argv) {
 				warn_exit("too many folders.");
 			STRDUP(fld_rng, Optarg);
 			set_fld_rng(&Folders[lim++], fld_rng, NULL);
-			free(fld_rng);	/* set_fld_rng() copies the folder */
+			free(fld_rng); /* set_fld_rng() copies the folder */
 			sflag++;
 			break;
 		case 'v':
@@ -2205,7 +2299,8 @@ main(int argc, char **argv) {
 	rest = argc - Optind;
 
 	/* Suffix */
-	if (Suffix == NULL) STRDUP(Suffix, SUFFIX);
+	if (Suffix == NULL)
+		STRDUP(Suffix, SUFFIX);
 	Suffix_len = strlen(Suffix);
 
 	if (sflag == 0)
@@ -2218,7 +2313,8 @@ main(int argc, char **argv) {
 			set_fld_rng(&Folders[lim++], argv[Optind], NULL);
 			break;
 		case 2:
-			set_fld_rng(&Folders[lim++], argv[Optind], argv[Optind + 1]);
+			set_fld_rng(&Folders[lim++], argv[Optind],
+			    argv[Optind + 1]);
 			break;
 		default:
 			usage(progname);
@@ -2239,7 +2335,7 @@ main(int argc, char **argv) {
 	}
 
 	init_fields(fields); /* lengthy sometime */
-	free(fields);	/* init_fields() copies the fields */
+	free(fields);        /* init_fields() copies the fields */
 
 	if (pattern != NULL) {
 		pattern_init(pattern);
