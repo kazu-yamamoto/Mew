@@ -10463,6 +10463,7 @@ bottom, set as follows:
 @end ifset
 @kindex C-cC-e (Summary)
 @kindex C-uC-cC-e (Summary)
+@kindex C-uC-uC-cC-e (Summary)
 @kindex zz (Summary)
 @kindex h (Summary)
 @vindex mew-prog-text/html-ext
@@ -10605,61 +10606,64 @@ If you want to set it to "firefox", for example, configure like this:
 
 @ifset ja
 Emacs が xwidgets 付きでビルドされていて、グラフィカルなフレームで動い
-ている場合、@samp{C-cC-e} は HTML を外部のブラウザではなく、Emacs の中
-の xwidget-webkit で Message ウィンドウに表示します。外部のブラウザを使
-いたい場合は、以下のように設定して下さい。
+ている場合、以下のように設定すると、@samp{C-cC-e} は HTML を外部のブラ
+ウザではなく、Emacs の中の xwidget-webkit で Message ウィンドウに表示し
+ます。
 @end ifset
 @ifset en
 If Emacs is built with xwidgets and runs on a graphical frame,
 @samp{C-cC-e} displays HTML with xwidget-webkit in the Message window
-instead of an external browser.  To use an external browser, configure
-like this:
+instead of an external browser, if you configure like this:
 @end ifset
 
 @lisp
-(setq mew-html-ext-use-xwidget nil)
+(setq mew-html-ext-use-xwidget t)
 @end lisp
 
 @ifset ja
 @samp{C-cC-e} で表示する HTML は、ブラウザに渡す前に安全な形に変えられま
 す。メッセージ中の <meta> はすべて無効になるので、<meta
-http-equiv="refresh"> で別の URL へ移動することはありません。また先頭に
-Content-Security-Policy が置かれるので、スクリプト、フォームの送信、
-<base> は働かず、外部の画像、スタイルシート、フォントも取得されません。
-外部の画像を取得するのは、shr で表示する場合と同じく
-@code{mew-html-blocked-images} が @code{nil} のときだけです。ファイルは
-UTF-8 で書き出されます。
+http-equiv="refresh"> で別の URL へ移動することはありません。<link> も
+すべて無効になるので、<link rel="preconnect"> などで送信者のホストに接
+続することもありません。また先頭に Content-Security-Policy が置かれるの
+で、スクリプト、フォームの送信、<base> は働かず、外部の画像、スタイル
+シート、フォントも取得されません。外部の画像を取得するのは
+@code{mew-html-blocked-images} が @code{nil} のときだけです。
+Content-Security-Policy では正規表現を表せないので、
+@code{mew-html-blocked-images} が @code{nil} 以外なら、その正規表現にか
+かわらず、外部の画像はすべて取得されません。ファイルは UTF-8 で書き出さ
+れます。
 
 外部の内容を取得すると、メッセージを開いたこと、その日時、どこから開い
 たかが送信者に伝わります。信頼できるメッセージに限り、外部の画像、スタ
-イルシート、フォントを取得したい場合は、
-@code{mew-summary-execute-external-remote} を使います。このコマンドには
-キーが割り当てられていないので、たとえば以下のように設定して下さい。
-@code{mew-html-ext-allow-remote} を @code{t} にすると、常に取得します。
-どちらでもスクリプトは働きません。
+イルシート、フォントを取得したい場合は、@samp{C-uC-uC-cC-e} を使います。
+この時は <link> も無効になりません。@code{mew-html-ext-allow-remote} を
+@code{t} にすると、常に取得します。どちらでもスクリプトは働きません。
+HTML 以外のパートでは、@samp{C-uC-uC-cC-e} は @samp{C-uC-cC-e} と同じ
+です。
 @end ifset
 @ifset en
 HTML displayed by @samp{C-cC-e} is made safe before it is passed to a
 browser.  All <meta> elements of the message are disabled, so that
-<meta http-equiv="refresh"> cannot move to another URL.  A
+<meta http-equiv="refresh"> cannot move to another URL.  All <link>
+elements are disabled too, so that <link rel="preconnect"> and the
+like cannot connect to a host of the sender.  A
 Content-Security-Policy is put at the top, so that scripts, form
 submission and <base> do not work and remote images, style sheets and
 fonts are not fetched.  Remote images are fetched only if
-@code{mew-html-blocked-images} is @code{nil}, as with shr.  The file is
-written in UTF-8.
+@code{mew-html-blocked-images} is @code{nil}.  Since a
+Content-Security-Policy cannot express a regexp, any non-@code{nil}
+value of @code{mew-html-blocked-images} blocks all remote images,
+whatever the regexp is.  The file is written in UTF-8.
 
 Fetching remote content tells the sender that you opened the message,
 when and from where.  To fetch remote images, style sheets and fonts
-only for a message you trust, use
-@code{mew-summary-execute-external-remote}.  No key is bound to it, so
-bind one like this, for example.  If @code{mew-html-ext-allow-remote}
-is @code{t}, remote content is always fetched.  Scripts do not work in
-either case.
+only for a message you trust, type @samp{C-uC-uC-cC-e}.  Then <link>
+elements are not disabled.  If @code{mew-html-ext-allow-remote} is
+@code{t}, remote content is always fetched.  Scripts do not work in
+either case.  On a part other than HTML, @samp{C-uC-uC-cC-e} is the
+same as @samp{C-uC-cC-e}.
 @end ifset
-
-@lisp
-(define-key mew-summary-mode-map "\C-cw" 'mew-summary-execute-external-remote)
-@end lisp
 
 @ifset ja
 リンクを押すと、そのページへ移動します。cid: で参照する画像

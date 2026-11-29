@@ -1683,26 +1683,29 @@ not affected.  If nil, all images are fetched."
   "*If non-nil, an HTML part opened by `mew-summary-execute-external'
 is made safe before it is shown.  All <meta> elements of the message
 are disabled, so that <meta http-equiv=\"refresh\"> cannot move to
-another URL, and a Content-Security-Policy is put at the top so that
-scripts, form submission and <base> do not work and remote content
-is not fetched.
-Remote images are fetched only if `mew-html-blocked-images' is nil,
-as with shr.  See also `mew-html-ext-allow-remote'.  The file is
-written in UTF-8.
+another URL, and so are all <link> elements, so that
+<link rel=\"preconnect\"> cannot connect to a host of the sender.  A
+Content-Security-Policy is put at the top so that scripts, form
+submission and <base> do not work and remote content is not fetched.
+Remote images are fetched only if `mew-html-blocked-images' is nil.
+Since a Content-Security-Policy cannot express a regexp, any other
+value of `mew-html-blocked-images' blocks all remote images.  See
+also `mew-html-ext-allow-remote'.  The file is written in UTF-8.
 If nil, the part is written as it is in its own charset."
   :group 'mew-message
   :type 'boolean)
 
 (defcustom mew-html-ext-allow-remote nil
   "*If non-nil, an HTML part made safe by `mew-html-ext-sanitize' may
-fetch remote images, style sheets and fonts.  Scripts are still
-blocked.  Remote content tells the sender that you opened the
-message, when and from where.  Rather than setting this, use
-`mew-summary-execute-external-remote' for a message you trust."
+fetch remote images, style sheets and fonts, and its <link> elements
+are kept.  Scripts are still blocked.  Remote content tells the
+sender that you opened the message, when and from where.  Rather
+than setting this, type `mew-summary-execute-external' with two
+prefix arguments (C-u C-u C-c C-e) on a message you trust."
   :group 'mew-message
   :type 'boolean)
 
-(defcustom mew-html-ext-use-xwidget t
+(defcustom mew-html-ext-use-xwidget nil
   "*If non-nil, an HTML part opened by `mew-summary-execute-external'
 is shown with xwidget-webkit inside Emacs when Emacs supports it,
 that is, Emacs is built with xwidgets and the frame is graphical.

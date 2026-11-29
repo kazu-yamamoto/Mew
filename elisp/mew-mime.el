@@ -358,20 +358,23 @@ non-nil, remote images, style sheets and fonts are allowed."
 	    "; font-src data:" rem
 	    "; img-src data:" (if (or images remote) " https: http:" ""))))
 
-(defun mew-html-neutralize-meta ()
-  "Turn every <meta> element in the current buffer into <basefont>.
-<meta http-equiv=\"refresh\"> moves to another URL without any
-action of the user, and a Content-Security-Policy cannot stop it.
-Since an attribute value can be written with character references
-such as \"&#114;efresh\", attributes are not looked at.  The tag
-name, which cannot be written so, is replaced instead.  <basefont>
-is a void element allowed in <head> like <meta>, so the document
+(defun mew-html-neutralize-tags (names)
+  "Turn every element named one of NAMES in the current buffer into
+<basefont>.  <meta http-equiv=\"refresh\"> moves to another URL
+without any action of the user, and <link rel=\"preconnect\"> or
+<link rel=\"prefetch\"> connects to a host chosen by the sender, but a
+Content-Security-Policy stops neither of them.  Since an attribute
+value can be written with character references such as
+\"&#114;efresh\", attributes are not looked at.  The tag name, which
+cannot be written so, is replaced instead.  <basefont> is a void
+element allowed in <head> like <meta> and <link>, so the document
 tree does not change, and modern browsers do nothing for it.
 A tag name ends with a white space, \"/\" or \">\"."
-  (let ((case-fold-search t))
+  (let ((case-fold-search t)
+	(regex (concat "<" (regexp-opt names) "\\([\t\n\f\r />]\\|\\'\\)")))
     (save-excursion
       (goto-char (point-min))
-      (while (re-search-forward "<meta\\([\t\n\f\r />]\\|\\'\\)" nil t)
+      (while (re-search-forward regex nil t)
 	(replace-match "<basefont\\1" t)))))
 
 (defun mew-html-insert-head (csp)
@@ -401,16 +404,21 @@ beginning, since it wins over any charset declaration."
 (defun mew-html-write-safe-file (begin end file)
   "Write the HTML between BEGIN and END to FILE in UTF-8, made safe.
 The <meta> elements of the message are disabled with
-`mew-html-neutralize-meta', and a Content-Security-Policy made by
-`mew-html-csp' is put.  Remote images are allowed if
+`mew-html-neutralize-tags', and so are the <link> elements unless
+`mew-html-ext-allow-remote' is non-nil, and a Content-Security-Policy
+made by `mew-html-csp' is put.  Remote images are allowed if
 `mew-html-blocked-images' is nil, and remote content is allowed if
-`mew-html-ext-allow-remote' is non-nil."
+`mew-html-ext-allow-remote' is non-nil.  Since a CSP cannot express
+a regexp, any non-nil `mew-html-blocked-images' blocks all remote
+images."
   (let ((buf (current-buffer))
 	(csp (mew-html-csp (null mew-html-blocked-images)
 			   mew-html-ext-allow-remote)))
     (with-temp-buffer
       (insert-buffer-substring buf begin end)
-      (mew-html-neutralize-meta)
+      (mew-html-neutralize-tags (if mew-html-ext-allow-remote
+				    '("meta")
+				  '("meta" "link")))
       (mew-html-insert-head csp)
       (mew-frwlet mew-cs-dummy mew-cs-m17n
 	(write-region (point-min) (point-max) file nil 'no-msg)))))
@@ -427,11 +435,22 @@ The <meta> elements of the message are disabled with
        (display-graphic-p)))
 
 (defun mew-html-xwidget-open (file)
-  "Show FILE with xwidget-webkit in the Message window."
-  (let ((win (get-buffer-window (mew-buffer-message))))
+  "Show FILE with xwidget-webkit in the Message window.
+If there is no Message window, another window is used so that the
+selected one, usually Summary, stays."
+  (let ((win (get-buffer-window (mew-buffer-message)))
+	(url (concat "file://" (expand-file-name file))))
     (save-selected-window
-      (if win (select-window win))
-      (xwidget-webkit-browse-url (concat "file://" (expand-file-name file))))))
+      (if win
+	  (progn
+	    (select-window win)
+	    (xwidget-webkit-browse-url url))
+	;; xwidget-webkit shows its buffer with switch-to-buffer.
+	(let ((switch-to-buffer-obey-display-actions t)
+	      (display-buffer-overriding-action
+	       '((display-buffer-reuse-window display-buffer-pop-up-window)
+		 (inhibit-same-window . t))))
+	  (xwidget-webkit-browse-url url))))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -782,6 +801,12 @@ which you want to use.
 If executed with `\\[universal-argument]', you can specify a
 command to be executed.
 
+If executed with `\\[universal-argument] \\[universal-argument]' on an HTML part, the part may fetch
+remote images, style sheets and fonts.  See `mew-html-ext-allow-remote'.
+Remote content tells the sender that you opened the message, so use
+this only for a message you trust.  On other parts, this is the same
+as `\\[universal-argument]'.
+
 See `mew-mime-content-type' to know how actions can be defined."
   (interactive "P")
   (mew-summary-msg-or-part
@@ -795,7 +820,7 @@ See `mew-mime-content-type' to know how actions can be defined."
 	  (ct (mew-syntax-get-value ctl 'cap))
 	  (win (selected-window))
 	  begin end params cdpl fname program options async was-apo erase-p
-	  pro-opt ent1 ent2)
+	  pro-opt ent1 ent2 remote)
      (when (and (string= ct mew-ct-msg)
 		(or (not ask-command)
 		    (not (y-or-n-p "Save the entire message (y) or the first part (n)? "))))
@@ -814,6 +839,9 @@ See `mew-mime-content-type' to know how actions can be defined."
 		   'mew-mime-application/octet-stream))
        (setq ct (mew-summary-ask-ct ct fname))
        (setq was-apo t))
+     (when (mew-html-ext-remote-p ask-command ct)
+       (setq ask-command nil)
+       (setq remote t))
      (if (not ask-command)
 	 (setq program (mew-ctdb-prog (mew-ctdb-by-ct ct)))
        (setq pro-opt (mew-input-command mew-default-external-program))
@@ -864,26 +892,25 @@ See `mew-mime-content-type' to know how actions can be defined."
      (mew-window-configure 'message)
      (if erase-p (mew-erase-buffer))
      ;; message buffer
-     (unwind-protect
-	 (mew-elet
-	  (cond
-	   ((stringp program)
-	    (mew-summary-execute-program
-	     program ct ctl cache begin end params fname options async))
-	   ((symbolp program)
-	    (mew-summary-execute-symbol
-	     program ct ctl cache begin end params fname was-apo)))
-	  (mew-summary-display-postscript 'no-hook))
-       (select-window win)))))
+     (let ((mew-html-ext-allow-remote (or remote mew-html-ext-allow-remote)))
+       (unwind-protect
+	   (mew-elet
+	    (cond
+	     ((stringp program)
+	      (mew-summary-execute-program
+	       program ct ctl cache begin end params fname options async))
+	     ((symbolp program)
+	      (mew-summary-execute-symbol
+	       program ct ctl cache begin end params fname was-apo)))
+	    (mew-summary-display-postscript 'no-hook))
+	 (select-window win))))))
 
-(defun mew-summary-execute-external-remote ()
-  "Like `mew-summary-execute-external', but an HTML part may fetch
-remote images, style sheets and fonts.  See
-`mew-html-ext-allow-remote'.  Remote content tells the sender that
-you opened the message, so use this only for a message you trust."
-  (interactive)
-  (let ((mew-html-ext-allow-remote t))
-    (mew-summary-execute-external)))
+(defun mew-html-ext-remote-p (ask-command ct)
+  "Return non-nil if CT is Text/Html and ASK-COMMAND is the raw
+prefix argument of \\[universal-argument] \\[universal-argument], that is, the part may fetch
+remote content."
+  (and (equal ask-command '(16))
+       (string= (capitalize ct) mew-ct-htm)))
 
 (defun mew-summary-execute-symbol (program ct _ctl cache begin end params fname was-apo)
   (cond
