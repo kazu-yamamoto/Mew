@@ -2718,7 +2718,18 @@ the history right after, so it is left as it was."
 		   . ,(concat "\ufeff<?xml version=\"1.0\"?>\n<!-- a\n<!DOCTYPE b> -->\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0//EN\">"
 			      head "x"))
 		  ;; An unterminated comment would hide what follows it.
-		  ("<!-- x" . ,(concat "\ufeff" head "<!-- x"))))
+		  ("<!-- x" . ,(concat "\ufeff" head "<!-- x"))
+		  ;; A comment ends where a browser ends it, so that what
+		  ;; follows it does not come before the CSP.
+		  ("<!--x--!><img src=x><!-- -->"
+		   . ,(concat "\ufeff<!--x--!>" head "<img src=x><!-- -->"))
+		  ("<!--><img src=x><!-- -->"
+		   . ,(concat "\ufeff<!-->" head "<img src=x><!-- -->"))
+		  ("<!---><img src=x><!-- -->"
+		   . ,(concat "\ufeff<!--->" head "<img src=x><!-- -->"))
+		  ("<!---->x" . ,(concat "\ufeff<!---->" head "x"))
+		  ("<!--a--!--><!DOCTYPE html>x"
+		   . ,(concat "\ufeff<!--a--!--><!DOCTYPE html>" head "x"))))
       (with-temp-buffer
 	(insert (car tc))
 	(mew-html-insert-head "X")

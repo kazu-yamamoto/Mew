@@ -388,12 +388,20 @@ beginning, since it wins over any charset declaration."
       (delete-char 1))
     (insert ?\ufeff)
     ;; White spaces, comments and an XML declaration may come
-    ;; before <!DOCTYPE>.
+    ;; before <!DOCTYPE>.  A comment has to end where a browser ends
+    ;; it, that is, at "-->" or "--!>", or right away at "<!-->" or
+    ;; "<!--->".  Otherwise what follows "<!--x--!>" would come
+    ;; before the CSP and work without it.  If a comment is not
+    ;; closed, the head goes before it.
     (while (cond
 	    ((looking-at "[ \t\n\f\r]+\\|<\\?[^>]*>")
 	     (goto-char (match-end 0)))
 	    ((looking-at "<!--")
-	     (search-forward "-->" nil t))))
+	     (let ((start (point)))
+	       (goto-char (match-end 0))
+	       (or (and (looking-at "-?>") (goto-char (match-end 0)))
+		   (re-search-forward "--!?>" nil t)
+		   (progn (goto-char start) nil))))))
     (if (looking-at "<!doctype[^>]*>")
 	(goto-char (match-end 0)))
     (insert "\n<meta charset=\"utf-8\">\n"
