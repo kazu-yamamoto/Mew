@@ -78,6 +78,10 @@ security, and all Lisp files now use lexical binding.
 * With `mew-master-passwd-type` set to `auth-source`, OAuth2 tokens
   are kept in memory for the session.
   [#308](https://github.com/kazu-yamamoto/Mew/pull/308)
+* `C-c C-e` on an HTML part no longer loads remote content or runs
+  scripts in the external browser; the file is written in UTF-8.  Use
+  `C-u C-u C-c C-e` for a message you trust.
+  [#376](https://github.com/kazu-yamamoto/Mew/pull/376)
 
 ### Security
 
@@ -153,6 +157,10 @@ security, and all Lisp files now use lexical binding.
 * All Lisp files use lexical binding, and the build fails on a
   byte-compile warning.
   [#244](https://github.com/kazu-yamamoto/Mew/pull/244)–[#254](https://github.com/kazu-yamamoto/Mew/pull/254)
+* `C-c C-e` makes HTML safe (Content-Security-Policy, `<meta>` and
+  `<link>` disabled) and, if `mew-html-ext-use-xwidget` is non-nil,
+  shows it with xwidget-webkit inside Emacs.
+  [#376](https://github.com/kazu-yamamoto/Mew/pull/376)
 
 ### Bug fixes
 
