@@ -10667,15 +10667,18 @@ same as @samp{C-uC-cC-e}.
 
 @ifset ja
 リンクを押すと、そのページへ移動します。cid: で参照する画像
-(Multipart/Related) は表示されません。HTML を書き換えずにそのままブラウ
-ザに渡したい場合は、以下のように設定して下さい。この場合、ファイルは
-HTML 自身の文字コードで書き出されます。
+(Multipart/Related) は表示されません。安全な形に変えるのは HTML のパー
+トだけで、Text/XML と Application/XML のパートはそのままブラウザに渡さ
+れます。HTML を書き換えずにそのままブラウザに渡したい場合は、以下のよう
+に設定して下さい。この場合、ファイルは HTML 自身の文字コードで書き出さ
+れます。
 @end ifset
 @ifset en
 Clicking a link moves to the page.  Images referred to by cid:
-(Multipart/Related) are not displayed.  To pass HTML to a browser as it
-is, configure like this.  Then the file is written in the charset of
-the HTML.
+(Multipart/Related) are not displayed.  Only HTML parts are made safe;
+Text/XML and Application/XML parts are passed to a browser as they
+are.  To pass HTML to a browser as it is, configure like this.  Then
+the file is written in the charset of the HTML.
 @end ifset
 
 @lisp

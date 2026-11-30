@@ -1691,6 +1691,8 @@ Remote images are fetched only if `mew-html-blocked-images' is nil.
 Since a Content-Security-Policy cannot express a regexp, any other
 value of `mew-html-blocked-images' blocks all remote images.  See
 also `mew-html-ext-allow-remote'.  The file is written in UTF-8.
+Only HTML parts are made safe; Text/XML and Application/XML parts are
+passed to a browser as they are.
 If nil, the part is written as it is in its own charset."
   :group 'mew-message
   :type 'boolean)

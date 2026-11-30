@@ -21,7 +21,8 @@
    (t
     (require 'mew-unix)))
   (declare-function w3m-region "w3m.el")
-  (declare-function xwidget-webkit-browse-url "xwidget" (url &optional new-session))
+  (declare-function xwidget-webkit-browse-url "xwidget"
+		    (url &optional new-session))
   (declare-function w3m-expand-file-name-as-url "w3m.el"))
 
 (defvar mew-process-file-alist nil)
@@ -380,19 +381,20 @@ A tag name ends with a white space, \"/\" or \">\"."
 (defun mew-html-insert-head (csp)
   "Put the UTF-8 charset and CSP at the top of the HTML in the current buffer.
 They go after <!DOCTYPE>, since anything else before it would
-put the browser into the quirks mode.  A BOM is put at the very
-beginning, since it wins over any charset declaration."
+put the browser into the quirks mode.  White spaces, comments and an
+XML declaration may come before <!DOCTYPE>.  A comment ends where a
+browser ends it, that is, at \"-->\" or \"--!>\", or right away at
+\"<!-->\" or \"<!--->\"; otherwise what follows \"<!--x--!>\" would
+come before the CSP and work without it.  If a comment is not closed,
+they go before it.  A BOM is put at the very beginning, since it wins
+over any charset declaration."
   (let ((case-fold-search t))
     (goto-char (point-min))
     (when (eq (char-after) ?\ufeff)
       (delete-char 1))
     (insert ?\ufeff)
-    ;; White spaces, comments and an XML declaration may come
-    ;; before <!DOCTYPE>.  A comment has to end where a browser ends
-    ;; it, that is, at "-->" or "--!>", or right away at "<!-->" or
-    ;; "<!--->".  Otherwise what follows "<!--x--!>" would come
-    ;; before the CSP and work without it.  If a comment is not
-    ;; closed, the head goes before it.
+    ;; Skip what may come before <!DOCTYPE>.  A comment ends as a
+    ;; browser ends it (see the docstring).
     (while (cond
 	    ((looking-at "[ \t\n\f\r]+\\|<\\?[^>]*>")
 	     (goto-char (match-end 0)))
@@ -809,8 +811,9 @@ which you want to use.
 If executed with `\\[universal-argument]', you can specify a
 command to be executed.
 
-If executed with `\\[universal-argument] \\[universal-argument]' on an HTML part, the part may fetch
-remote images, style sheets and fonts.  See `mew-html-ext-allow-remote'.
+If executed with `\\[universal-argument] \\[universal-argument]' on an HTML
+part, the part may fetch remote images, style sheets and fonts.  See
+`mew-html-ext-allow-remote'.
 Remote content tells the sender that you opened the message, so use
 this only for a message you trust.  On other parts, this is the same
 as `\\[universal-argument]'.
@@ -915,8 +918,8 @@ See `mew-mime-content-type' to know how actions can be defined."
 
 (defun mew-html-ext-remote-p (ask-command ct)
   "Return non-nil if CT is Text/Html and ASK-COMMAND is the raw
-prefix argument of \\[universal-argument] \\[universal-argument], that is, the part may fetch
-remote content."
+prefix argument of \\[universal-argument] \\[universal-argument], that is,
+the part may fetch remote content."
   (and (equal ask-command '(16))
        (string= (capitalize ct) mew-ct-htm)))
 
