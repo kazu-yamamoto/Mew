@@ -161,6 +161,10 @@ security, and all Lisp files now use lexical binding.
   `<link>` disabled) and, if `mew-html-ext-use-xwidget` is non-nil,
   shows it with xwidget-webkit inside Emacs.
   [#376](https://github.com/kazu-yamamoto/Mew/pull/376)
+* The case can be chosen by From: (`mew-case-guess-by-from`, also when
+  cycling From: with `C-c TAB`), and `mew-case-guess-first-match` uses
+  only the first matching guess.
+  [#373](https://github.com/kazu-yamamoto/Mew/pull/373)
 
 ### Bug fixes
 
@@ -266,6 +270,11 @@ security, and all Lisp files now use lexical binding.
 * IMAP: recovering marks after fetching from a large mailbox takes
   linear time; it used to take hours for some 100,000 messages.
   [#377](https://github.com/kazu-yamamoto/Mew/pull/377)
+* A decoded name with a comma or other specials, such as
+  "Last, First", is quoted so that a reply does not split it into
+  addresses; a quoted name with non-ASCII characters is sent as
+  encoded-words instead of an error.
+  [#380](https://github.com/kazu-yamamoto/Mew/pull/380)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
 * POP3 to Microsoft 365 with XOAUTH2 is documented.
