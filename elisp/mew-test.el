@@ -2931,6 +2931,57 @@ the history right after, so it is left as it was."
   (should-not (mew-html-ext-remote-p '(16) "Text/Plain"))
   (should-not (mew-html-ext-remote-p '(16) "Application/Pdf")))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; mew-bq.el: specials in decoded names
+;;;
+
+(defun mew-test-decode-from (str)
+  (mew-regex-setup)
+  (with-temp-buffer
+    (insert str)
+    (mew-header-decode-region "From:" (point-min) (point-max))
+    (buffer-string)))
+
+(defun mew-test-encode-addr (str)
+  (with-temp-buffer
+    (mew-header-encode-addr str)
+    (buffer-string)))
+
+(ert-deftest mew-test-decode-quote-phrase ()
+  "A decoded name with specials is quoted, so its comma does not split it."
+  (dolist (tc '(("=?ISO-2022-JP?B?Rmlyc3RuYW1lLCBMYXN0bmFtZQ==?= <u@example.com>"
+		 . "\"Firstname, Lastname\" <u@example.com>")
+		("=?UTF-8?B?5bGx55SwLCDlpKrpg44=?= <u@example.com>, b@example.com"
+		 . "\"山田, 太郎\" <u@example.com>, b@example.com")
+		;; Later encoded-words are still decoded.
+		("=?UTF-8?B?LA==?= x =?UTF-8?B?5bGx55Sw?= <u@example.com>"
+		 . "\",\" x 山田 <u@example.com>")
+		;; " and \ are escaped.
+		("=?UTF-8?Q?a=22b=5Cc=2C?= <u@example.com>"
+		 . "\"a\\\"b\\\\c,\" <u@example.com>")
+		;; Names without specials and comments are left alone.
+		("=?UTF-8?B?5bGx55Sw5aSq6YOO?= <u@example.com>"
+		 . "山田太郎 <u@example.com>")
+		("u@example.com (=?UTF-8?B?5bGx55SwLCDlpKrpg44=?=)"
+		 . "u@example.com (山田, 太郎)")))
+    (let ((dec (mew-test-decode-from (car tc))))
+      (should (equal dec (cdr tc)))
+      (should (equal (mew-addrstr-parse-syntax-list dec ?, t)
+		     (if (string-match "b@" dec)
+			 '("u@example.com" "b@example.com")
+		       '("u@example.com")))))))
+
+(ert-deftest mew-test-encode-quoted-non-ascii ()
+  "A quoted name with non-ASCII characters is sent as encoded-words."
+  (dolist (tc '(("\"山田, 太郎\" <u@example.com>, b@example.com")
+		;; Quotes come back only if needed.
+		("x \"山田\" <u@example.com>" . "x 山田 <u@example.com>")
+		("\"a\\\"b,c\" <u@example.com>")))
+    (let ((enc (mew-test-encode-addr (car tc))))
+      (should-not (string-match "[^\0-\177]" enc))
+      (should (equal (mew-test-decode-from enc) (or (cdr tc) (car tc)))))))
+
 (provide 'mew-test)
 
 ;;; Copyright Notice:

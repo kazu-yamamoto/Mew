@@ -336,15 +336,24 @@
      (mew-header-encode-text (substring str bound SBOUND) ,opt)
      (insert (substring str SBOUND i)))))
 
+(defun mew-header-encode-quoted (qstr)
+  "Insert QSTR, the inside of a quoted-string with non-ASCII
+characters, as encoded-words, since RFC 2047 does not allow
+encoded-words in a quoted-string."
+  (let ((text (replace-regexp-in-string "\\\\\\(.\\)" "\\1" qstr)))
+    (unless (memq (char-before) '(nil ?\s ?\t ?\n))
+      (insert " "))
+    (insert (mapconcat #'identity (mew-header-encode-string text) " "))))
+
 (defun mew-header-encode-addr (str)
   (let* ((len (length str))
 	 (i 0) (bound 0) (status 'space)
-	 SBOUND open c I)
+	 SBOUND open c I non-ascii)
     ;; status space, ascii, non-ascii, non-ascii-space
     ;; assumptions:
     ;;  <> does not contain non-ascii characters.
     ;;  () does not recurse.
-    ;; if " " contains non-ascii, cause an error.
+    ;; if " " contains non-ascii, it becomes encoded-words.
     (while (< i len)
       (setq c (aref str i))
       (cond
@@ -352,6 +361,7 @@
        ((char-equal c ?\")
 	(setq I (1+ i))
 	(setq open t)
+	(setq non-ascii nil)
 	(catch 'quote
 	  (while (< I len)
 	    (setq c (aref str I))
@@ -359,13 +369,19 @@
 	     ((char-equal c ?\")
 	      (setq open nil)
 	      (throw 'quote nil))
+	     ((char-equal c ?\\)
+	      (setq I (1+ I)))
 	     ((> c 127)
-	      (mew-encode-error
-	       "Only ASCII is allowed in quoted-string in the header")))
+	      (setq non-ascii t)))
 	    (setq I (1+ I))))
 	(if open
 	    (mew-encode-error "Quote string must be closed in the header"))
-	(mew-header-encode-cond ?a)
+	(if (not non-ascii)
+	    (mew-header-encode-cond ?a)
+	  (mew-header-encode-cond2 nil)
+	  (mew-header-encode-quoted (substring str (1+ i) I))
+	  (setq bound (1+ I))
+	  (setq status 'space))
 	(setq i I))
        ;; end of quote
        ;; comment
@@ -656,6 +672,23 @@
     (beginning-of-line)
     (char-equal (following-char) ?\")))
 
+(defun mew-header-decode-in-comment-p (beg)
+  (let ((text (mew-buffer-substring (line-beginning-position) beg)))
+    (> (length (replace-regexp-in-string "[^(]" "" text))
+       (length (replace-regexp-in-string "[^)]" "" text)))))
+
+(defun mew-header-decode-quote-phrase (beg)
+  "Quote the text decoded between BEG and point if it has specials.
+RFC 2047 allows an encoded-word to stand for \"Last, First\", whose
+comma would otherwise split the address."
+  (let ((text (mew-buffer-substring beg (point))))
+    (when (and (string-match "[][()<>@,;:\\\"]" text)
+	       (not (mew-header-decode-in-comment-p beg)))
+      (delete-region beg (point))
+      ;; Put it on its own line as the other quoted strings.
+      (insert "\n\"" (replace-regexp-in-string "[\\\"]" "\\\\\\&" text)
+	      "\"\n"))))
+
 (defun mew-header-decode-in-addr-spec ()
   (eq (get-text-property (match-beginning 0) 'mew-addr-spec) t))
 
@@ -790,9 +823,11 @@ That is, each line may be more than 75."
 		(while (looking-at mew-header-decode-regex2)
 		  (mew-header-decode-string key))))
 	     (t
-	      (mew-header-decode-string key)
-	      (while (looking-at mew-header-decode-regex2)
-		(mew-header-decode-string key)))))
+	      (let ((beg (match-beginning 0)))
+		(mew-header-decode-string key)
+		(while (looking-at mew-header-decode-regex2)
+		  (mew-header-decode-string key))
+		(mew-header-decode-quote-phrase beg)))))
 	  ;; Getting back to the original
 	  (goto-char (point-min))
 	  (while (re-search-forward "\n" nil t)
