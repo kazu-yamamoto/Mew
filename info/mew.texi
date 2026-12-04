@@ -6270,12 +6270,52 @@ PGP/MIME, not to old PGP. If you want to create old PGP signature with
 @samp{mew-protect-privacy-with-old-pgp-signature} to @samp{t}.
 @end ifset
 
+@vindex mew-use-pgp-loopback-pinentry
 @ifset ja
-PGP/MIME や S/MIME のために Mew は GnuPG 1.x と 2.0 をサポートしていますが、
-2.1 はサポートしていません。
+PGP/MIME のために、Mew は GnuPG 1.x と 2.x をサポートしています。GnuPG
+2.1 以降では、gpg-agent がパスフレーズを管理します。
+@samp{mew-use-pgp-loopback-pinentry} が @samp{t} (初期値)の場合、Mew が
+自分でパスフレーズを訊き、それを GnuPG に渡します
+(@samp{--pinentry-mode loopback})。これは、
+@samp{mew-use-master-passwd} のパスワードファイルにも使われます。
 @end ifset
 @ifset en
-For PGP/MIME and S/MIME, Mew supports GnuPG 1.x and 2.0, not 2.1.
+For PGP/MIME, Mew supports GnuPG 1.x and 2.x. From GnuPG 2.1,
+gpg-agent manages passphrases. If
+@samp{mew-use-pgp-loopback-pinentry} is @samp{t} (the default), Mew
+asks for the passphrase itself and hands it to GnuPG
+(@samp{--pinentry-mode loopback}). This is also used for the password file
+of @samp{mew-use-master-passwd}.
+@end ifset
+
+@ifset ja
+gpg-agent に "no-allow-loopback-pinentry" が設定されていると、GnuPG は
+これを拒否し、Mew はその旨を表示します。その場合は、
+@samp{mew-use-pgp-loopback-pinentry} を @samp{nil} にし、gpg-agent に
+mew-pinentry を使わせて下さい。mew-pinentry は、Mew が答えられるように、
+GnuPG の端末でパスフレーズを訊きます。"~/.gnupg/gpg-agent.conf" に
+以下を加え、gpg-agent を再起動します(@samp{gpgconf --kill gpg-agent})。
+@end ifset
+@ifset en
+If gpg-agent is told "no-allow-loopback-pinentry", GnuPG refuses this
+and Mew says so. Then set @samp{mew-use-pgp-loopback-pinentry} to
+@samp{nil} and let gpg-agent use mew-pinentry, which asks on the
+terminal of GnuPG where Mew can answer. Put the following to
+"~/.gnupg/gpg-agent.conf" and restart gpg-agent (@samp{gpgconf --kill
+gpg-agent}):
+@end ifset
+
+@example
+pinentry-program /usr/local/bin/mew-pinentry
+@end example
+
+@ifset ja
+@samp{mew-use-pgp-loopback-pinentry} が @samp{nil} で、他の pinentry
+を使っている場合は、Mew ではなくその pinentry がパスフレーズを訊きます。
+@end ifset
+@ifset en
+With @samp{nil} and another pinentry program, that program asks
+instead of Mew.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -12342,6 +12382,16 @@ You can automatically set the "case" in Draft mode.
 この変数が @samp{t} の場合、返答によって草稿が用意されたときに、
 @samp{mew-case-guess-when-replied-alist} に従ってケースが設定される。初
 期値は @samp{t}。
+@item mew-case-guess-first-match
+この変数が @samp{t} の場合、推測で一致したケースのうち、最初のものだけが
+使われる。規則は alist の順に試される。@samp{nil} の場合は、
+一致したすべてのケースが使われる。初期値は @samp{nil}。
+@item mew-case-guess-by-from
+この変数が @samp{t} の場合、草稿のケースが From: に従う。
+@samp{mew-config-alist} で From: のアドレスが同じケースが、
+@samp{C-cTAB} で From: を循環させたときと、草稿を送信するときに選ばれる。
+手で変更した From: は、@samp{mew-case-guess-when-composed} よりも
+優先される。初期値は @samp{nil}。
 @end ifset
 @ifset en
 @item mew-case-guess-when-prepared
@@ -12356,6 +12406,16 @@ default is @samp{nil}.
 If this variable is @samp{t}, the "case" is automatically guessed
 according @samp{mew-case-guess-when-replied-alist} when a draft is
 prepared by replying. The default is @samp{t}.
+@item mew-case-guess-first-match
+If this variable is @samp{t}, only the first "case" matched by a guess
+is used. Rules are tried in the order of the alist. If @samp{nil}, all
+matched "cases" are used. The default is @samp{nil}.
+@item mew-case-guess-by-from
+If this variable is @samp{t}, the "case" of a draft follows its
+From:. The "case" whose From: in @samp{mew-config-alist} has the same
+address is chosen when From: is cycled with @samp{C-cTAB} and when the
+draft is sent. A From: changed by hand wins over
+@samp{mew-case-guess-when-composed}. The default is @samp{nil}.
 @end ifset
 @end vtable
 
