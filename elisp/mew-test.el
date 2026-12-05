@@ -2100,6 +2100,30 @@ when composed.  Otherwise the guess works as before."
        (let ((mew-case-guess-first-match t))
          (should (equal (mew-draft-get-case-by-guess) "a")))))))
 
+(ert-deftest mew-test-set-case-by-from-keeps-point ()
+  "Cycling From: keeps point at its end and the header keymap (#383)."
+  (mew-test-with-cases
+   (with-temp-buffer
+     (setq major-mode 'mew-draft-mode)
+     (let ((inhibit-read-only t))
+       (insert "To: x@example.net\nFrom: me@a.example.org\nSubject: s\n")
+       (let ((sep (point)))
+         (insert mew-header-separator "\n")
+         (put-text-property sep (point) 'read-only t))
+       (insert "body\n"))
+     (mew-draft-header-keymap)
+     (goto-char (point-min))
+     (search-forward "a.example.org")
+     ;; highlighting the header deletes its overlays
+     (let ((mew-case-guess-by-from t)
+           (mew-use-highlight-header t))
+       (mew-draft-set-case-by-from))
+     (should (equal (mew-tinfo-get-case) "a"))
+     (should (looking-at "\nSubject:"))
+     (let ((map (mew-tinfo-get-header-keymap)))
+       (should (overlay-buffer map))
+       (should (eq (overlay-get map 'local-map) mew-draft-header-map))))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
 ;;; mew-draft.el: a read-only body
