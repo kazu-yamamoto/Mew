@@ -54,6 +54,9 @@ warn_exit(const char *fmt, ...)
 {
 	va_list ap;
 
+	/* Write out what is buffered first, so that the message comes
+	   after it when stdout and stderr go to the same place. */
+	fflush(stdout);
 	if (warn_prog != NULL)
 		fprintf(stderr, "%s: ", warn_prog);
 	va_start(ap, fmt);

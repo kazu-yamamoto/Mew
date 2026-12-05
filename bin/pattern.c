@@ -105,7 +105,13 @@ Ungetc() {
  *
  */
 
-private char Keyval[BUFSIZ];
+/*
+ * The longest token of a pattern, NUL included.  Not BUFSIZ, which is
+ * 8192 with glibc, 1024 on macOS and 512 with MSVC and MinGW.
+ */
+#define KEYVAL_MAX	1024
+
+private char Keyval[KEYVAL_MAX];
 
 /* Append c to Keyval at index i with a bounds check. Returns the next index. */
 private int
