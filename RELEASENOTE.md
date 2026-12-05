@@ -165,6 +165,7 @@ security, and all Lisp files now use lexical binding.
   cycling From: with `C-c TAB`), and `mew-case-guess-first-match` uses
   only the first matching guess.
   [#373](https://github.com/kazu-yamamoto/Mew/pull/373)
+  [#385](https://github.com/kazu-yamamoto/Mew/pull/385)
 
 ### Bug fixes
 
