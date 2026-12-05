@@ -275,6 +275,10 @@ security, and all Lisp files now use lexical binding.
   addresses; a quoted name with non-ASCII characters is sent as
   encoded-words instead of an error.
   [#380](https://github.com/kazu-yamamoto/Mew/pull/380)
+* mewl prints a fatal error after what it has already output, and a
+  pattern token may be up to 1023 bytes everywhere (it was 511 bytes
+  on Windows and 8191 bytes with glibc).
+  [#384](https://github.com/kazu-yamamoto/Mew/pull/384)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
 * POP3 to Microsoft 365 with XOAUTH2 is documented.
