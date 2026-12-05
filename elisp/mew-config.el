@@ -682,7 +682,13 @@ an address."
       (mew-tinfo-set-use-flowed (mew-use-format-flowed new-case))
       (mew-draft-mode-name (mew-tinfo-get-hdr-file))
       (mew-draft-replace-fields old-case)
-      (mew-highlight-header))))
+      ;; Replacing From: left point at its beginning.
+      (when (looking-at (regexp-opt (list mew-from: mew-resent-from:)))
+	(forward-line)
+	(mew-header-goto-next)
+	(backward-char))
+      (mew-highlight-header)
+      (unless (mew-tinfo-get-hdr-file) (mew-draft-header-keymap)))))
 
 (defun mew-draft-set-case-by-guess ()
   (let ((case (mew-draft-get-case-by-guess)))
