@@ -1010,6 +1010,10 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 		len -= 4;
 	} else
 		goto fail;	/* unknown encoding */
+	/* Never true after the check of i + 5 above, but gcc cannot
+	   see that and warns about the memcpy() of the "B" encoding. */
+	if (len <= 0)
+		goto fail;
 
 	switch (enc) {
 	case 'B':	/* "B" encoding, similar to base64 */
