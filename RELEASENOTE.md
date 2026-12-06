@@ -280,6 +280,9 @@ security, and all Lisp files now use lexical binding.
   pattern token may be up to 1023 bytes everywhere (it was 511 bytes
   on Windows and 8191 bytes with glibc).
   [#384](https://github.com/kazu-yamamoto/Mew/pull/384)
+* `s` with the update range keeps the cursor where it was, e.g. below
+  the last message after `i`.
+  [#386](https://github.com/kazu-yamamoto/Mew/pull/386)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
 * POP3 to Microsoft 365 with XOAUTH2 is documented.
