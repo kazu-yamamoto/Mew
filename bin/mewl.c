@@ -200,6 +200,7 @@ private int  to_sjis(enum sjis, const char *, size_t, char *, size_t *);
 private int  sjis_to_utf8(enum sjis, const char *, size_t, struct dbuf *);
 private iconv_t get_iconv_to_utf8(const char *);
 private void iconv_flush(iconv_t, struct dbuf *);
+private int  holds_letter(const char *);
 private int  iconv_to_utf8(const char *, const char *, size_t, struct dbuf *,
     int);
 private int  iconv_to_utf8_strict(const char *, const char *, size_t,
@@ -1409,8 +1410,8 @@ get_iconv_to_utf8(const char *cs) {
 
 /*
  * Write out what the converter still holds.  The converters of glibc
- * for CP1255 and CP1258 hold back the last base letter, since a
- * combining mark that follows could compose with it.
+ * and GNU libiconv for CP1255 and CP1258 hold back the last base
+ * letter, since a combining mark that follows could compose with it.
  */
 private void
 iconv_flush(iconv_t ic, struct dbuf *out) {
@@ -1429,6 +1430,26 @@ iconv_flush(iconv_t ic, struct dbuf *out) {
 			break;
 		dbuf_reserve(out, out->siz - out->len + 1); /* double */
 	}
+}
+
+/*
+ * Whether the converter of "cs" holds back a base letter (see
+ * iconv_flush()).  Only these are flushed before an invalid byte,
+ * since a flush also returns the converter to the initial state,
+ * which loses the shift state of ISO-2022-JP or UTF-7.  TCVN holds
+ * letters too, but has no invalid byte.
+ */
+private int
+holds_letter(const char *cs) {
+	const char *names[] = {
+		"CP1255", "windows-1255", "MS-HEBR", "CP1258", "windows-1258"
+	};
+	size_t i;
+
+	for (i = 0; i < sizeof(names) / sizeof(names[0]); i++)
+		if (strcasecmp(cs, names[i]) == 0)
+			return YES;
+	return NO;
 }
 
 private int
@@ -1465,6 +1486,8 @@ iconv_to_utf8(const char *cs, const char *in, size_t insz, struct dbuf *out,
 		 * such as CP949, do.  Otherwise keep the invalid byte at ip.
 		 */
 		if (ip == prev) {
+			if (holds_letter(cs))	/* the letter before it */
+				iconv_flush(ic, out);
 			dbuf_append(out, ip, 1);
 			ip++;
 			insz--;
