@@ -88,7 +88,7 @@ private volatile sig_atomic_t	Exit = 0;
  *
  */
 
-private void	error(const char *, ...);
+private NORETURN void	error(const char *, ...);
 private void	usage(const char *);
 private void	help(const char *);
 private void	version(const char *);
@@ -166,7 +166,7 @@ Gethomedir(void)
 	return NULL;
 }
 
-private void
+private NORETURN void
 error(const char *fmt, ...)
 {
 	va_list ap;

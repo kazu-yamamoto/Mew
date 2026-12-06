@@ -49,7 +49,7 @@ warning(const char *fmt, ...)
 	fprintf(stderr, "\n");
 }
 
-public void
+public NORETURN void
 warn_exit(const char *fmt, ...)
 {
 	va_list ap;
