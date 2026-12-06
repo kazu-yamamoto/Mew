@@ -3006,6 +3006,23 @@ the history right after, so it is left as it was."
       (should-not (string-match "[^\0-\177]" enc))
       (should (equal (mew-test-decode-from enc) (or (cdr tc) (car tc)))))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;; mew-minibuf.el: the update range
+;;;
+
+(ert-deftest mew-test-range-update-keeps-point ()
+  "Computing the update range leaves the cursor of Summary mode (#382)."
+  (mew-regex-setup)
+  (let ((buf (get-buffer-create "+mew-test-range")))
+    (unwind-protect
+        (with-current-buffer buf
+          (mew-test-imap-summary '((?\s 1) (?\s 2)))
+          (goto-char (point-max))
+          (should (equal (mew-range-update "+mew-test-range") "3-"))
+          (should (eobp)))
+      (kill-buffer buf))))
+
 (provide 'mew-test)
 
 ;;; Copyright Notice:

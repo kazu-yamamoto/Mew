@@ -740,14 +740,16 @@ it is deleted automatically."
 (defun mew-range-update (folder)
   (when (get-buffer folder)
     (with-current-buffer folder
-      (goto-char (point-max))
-      (if (bobp)
-	  mew-range-all ;; buffer is empty.
-	(forward-line -1)
-	(mew-summary-goto-message)
-	(concat (number-to-string
-		 (1+ (string-to-number (mew-summary-message-number))))
-		"-")))))
+      ;; Summary mode may be the current buffer: keep its cursor.
+      (save-excursion
+	(goto-char (point-max))
+	(if (bobp)
+	    mew-range-all ;; buffer is empty.
+	  (forward-line -1)
+	  (mew-summary-goto-message)
+	  (concat (number-to-string
+		   (1+ (string-to-number (mew-summary-message-number))))
+		  "-"))))))
 
 (defun mew-input-range (folder askp)
   (let* ((default (or (car (mew-folder-spec folder mew-range-list
