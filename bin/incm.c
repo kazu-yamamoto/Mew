@@ -297,12 +297,16 @@ search_mbox_path(void)
 			return;
 	}
 	if ((user = Getlogin()) != NULL) {
-		int i;
+		int i, len;
 		for (i = 0; mbox_path_list[i] != NULL; i++) {
-			if (strlen(mbox_path_list[i]) + strlen(user) + 1
-			    > PATH_MAX)
+			len = snprintf(Mbox, sizeof(Mbox), "%s%s",
+				       mbox_path_list[i], user);
+			if (len < 0)
+				error("snprintf(%s%s)",
+				      mbox_path_list[i], user);
+			/* sizeof(Mbox) is PATH_MAX */
+			if (len >= (int)sizeof(Mbox))
 				error("pathname too long (%s)", user);
-			snprintf(Mbox, sizeof(Mbox), "%s%s", mbox_path_list[i], user);
 			if (check_mbox_type(Mbox) != T_UNKNOWN)
 				return;
 		}
@@ -601,15 +605,20 @@ get_from_dir(int seq, char *fromdir, char *backupdir, int backup)
 	int listsize = BUFSIZ;
 	int listend = 0;
 	int i;
+	int len;
 
 	MALLOC(list, sizeof(char *)*listsize);
 	if ((dirp = opendir(fromdir)) == NULL)
 		error("opendir(%s)", fromdir);
 	while ((dp = readdir(dirp)) != NULL) {
-		if (strlen(fromdir) + strlen(dp->d_name) + 2 > PATH_MAX)
+		len = snprintf(mailfile, sizeof(mailfile), "%s/%s",
+			       fromdir, dp->d_name);
+		if (len < 0)
+			error("snprintf(%s/%s)", fromdir, dp->d_name);
+		/* sizeof(mailfile) is PATH_MAX */
+		if (len >= (int)sizeof(mailfile))
 			error("pathname too long (%s/%s)",
 			      fromdir, dp->d_name);
-		snprintf(mailfile, sizeof(mailfile), "%s/%s", fromdir, dp->d_name);
 		if (stat(mailfile, &sb))
 			continue;
 		if (!(S_ISREG(sb.st_mode) && (sb.st_mode & S_IRUSR)))
@@ -627,15 +636,24 @@ get_from_dir(int seq, char *fromdir, char *backupdir, int backup)
 	qsort(list, listend, sizeof(char *), compare_string);
 
 	for (i = 0; i < listend; i++) {
-		if (strlen(fromdir) + strlen(list[i]) + 2 > PATH_MAX)
+		len = snprintf(mailfile, sizeof(mailfile), "%s/%s",
+			       fromdir, list[i]);
+		if (len < 0)
+			error("snprintf(%s/%s)", fromdir, list[i]);
+		/* sizeof(mailfile) is PATH_MAX */
+		if (len >= (int)sizeof(mailfile))
 			error("pathname too long (%s/%s)",
 			      fromdir, list[i]);
-		snprintf(mailfile, sizeof(mailfile), "%s/%s", fromdir, list[i]);
 		if (backup && backupdir != NULL) {
-			if (strlen(backupdir) + strlen(list[i]) + 6 > PATH_MAX)
+			len = snprintf(backupfile, sizeof(backupfile),
+				       "%s/%s:2,S", backupdir, list[i]);
+			if (len < 0)
+				error("snprintf(%s/%s:2,S)",
+				      backupdir, list[i]);
+			/* sizeof(backupfile) is PATH_MAX */
+			if (len >= (int)sizeof(backupfile))
 				error("pathname too long (%s/%s)",
 				      backupdir, list[i]);
-			snprintf(backupfile, sizeof(backupfile), "%s/%s:2,S", backupdir, list[i]);
 		}
 		do
 			seq = new_inbox_file(seq, inboxfile);
@@ -747,10 +765,18 @@ process_mbox(int seq)
 	FILE *dstfp = NULL;
 	int state = ST_UNKNOWN;
 	int bytes = -1;		/* UseCL (Content-Length:) */
+	int locklen;
 
-	if (strlen(Mbox) + strlen(LOCK_SUFFIX) + 1 > PATH_MAX)
-		error("pathname too long (%s%s)", Mbox, LOCK_SUFFIX);
-	snprintf(MboxLock, sizeof(MboxLock), "%s%s", Mbox, LOCK_SUFFIX);
+	locklen = snprintf(MboxLock, sizeof(MboxLock), "%s%s",
+			   Mbox, LOCK_SUFFIX);
+	/* sizeof(MboxLock) is PATH_MAX */
+	if (locklen < 0 || locklen >= (int)sizeof(MboxLock)) {
+		MboxLock[0] = '\0'; /* no unlinking a cut or broken name */
+		if (locklen < 0)
+			error("snprintf(%s%s)", Mbox, LOCK_SUFFIX);
+		else
+			error("pathname too long (%s%s)", Mbox, LOCK_SUFFIX);
+	}
 	if (lock_mbox(MboxLock))
 		MboxLock[0] = '\0'; /* doesn't need a lockfile, maybe. */
 
