@@ -951,7 +951,7 @@ process(void)
 	char mtimefile[PATH_MAX];
 	FILE *fp;
 	size_t wb;
-	int len = strlen(MEW_MTIME_PHRASE);
+	size_t len = strlen(MEW_MTIME_PHRASE);
 	int seq = get_last_seq();
 	int newseq = 0;
 

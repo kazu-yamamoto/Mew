@@ -227,7 +227,8 @@ deflate_gzip(byte *p, unsigned int max)
 	static uLong crc = 0;
 	static uLong total = 0;
 	static z_stream z;
-	int err, size, deflated = 0, old;
+	int err, size, deflated = 0;
+	uInt old;
 	byte *q;
 
 	if (done == YES) return 0;
@@ -616,7 +617,8 @@ inflate_gzip(byte *p, unsigned int max)
 	static int done = NO;
 	static int initialized = NO;
 	static z_stream z;
-	int err, size, inflated = 0, old;
+	int err, size, inflated = 0;
+	uInt old;
 
 	if (done == YES) return 0;
 
@@ -982,7 +984,7 @@ uu_decode(void)
 		p = Uu_read_buf;
 		n = uuchar(*p++);
 
-		if (((n + 2) / 3) != (strlen(Uu_read_buf) / 4))
+		if ((size_t)((n + 2) / 3) != (strlen(Uu_read_buf) / 4))
 			continue;
 
 		while (n > 0) {

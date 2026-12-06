@@ -528,7 +528,7 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 			Scan_ctx_beg[i] = p;
 			p = nextfield(p, limp, &end, &prev, NO);
 
-			if (i == Scan_ctx_ref_idx) {
+			if ((int)i == Scan_ctx_ref_idx) {
 				/* For the References: field, the bottom
 				   part of its value is important. */
 				if (Scan_ctx_beg[i] == prev)
@@ -571,7 +571,8 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 	printf("Filename: %s\n", fname);
 	for (i = 0; i < Scan_ctx_fld_num; i++)
 		if (Scan_ctx_beg[i] != NULL) {
-			if (i == Scan_ctx_ref_idx) printf("%s", REFERENCES);
+			if ((int)i == Scan_ctx_ref_idx)
+				printf("%s", REFERENCES);
 			p = Scan_ctx_beg[i];
 			while (p < Scan_ctx_end[i])
 				putchar(*p++);
@@ -1734,7 +1735,7 @@ scan_folder(struct fld_rng *fr) {
 	DIR *dirp;
 	struct dirent *dp;
 	char *fname;
-	int i;
+	unsigned int i;
 
 	ch_folder(fr->folder);
 

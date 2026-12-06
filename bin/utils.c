@@ -111,7 +111,8 @@ char *Optarg = NULL;
 public int
 Getopt(int argc, char *argv[], const char *fmt)
 {
-	char *p, *q, c;
+	char *p, c;
+	const char *q;
 
 	Optarg = NULL;
 	if (Optind >= argc)
