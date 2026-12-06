@@ -438,8 +438,10 @@ gzip64_encode(int text, int length)
 	E_ctx.e_length = length;
 	write_base64();
 #else /* HAVE_LIBZ */
+	(void)text;	/* used only with zlib */
+	(void)length;	/* used only with zlib */
 	warn_exit("not linked to zlib.");
-#endif /* HAVE_FORK */
+#endif /* HAVE_LIBZ */
 }
 
 /****************************************************************
@@ -777,6 +779,7 @@ gzip64_decode(int text)
 	else
 		write_binary();
 #else /* HAVE_LIBZ */
+	(void)text;	/* used only with zlib */
 	warn_exit("not linked to zlib.");
 #endif /* HAVE_LIBZ */
 }

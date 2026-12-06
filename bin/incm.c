@@ -92,7 +92,7 @@ private NORETURN void	error(const char *, ...);
 private void	usage(const char *);
 private void	help(const char *);
 private void	version(const char *);
-private void	init_env(int, char **);
+private void	init_env(void);
 private int	get_number(char *);
 private int	get_last_seq(void);
 private int	compare_string(const void *, const void *);
@@ -314,6 +314,7 @@ search_mbox_path(void)
 void
 sig_exit(int signo)
 {
+	(void)signo;	/* a signal handler takes it */
 	Exit = 1;
 }
 
@@ -321,6 +322,7 @@ void
 sig_ignore(int signo)
 {
 	/* ignore signal */
+	(void)signo;	/* a signal handler takes it */
 }
 
 private void
@@ -341,7 +343,7 @@ set_sighandler(void)
 }
 
 private void
-init_env(int argc, char **argv)
+init_env(void)
 {
 	set_sighandler();
 	STRDUP(InboxDir, ".");
@@ -1011,7 +1013,7 @@ main(int argc, char **argv)
 	int ch;
 
 	warn_prog = progname;
-	init_env(argc, argv);
+	init_env();
 
 	while ((ch = Getopt(argc, argv, "abcd:fhi:m:op:suvx:")) != EOF) {
 		switch (ch) {

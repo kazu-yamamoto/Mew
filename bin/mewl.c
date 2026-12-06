@@ -121,7 +121,6 @@ private char Buf_filenm2[MAX_FILE_NAME_LEN];
 private char *Mail_home;
 private char Current_folder[MAX_FILE_NAME_LEN];
 private struct fld_rng Folders[MAX_FOLDER];
-private char *Argvec[MAX_ARGC];
 
 private char *Key_field = NULL;
 private char *Exec_cmd = NULL;
@@ -1607,6 +1606,7 @@ print_for_sort(FILE *fp, char *fname, char *fld) {
 	char *beg = NULL, *end = NULL;
 	char *p = Buf_header, *limp = p + lim;
 
+	(void)fld;	/* a func_print, as print_for_pick() */
 	for (;;) {
 		if (field_is(Key_field, len, p, limp)) {
 			beg = p + len;
@@ -1851,12 +1851,14 @@ scan_getfile(char **filename, char **foldername) {
 
 #ifdef HAVE_FORK
 private int Exec_pid = 0; /* pid of the -e child, 0 if none */
+private char *Argvec[MAX_ARGC];
 
 private void
 exec_init(unsigned int num) { /* num == 0 */
 	int childpid;
 	int pipes[2];
 
+	(void)num;	/* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
@@ -1928,6 +1930,7 @@ exec_wait(void) {
 #else  /* HAVE_FORK */
 private void
 exec_init(unsigned int num) { /* num == 0 */
+	(void)num;	/* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
@@ -2005,6 +2008,7 @@ exec_getfile(char **filename, char **foldername) {
 
 private void
 stdin_init(unsigned int num) { /* num == 0 */
+	(void)num;	/* a func_init, as scan_init() */
 	if (strcmp(Input_file, STDINFILE) != 0)
 		if (freopen(Input_file, FDREAD, stdin) == NULL)
 			warn_exit("can't open %s.", Input_file);
