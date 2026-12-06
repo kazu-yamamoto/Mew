@@ -663,6 +663,7 @@ lock_mbox(char *lockfile)
 {
 	int fd;
 	int retry = 5;
+	ssize_t wb;
 
 	while (TRUE) {
 	  if ((fd = open(lockfile, O_WRONLY | O_CREAT | O_EXCL, 0666)) < 0) {
@@ -686,7 +687,8 @@ lock_mbox(char *lockfile)
 		}
 		else {
 			/* lock succeeded. */
-			write(fd, "0", 1);
+			wb = write(fd, "0", 1);
+			(void)wb; /* the file is the lock, not its content */
 			close(fd);
 			return 0;
 		}
