@@ -286,6 +286,9 @@ security, and all Lisp files now use lexical binding.
 * mewl keeps the order of a letter and an invalid byte after it in
   CP1255 or CP1258 encoded-words with glibc or GNU libiconv.
   [#387](https://github.com/kazu-yamamoto/Mew/pull/387)
+* mewl decodes GBK characters in gb2312 and cn-gb encoded-words on
+  macOS too, as Mew does.
+  [#388](https://github.com/kazu-yamamoto/Mew/pull/388)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
 * POP3 to Microsoft 365 with XOAUTH2 is documented.
