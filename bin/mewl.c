@@ -2121,6 +2121,7 @@ main(int argc, char **argv) {
 			All_fields++;
 			break;
 		case 'b':
+			free(Mail_home);
 			STRDUP(Mail_home, Optarg);
 			break;
 		case 'c':
