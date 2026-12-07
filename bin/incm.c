@@ -247,21 +247,20 @@ check_mbox_type(const char *path)
 	if (S_ISDIR(sb.st_mode)) {
 		char* newdir;
 		char* curdir;
+		int type = T_MAILDIR;
 
 		if (maildir_names(path, &newdir, &curdir, NULL))
 			error("maildir name is not set (%s)", path);
-		if (stat(newdir, &sb))
-			return T_UNKNOWN;
-		if (!S_ISDIR(sb.st_mode) || access(newdir, R_OK|W_OK|X_OK))
-			return T_UNKNOWN;
-
-		if (Backup) {
-			if (stat(curdir, &sb))
-				return T_UNKNOWN;
-			if (!S_ISDIR(sb.st_mode) || access(curdir, W_OK))
-				return T_UNKNOWN;
-		}
-		return T_MAILDIR;
+		if (stat(newdir, &sb) || !S_ISDIR(sb.st_mode) ||
+		    access(newdir, R_OK|W_OK|X_OK))
+			type = T_UNKNOWN;
+		else if (Backup &&
+			 (stat(curdir, &sb) || !S_ISDIR(sb.st_mode) ||
+			  access(curdir, W_OK)))
+			type = T_UNKNOWN;
+		free(newdir);
+		free(curdir);
+		return type;
 	}
 	else if (S_ISREG(sb.st_mode))
 		return T_MBOX;
@@ -661,7 +660,9 @@ get_from_dir(int seq, char *fromdir, char *backupdir, int backup)
 				backup && backupdir != NULL ? backupfile : NULL,
 				backup) > 0);
 		printf("%d\n", seq);
+		free(list[i]);
 	}
+	free(list);
 	return seq;
 }
 
@@ -673,7 +674,10 @@ process_maildir(int seq)
 		error("maildir name is not set (%s)", Mbox);
 	if (GetCur)
 		seq = get_from_dir(seq, curdir, NULL, Backup);
-	return get_from_dir(seq, newdir, curdir, Backup);
+	seq = get_from_dir(seq, newdir, curdir, Backup);
+	free(newdir);
+	free(curdir);
+	return seq;
 }
 
 private int
