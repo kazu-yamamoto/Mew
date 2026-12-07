@@ -1064,12 +1064,14 @@ main(int argc, char **argv)
 			PreserveUnixFrom = TRUE;
 			break;
 		case 'i':
+			free(InboxDir);
 			STRDUP(InboxDir, Optarg);
 			break;
 		case 'o':
 			Use_Suffix = TRUE;
 			break;
 		case 'x':
+			free(Suffix);
 			STRDUP(Suffix, Optarg);
 			Suffix_len = strlen(Suffix);
 			break;
