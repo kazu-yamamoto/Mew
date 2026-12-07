@@ -2128,13 +2128,16 @@ main(int argc, char **argv) {
 			Body_len = str_to_uint(Optarg);
 			break;
 		case 'd':
+			free(Key_field);
 			STRDUP(Key_field, Optarg);
 			break;
 		case 'e':
+			free(Exec_cmd);
 			STRDUP(Exec_cmd, Optarg);
 			eflag++;
 			break;
 		case 'f':
+			free(fields);
 			STRDUP(fields, Optarg);
 			PrintNumOfMsg = YES;
 			break;
@@ -2143,21 +2146,25 @@ main(int argc, char **argv) {
 			exit(EXIT_SUCCESS);
 			break;
 		case 'i':
+			free(Input_file);
 			STRDUP(Input_file, Optarg);
 			break;
 		case 'l':
 			Field_len = str_to_uint(Optarg);
 			break;
 		case 'm':
+			free(Exec_arg);
 			STRDUP(Exec_arg, Optarg);
 			break;
 		case 'n':
 			nflag = 0;
 			break;
 		case 'p':
+			free(pattern);
 			STRDUP(pattern, Optarg);
 			break;
 		case 'P':
+			free(pattern);
 			pattern = unhex(Optarg);
 			break;
 		case 's':
@@ -2165,6 +2172,7 @@ main(int argc, char **argv) {
 				warn_exit("too many folders.");
 			STRDUP(fld_rng, Optarg);
 			set_fld_rng(&Folders[lim++], fld_rng, NULL);
+			free(fld_rng);	/* set_fld_rng() copies the folder */
 			sflag++;
 			break;
 		case 'v':
@@ -2175,6 +2183,7 @@ main(int argc, char **argv) {
 			wflag++;
 			break;
 		case 'x':
+			free(Suffix);
 			STRDUP(Suffix, Optarg);
 			break;
 		default:
@@ -2220,6 +2229,7 @@ main(int argc, char **argv) {
 	}
 
 	init_fields(fields); /* lengthy sometime */
+	free(fields);	/* init_fields() copies the fields */
 	
 	if (pattern != NULL) {
 		pattern_init(pattern);
