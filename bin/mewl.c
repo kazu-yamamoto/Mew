@@ -121,7 +121,6 @@ private char Buf_filenm2[MAX_FILE_NAME_LEN];
 private char *Mail_home;
 private char Current_folder[MAX_FILE_NAME_LEN];
 private struct fld_rng Folders[MAX_FOLDER];
-private char *Argvec[MAX_ARGC];
 
 private char *Key_field = NULL;
 private char *Exec_cmd = NULL;
@@ -528,7 +527,7 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 			Scan_ctx_beg[i] = p;
 			p = nextfield(p, limp, &end, &prev, NO);
 
-			if (i == Scan_ctx_ref_idx) {
+			if ((int)i == Scan_ctx_ref_idx) {
 				/* For the References: field, the bottom
 				   part of its value is important. */
 				if (Scan_ctx_beg[i] == prev)
@@ -571,7 +570,8 @@ print_field(char *buf, int lim, char *fname, char *fld) {
 	printf("Filename: %s\n", fname);
 	for (i = 0; i < Scan_ctx_fld_num; i++)
 		if (Scan_ctx_beg[i] != NULL) {
-			if (i == Scan_ctx_ref_idx) printf("%s", REFERENCES);
+			if ((int)i == Scan_ctx_ref_idx)
+				printf("%s", REFERENCES);
 			p = Scan_ctx_beg[i];
 			while (p < Scan_ctx_end[i])
 				putchar(*p++);
@@ -1010,6 +1010,10 @@ decode_word(const char *str, size_t size, struct dbuf *out) {
 		len -= 4;
 	} else
 		goto fail;	/* unknown encoding */
+	/* Never true after the check of i + 5 above, but gcc cannot
+	   see that and warns about the memcpy() of the "B" encoding. */
+	if (len <= 0)
+		goto fail;
 
 	switch (enc) {
 	case 'B':	/* "B" encoding, similar to base64 */
@@ -1606,6 +1610,7 @@ print_for_sort(FILE *fp, char *fname, char *fld) {
 	char *beg = NULL, *end = NULL;
 	char *p = Buf_header, *limp = p + lim;
 
+	(void)fld;	/* a func_print, as print_for_pick() */
 	for (;;) {
 		if (field_is(Key_field, len, p, limp)) {
 			beg = p + len;
@@ -1734,7 +1739,7 @@ scan_folder(struct fld_rng *fr) {
 	DIR *dirp;
 	struct dirent *dp;
 	char *fname;
-	int i;
+	unsigned int i;
 
 	ch_folder(fr->folder);
 
@@ -1850,12 +1855,14 @@ scan_getfile(char **filename, char **foldername) {
 
 #ifdef HAVE_FORK
 private int Exec_pid = 0; /* pid of the -e child, 0 if none */
+private char *Argvec[MAX_ARGC];
 
 private void
 exec_init(unsigned int num) { /* num == 0 */
 	int childpid;
 	int pipes[2];
 
+	(void)num;	/* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
@@ -1927,6 +1934,7 @@ exec_wait(void) {
 #else  /* HAVE_FORK */
 private void
 exec_init(unsigned int num) { /* num == 0 */
+	(void)num;	/* a func_init, as scan_init() */
 	if (strlen(Folders[0].folder) >= sizeof(Current_folder))
 		warn_exit("folder name is too long.");
 	STRCPY(Current_folder, Folders[0].folder);
@@ -2004,6 +2012,7 @@ exec_getfile(char **filename, char **foldername) {
 
 private void
 stdin_init(unsigned int num) { /* num == 0 */
+	(void)num;	/* a func_init, as scan_init() */
 	if (strcmp(Input_file, STDINFILE) != 0)
 		if (freopen(Input_file, FDREAD, stdin) == NULL)
 			warn_exit("can't open %s.", Input_file);
@@ -2112,19 +2121,23 @@ main(int argc, char **argv) {
 			All_fields++;
 			break;
 		case 'b':
+			free(Mail_home);
 			STRDUP(Mail_home, Optarg);
 			break;
 		case 'c':
 			Body_len = str_to_uint(Optarg);
 			break;
 		case 'd':
+			free(Key_field);
 			STRDUP(Key_field, Optarg);
 			break;
 		case 'e':
+			free(Exec_cmd);
 			STRDUP(Exec_cmd, Optarg);
 			eflag++;
 			break;
 		case 'f':
+			free(fields);
 			STRDUP(fields, Optarg);
 			PrintNumOfMsg = YES;
 			break;
@@ -2133,21 +2146,25 @@ main(int argc, char **argv) {
 			exit(EXIT_SUCCESS);
 			break;
 		case 'i':
+			free(Input_file);
 			STRDUP(Input_file, Optarg);
 			break;
 		case 'l':
 			Field_len = str_to_uint(Optarg);
 			break;
 		case 'm':
+			free(Exec_arg);
 			STRDUP(Exec_arg, Optarg);
 			break;
 		case 'n':
 			nflag = 0;
 			break;
 		case 'p':
+			free(pattern);
 			STRDUP(pattern, Optarg);
 			break;
 		case 'P':
+			free(pattern);
 			pattern = unhex(Optarg);
 			break;
 		case 's':
@@ -2155,6 +2172,7 @@ main(int argc, char **argv) {
 				warn_exit("too many folders.");
 			STRDUP(fld_rng, Optarg);
 			set_fld_rng(&Folders[lim++], fld_rng, NULL);
+			free(fld_rng);	/* set_fld_rng() copies the folder */
 			sflag++;
 			break;
 		case 'v':
@@ -2165,6 +2183,7 @@ main(int argc, char **argv) {
 			wflag++;
 			break;
 		case 'x':
+			free(Suffix);
 			STRDUP(Suffix, Optarg);
 			break;
 		default:
@@ -2210,6 +2229,7 @@ main(int argc, char **argv) {
 	}
 
 	init_fields(fields); /* lengthy sometime */
+	free(fields);	/* init_fields() copies the fields */
 	
 	if (pattern != NULL) {
 		pattern_init(pattern);

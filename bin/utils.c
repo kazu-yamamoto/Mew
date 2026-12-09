@@ -49,7 +49,7 @@ warning(const char *fmt, ...)
 	fprintf(stderr, "\n");
 }
 
-public void
+public NORETURN void
 warn_exit(const char *fmt, ...)
 {
 	va_list ap;
@@ -111,7 +111,8 @@ char *Optarg = NULL;
 public int
 Getopt(int argc, char *argv[], const char *fmt)
 {
-	char *p, *q, c;
+	char *p, c;
+	const char *q;
 
 	Optarg = NULL;
 	if (Optind >= argc)
