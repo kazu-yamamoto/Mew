@@ -289,6 +289,9 @@ security, and all Lisp files now use lexical binding.
 * mewl decodes GBK characters in gb2312 and cn-gb encoded-words on
   macOS too, as Mew does.
   [#388](https://github.com/kazu-yamamoto/Mew/pull/388)
+* The programs in bin/ build without compiler warnings, and memory
+  leaks in mewl and incm are fixed.
+  [#389](https://github.com/kazu-yamamoto/Mew/pull/389)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
 * POP3 to Microsoft 365 with XOAUTH2 is documented.
