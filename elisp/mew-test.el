@@ -645,8 +645,9 @@ should be encoded as format=flowed."
 Summary mode and the cache are stubbed because only the dispatch is
 of interest here, and `mew-unzip-file' is stubbed so that neither a
 zip file nor the \"unzip\" command is needed.  Return a cons of the
-file name handed to `mew-unzip-file', which is `none' if it was not
-called at all, and the message shown to the user."
+file name handed to `mew-unzip-file' (or `(gunzip FILE)' for
+`mew-gunzip-file'), which is `none' if neither was called, and the
+message shown to the user.  The current buffer stands for the cache."
   (let ((stx (vector 'single 1 10 nil (list ct) nil nil nil cdp))
         (called 'none)
         (msg nil))
@@ -661,6 +662,9 @@ called at all, and the message shown to the user."
               ((symbol-function 'mew-syntax-get-entry) (lambda (&rest _) stx))
               ((symbol-function 'mew-unzip-file)
                (lambda (_buf _beg _end _dir file) (setq called file) nil))
+              ((symbol-function 'mew-gunzip-file)
+               (lambda (_buf _beg _end _dir file)
+                 (setq called (list 'gunzip file)) nil))
               ((symbol-function 'message)
                (lambda (fmt &rest args) (setq msg (apply #'format fmt args)) nil)))
       (mew-summary-unzip))
@@ -681,7 +685,53 @@ called at all, and the message shown to the user."
                  '(none . "Cannot unzip")))
   ;; Without a file name there is nowhere to write the zip.
   (should (equal (mew-test-unzip-dispatch "application/zip" nil)
-                 '(none . "No file name to unzip"))))
+                 '(none . "No file name to unzip")))
+  ;; Gzip parts are decompressed in Emacs, not by unzip.
+  (should (equal (car (mew-test-unzip-dispatch
+                       "application/gzip" '(("filename" "a.xml.gz"))))
+                 '(gunzip "a.xml.gz")))
+  (should (equal (car (mew-test-unzip-dispatch
+                       "application/x-gzip" '(("filename" "a.xml.gz"))))
+                 '(gunzip "a.xml.gz")))
+  ;; Application/Octet-Stream is told by the magic number.
+  (with-temp-buffer
+    (insert "\x1f\x8b\x08\x00")
+    (should (equal (car (mew-test-unzip-dispatch
+                         "application/octet-stream" '(("filename" "a.gz"))))
+                   '(gunzip "a.gz")))))
+
+(ert-deftest mew-test-gunzip-file-name ()
+  "The name of a decompressed file drops \".gz\"."
+  (should (equal (mew-gunzip-file-name "report.xml.gz") "report.xml"))
+  (should (equal (mew-gunzip-file-name "REPORT.XML.GZ") "REPORT.XML"))
+  (should (equal (mew-gunzip-file-name "a.tgz") "a.tar"))
+  (should (equal (mew-gunzip-file-name "a.bin") "a.bin"))
+  (should (equal (mew-gunzip-file-name ".gz") ".gz")))
+
+(ert-deftest mew-test-gunzip-file ()
+  "Gzip data in a part is decompressed into the directory."
+  (skip-unless (and (fboundp 'zlib-available-p)
+                    (fboundp 'zlib-decompress-region)
+                    (zlib-available-p)))
+  (let ((dir (make-temp-file "mew-test" t)))
+    (unwind-protect
+        (with-temp-buffer
+          ;; "hello\n" made by "gzip -n"
+          (insert "\x1f\x8b\x08\x00\x00\x00\x00\x00\x00\x03\xcb\x48\xcd"
+                  "\xc9\xc9\xe7\x02\x00\x20\x30\x3a\x36\x06\x00\x00\x00")
+          (let ((path (mew-gunzip-file (current-buffer) (point-min) (point-max)
+                                       dir "a.txt.gz")))
+            (should (equal path (expand-file-name "a.txt" dir)))
+            (should (equal (with-temp-buffer
+                             (insert-file-contents-literally path)
+                             (buffer-string))
+                           "hello\n")))
+          ;; Not gzip
+          (erase-buffer)
+          (insert "hello")
+          (should-not (mew-gunzip-file (current-buffer) (point-min) (point-max)
+                                       dir "b.gz")))
+      (delete-directory dir 'recursive))))
 
 (ert-deftest mew-test-unzip-extracted-file ()
   "The file name is taken from the last line unzip printed.
