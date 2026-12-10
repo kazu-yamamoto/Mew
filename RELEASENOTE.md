@@ -166,6 +166,9 @@ security, and all Lisp files now use lexical binding.
   only the first matching guess.
   [#373](https://github.com/kazu-yamamoto/Mew/pull/373)
   [#385](https://github.com/kazu-yamamoto/Mew/pull/385)
+* `zz` decompresses gzip parts, such as DMARC reports (`.xml.gz`), as
+  well as zip.
+  [#391](https://github.com/kazu-yamamoto/Mew/pull/391)
 
 ### Bug fixes
 
