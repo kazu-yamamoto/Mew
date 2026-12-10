@@ -10806,9 +10806,13 @@ good idea to get back to @ref{multipart} to review how to use
 
 @ifset ja
 ZIP で暗号化された添付ファイルは、@samp{zz} で復号化し表示できます。
+gzip で圧縮された添付ファイル(DMARC のレポートの @file{.xml.gz} など)も、
+@samp{zz} で展開し表示できます。
 @end ifset
 @ifset en
 You can decrypt a ZIP attach file and display it with @samp{zz}.
+A gzip attach file, such as a DMARC report (@file{.xml.gz}), can also
+be decompressed and displayed with @samp{zz}.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
