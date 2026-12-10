@@ -1023,6 +1023,21 @@ which comes from the message, not by CT."
 (defun mew-ct-zip-p (ct)
   (member ct mew-ct-zip-list))
 
+(defvar mew-ct-gzip-list '("Application/Gzip"
+			   "Application/X-Gzip"))
+
+(defun mew-gzip-part-p (ct buf beg)
+  "Return non-nil if the part at BEG in BUF is gzip.
+Application/Octet-Stream, which is also taken for zip, is told by its
+magic number."
+  (or (member ct mew-ct-gzip-list)
+      (and (mew-ct-zip-p ct)
+	   (with-current-buffer buf
+	     (and (eq (char-after beg) #x1f)
+		  ;; The raw byte is an eight-bit char in a multibyte buffer.
+		  (memq (char-after (1+ beg))
+			(list #x8b (unibyte-char-to-multibyte #x8b))))))))
+
 (defun mew-summary-unzip ()
   (interactive)
   (let* ((fld (mew-summary-folder-name))
@@ -1038,13 +1053,16 @@ which comes from the message, not by CT."
 	 (end (mew-syntax-get-end stx))
 	 (size (- end beg))
 	 (dir mew-temp-dir)
+	 (gzip (mew-gzip-part-p ct cache beg))
 	 file size1 end1)
     (cond
-     ((not (mew-ct-zip-p ct))
+     ((not (or gzip (mew-ct-zip-p ct)))
       (message "Cannot unzip"))
      ((null file0)
       (message "No file name to unzip"))
-     ((null (setq file (mew-unzip-file cache beg end dir file0)))
+     ((null (setq file (if gzip
+			   (mew-gunzip-file cache beg end dir file0)
+			 (mew-unzip-file cache beg end dir file0))))
       (message "unzip failed"))
      (t
       (let ((ct (mew-ctdb-ct (mew-ctdb-by-file file)))
@@ -1166,6 +1184,32 @@ which comes from the message, not by CT."
 	(set-process-filter pro 'mew-unzip-filter)
 	(mew-process-wait pro))
       (mew-unzip-extracted-file))))
+
+(defun mew-gunzip-file-name (file)
+  "Return the name of FILE decompressed: \".gz\" removed, \".tgz\" to \".tar\"."
+  (let* ((case-fold-search t)
+	 (name (cond
+		((string-match "\\.tgz\\'" file)
+		 (concat (substring file 0 (match-beginning 0)) ".tar"))
+		((string-match "\\.gz\\'" file)
+		 (substring file 0 (match-beginning 0)))
+		(t file))))
+    (if (string= name "") file name)))
+
+(defun mew-gunzip-file (buf beg end dir file)
+  "Decompress the gzip data between BEG and END in BUF into DIR.
+Return the path of the file written, or nil if it is not gzip."
+  (let ((path (expand-file-name (mew-gunzip-file-name file) dir)))
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert-buffer-substring buf beg end)
+      (when (and (fboundp 'zlib-available-p)
+		 (fboundp 'zlib-decompress-region)
+		 (zlib-available-p)
+		 (zlib-decompress-region (point-min) (point-max)))
+	(mew-frwlet mew-cs-dummy mew-cs-binary
+	  (write-region (point-min) (point-max) path nil 'no-msg))
+	path))))
 
 (defun mew-zip-encrypted-p (buf beg)
   (with-current-buffer buf
