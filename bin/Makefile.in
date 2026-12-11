@@ -8,6 +8,7 @@
 ###
 ### make
 ### make install
+### make format
 ###
 
 srcdir = @srcdir@
@@ -31,6 +32,7 @@ INSTALL = @INSTALL@
 LN = ln
 RM = rm -f
 MKDIR = mkdir -p
+CLANG_FORMAT = clang-format
 
 #INSTALL = copy
 #LN = copy
@@ -69,6 +71,8 @@ MAN5 = mew-pinentry.1
 MAN6 = cmew.1
 MAN7 = smew.1
 
+FMT = incm.c mew.h mewencode.c mewl.c pattern.c utils.c
+
 CNF = config.h config.status config.cache config.log configure.lineno
 MK  = Makefile
 
@@ -97,6 +101,12 @@ $(DO2): $(SR2)
 
 $(DBG): $(DO1) $(DO2)
 	$(CC) $(CFLAGS) $(COFLAG) $(DO1) $(DO2)
+
+.PHONY: format
+format:
+	@echo 'Formatting C files of Mew ... '
+	cd $(srcdir) && $(CLANG_FORMAT) -i $(FMT)
+	@echo 'Formatting C files of Mew ... done'
 
 .PHONY: clean
 clean:
