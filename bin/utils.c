@@ -100,7 +100,7 @@ Getline(FILE* fp, size_t *lenp)
 		return NULL;
 	MALLOC(s, len+1);
 	memmove(s, t, len);
-	s[len] = '\0';
+	s[len] = NUL;
 	*lenp = len;
 	return s;
 }

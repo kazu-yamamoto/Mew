@@ -961,13 +961,13 @@ decode_header(char *hdr, char *lim) {
 #define nitems(x)	(sizeof((x)) / sizeof((x)[0]))
 #endif
 
-#define IS_XDIGIT(c) (				\
-	(('0' <= (c) && (c) <= '9')) ||	\
-	(('a' <= (c) && (c) <= 'f')) ||	\
+#define IS_XDIGIT(c) (                  \
+	(('0' <= (c) && (c) <= '9')) || \
+	(('a' <= (c) && (c) <= 'f')) || \
 	(('A' <= (c) && (c) <= 'F')))
-#define XDIGIT(c) (						\
-	(('0' <= (c) && (c) <= '9'))? (c) - '0' :		\
-	(('a' <= (c) && (c) <= 'f'))? (c) - 'a' + 10 :	\
+#define XDIGIT(c) (                                    \
+	(('0' <= (c) && (c) <= '9'))? (c) - '0' :      \
+	(('a' <= (c) && (c) <= 'f'))? (c) - 'a' + 10 : \
 	(('A' <= (c) && (c) <= 'F'))? (c) - 'A' + 10 : -1)
 
 /* Decode the word of "size" bytes at "str" if it is an encoded-word. */
@@ -1555,7 +1555,7 @@ b64_pton(const char *src, unsigned char *dst, size_t dstsiz) {
 	    "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff";
 
 	for (i = j = k = 0; src[i] != NUL; i++) {
-		if (b64_tbl[(unsigned char)src[i]] == (char)0xff)
+		if (b64_tbl[(unsigned char)src[i]] == (char)0xFF)
 			return -1;
 		if (src[i] == '=') {
 			/* up to 2 paddings at the end of the last quantum */
@@ -1996,9 +1996,9 @@ exec_getfile(char **filename, char **foldername) {
 		else
 			r = NULL;
 		fp = open_message(*filename);
-		if (r != NULL) *r = NUL; // remove suffix
+		if (r != NULL) *r = NUL; /* remove suffix */
 		if (fp != NULL) return fp;
-		fp = open_message(*filename); // try again without suffix
+		fp = open_message(*filename); /* try again without suffix */
 		if (fp != NULL) return fp;
 	}
 	return NULL;

@@ -154,7 +154,7 @@ struct {
 
 #if HAVE_LIBZ
 private byte e_buf1[BUFSIZ];
-#endif  /* HAVE_LIBZ */
+#endif /* HAVE_LIBZ */
 private byte e_buf2[BUFSIZ];
 private byte e_buf3[BUFSIZ];
 
@@ -485,21 +485,20 @@ xlate(const signed char *tbl, unsigned int size, int c)
 private signed char
 base256[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,ELF,OOB, OOB,ECR,OOB,OOB,
-    
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
       /*                                                -                / */
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB, 62, OOB,OOB,OOB, 63,
-      /*  0   1   2   3    4   5   6   7    8   9                =        */
+      /*  0   1   2   3    4   5   6   7    8   9                =         */
 	 52, 53, 54, 55,  56, 57, 58, 59,  60, 61,OOB,OOB, OOB,EOP,OOB,OOB,
-      /*      A   B   C    D   E   F   G    H   I   J   K    L   M   N   O*/
+      /*      A   B   C    D   E   F   G    H   I   J   K    L   M   N   O */
 	OOB,  0,  1,  2,   3,  4,  5,  6,   7,  8,  9, 10,  11, 12, 13, 14,
-      /*  P   Q   R   S    T   U   V   W    X   Y   Z                     */
+      /*  P   Q   R   S    T   U   V   W    X   Y   Z                      */
 	 15, 16, 17, 18,  19, 20, 21, 22,  23, 24, 25,OOB, OOB,OOB,OOB,OOB,
-      /*      a   b   c    d   e   f   g    h   i   j   k    l   m   n   o*/
+      /*      a   b   c    d   e   f   g    h   i   j   k    l   m   n   o */
 	OOB, 26, 27, 28,  29, 30, 31, 32,  33, 34, 35, 36,  37, 38, 39, 40,
-      /*  p   q   r   s    t   u   v   w    x   y   z                     */
+      /*  p   q   r   s    t   u   v   w    x   y   z                      */
 	 41, 42, 43, 44,  45, 46, 47, 48,  49, 50, 51,OOB, OOB,OOB,OOB,OOB, 
-      /*  0x80 to 0xff are not base64 characters                        */
+      /*  0x80 to 0xff are not base64 characters                           */
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
@@ -886,7 +885,7 @@ base128[256] = {
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB, 10, 11, 12,  13, 14, 15,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
-      /*  0x80 to 0xff are not hex digits                               */
+      /*  0x80 to 0xff are not hex digits                                  */
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
 	OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB, OOB,OOB,OOB,OOB,
@@ -906,13 +905,13 @@ puthexchar(int c1, int c2)
 	if (((a1 = XLATE(base128, c1)) != OOB) &&
 	    ((a2 = XLATE(base128, c2)) != OOB)) {
 		putchar(((a1 << 4) | a2));
-		return(TRUE);
+		return TRUE;
 	} else {
 		if (warned == NO) { /* warn just once */
 			warning("can't translate hex to character: %c%c", c1, c2);
 			warned = YES;
 		}
-		return(FALSE);	
+		return FALSE;
 	}
 }
 

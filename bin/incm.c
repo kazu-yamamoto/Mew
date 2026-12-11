@@ -696,7 +696,7 @@ lock_mbox(char *lockfile)
 			if (retry-- <= 0) {
 				char buf[PATH_MAX];
 				STRCPY(buf, lockfile);
-				MboxLock[0] = '\0'; /* no unlinking lockfile */
+				MboxLock[0] = NUL; /* no unlinking lockfile */
 				error("can't get lock(%s)", buf);
 			} else {
 				if (warn_prog != NULL)
@@ -775,14 +775,14 @@ process_mbox(int seq)
 			   Mbox, LOCK_SUFFIX);
 	/* sizeof(MboxLock) is PATH_MAX */
 	if (locklen < 0 || locklen >= (int)sizeof(MboxLock)) {
-		MboxLock[0] = '\0'; /* no unlinking a cut or broken name */
+		MboxLock[0] = NUL; /* no unlinking a cut or broken name */
 		if (locklen < 0)
 			error("snprintf(%s%s)", Mbox, LOCK_SUFFIX);
 		else
 			error("pathname too long (%s%s)", Mbox, LOCK_SUFFIX);
 	}
 	if (lock_mbox(MboxLock))
-		MboxLock[0] = '\0'; /* doesn't need a lockfile, maybe. */
+		MboxLock[0] = NUL; /* doesn't need a lockfile, maybe. */
 
 	oflag = O_RDWR;
 #if defined(O_EXLOCK)
