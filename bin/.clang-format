@@ -1,0 +1,41 @@
+# Style for the C sources in bin/: KNF-like, close to the existing code.
+# Made with clang-format 22; another version may format differently or
+# reject an option.
+---
+# Format headers as C too; as C++, "public" in mew.h (a macro for
+# extern) would be taken for an access specifier.
+Language: C
+BasedOnStyle: LLVM
+UseTab: ForIndentation
+IndentWidth: 8
+TabWidth: 8
+ContinuationIndentWidth: 4
+BreakBeforeBraces: Linux
+AlwaysBreakAfterReturnType: TopLevelDefinitions
+# Put a block after a case label on its own lines, one level deeper,
+# rather than "case x: {" ... "} break;".
+IndentCaseBlocks: true
+AlignAfterOpenBracket: DontAlign
+AlignOperands: DontAlign
+# Rather than "f(\n    a, b)", keep the first argument after the paren
+# where it fits.
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AlignConsecutiveMacros: Consecutive
+AlignArrayOfStructures: Left
+# Put the backslashes of a multi-line macro just after the longest of
+# its lines that end with one.
+AlignEscapedNewlines: Left
+AlignTrailingComments:
+  Kind: Always
+  # Align the comments after #else and #endif only among themselves.
+  AlignPPAndNotPP: false
+Cpp11BracedListStyle: false
+# AfterHash would indent mew.h as a whole: the copyright notice after
+# the final #endif hides its include guard.
+IndentPPDirectives: Leave
+BreakStringLiterals: false
+# Re-indent the continuation lines of a comment with its first line,
+# but do not rewrap the text.
+ReflowComments: IndentOnly
+SortIncludes: Never

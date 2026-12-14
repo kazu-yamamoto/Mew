@@ -36,21 +36,21 @@
  * File mode: "b" is ignored on UNIX.
  */
 
-#define FDREAD	"rb"
-#define FDWRITE	"wb"
+#define FDREAD  "rb"
+#define FDWRITE "wb"
 
 /*
  * Control characters
  */
 
-#define NUL  '\0'
-#define CR   '\r'
-#define LF   '\n'
-#define EQ   '='
-#define TAB  '\t'
-#define SP   ' '
-#define DOT  '.'
-#define ESC  '\033'
+#define NUL '\0'
+#define CR  '\r'
+#define LF  '\n'
+#define EQ  '='
+#define TAB '\t'
+#define SP  ' '
+#define DOT '.'
+#define ESC '\033'
 #define DEL 127
 
 /*
@@ -64,7 +64,7 @@
  * Suffix
  */
 
-#define SUFFIX   ".mew"
+#define SUFFIX ".mew"
 
 /*
  *
@@ -73,10 +73,16 @@
 #define FILESEP '/'
 
 #define STRCMP(str1, str2) strncmp(str1, str2, strlen(str2))
-#define STRCPY(dst, src) do {strncpy(dst, src, sizeof(dst) - 1); dst[sizeof(dst) -1] = NUL;} while (0)
+#define STRCPY(dst, src)                            \
+	do {                                        \
+		strncpy(dst, src, sizeof(dst) - 1); \
+		dst[sizeof(dst) - 1] = NUL;         \
+	} while (0)
+/* clang-format off */
 #define STRDUP(dst, src) if (((dst) = strdup((src))) == NULL) warn_exit("memory fault.")
 #define MALLOC(p, siz) if (((p) = malloc((siz))) == NULL) warn_exit("memory fault.")
 #define REALLOC(p, siz) if (((p) = realloc((p), (siz))) == NULL) warn_exit("memory fault.")
+/* clang-format on */
 
 #ifndef HAVE_STRNCASECMP
 # ifdef HAVE_STRNICMP
@@ -106,17 +112,19 @@
 #    define fileno _fileno
 #   endif
 #  endif
-# define SET_BINARY_MODE(fd) setmode(fileno((fd)),  O_BINARY)
-# else /* O_BINARY */
+# define SET_BINARY_MODE(fd) setmode(fileno((fd)), O_BINARY)
+# else  /* O_BINARY */
+/* clang-format off */
 # define SET_BINARY_MODE(fd) {}
+/* clang-format on */
 # endif /* O_BINARY */
-#endif /* HAVE_FCNTL_H */
+#endif  /* HAVE_FCNTL_H */
 
 #ifndef HAVE_USLEEP
 # ifdef HAVE_SLEEP
 #  define usleep(x) Sleep(x / 1000)
 # elif defined(HAVE_POLL)
-#  define usleep(x) poll(0, 0, (x)/1000)
+#  define usleep(x) poll(0, 0, (x) / 1000)
 # endif
 #endif
 
@@ -154,14 +162,14 @@ extern char *Optarg;
 
 #endif /* _MEW_H_ */
 
-/* 
+/*
  * Copyright (C) 2000-2003 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -170,7 +178,7 @@ extern char *Optarg;
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR

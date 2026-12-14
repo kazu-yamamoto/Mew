@@ -44,7 +44,7 @@ warning(const char *fmt, ...)
 		fprintf(stderr, "%s: ", warn_prog);
 	va_start(ap, fmt);
 	if (fmt != NULL)
-                vfprintf(stderr, fmt, ap);
+		vfprintf(stderr, fmt, ap);
 	va_end(ap);
 	fprintf(stderr, "\n");
 }
@@ -61,7 +61,7 @@ warn_exit(const char *fmt, ...)
 		fprintf(stderr, "%s: ", warn_prog);
 	va_start(ap, fmt);
 	if (fmt != NULL)
-                vfprintf(stderr, fmt, ap);
+		vfprintf(stderr, fmt, ap);
 	va_end(ap);
 	fprintf(stderr, "\n");
 
@@ -70,7 +70,7 @@ warn_exit(const char *fmt, ...)
 
 #ifndef HAVE_FGETLN
 /* As BSD's fgetln: *len bytes of a line, NULs and all, not terminated. */
-private char*
+private char *
 fgetln(FILE *fp, size_t *len)
 {
 	static size_t bufsize = 0;
@@ -91,21 +91,21 @@ fgetln(FILE *fp, size_t *len)
 }
 #endif
 
-char*
-Getline(FILE* fp, size_t *lenp)
+char *
+Getline(FILE *fp, size_t *lenp)
 {
 	char *s, *t;
 	size_t len;
 	if ((t = fgetln(fp, &len)) == NULL)
 		return NULL;
-	MALLOC(s, len+1);
+	MALLOC(s, len + 1);
 	memmove(s, t, len);
-	s[len] = '\0';
+	s[len] = NUL;
 	*lenp = len;
 	return s;
 }
 
-int  Optind = 1;
+int Optind = 1;
 char *Optarg = NULL;
 
 public int
@@ -140,14 +140,14 @@ Getopt(int argc, char *argv[], const char *fmt)
 	return c;
 }
 
-/* 
+/*
  * Copyright (C) 2000-2005 Mew developing team.
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
- * 
+ *
  * 1. Redistributions of source code must retain the above copyright
  *    notice, this list of conditions and the following disclaimer.
  * 2. Redistributions in binary form must reproduce the above copyright
@@ -156,7 +156,7 @@ Getopt(int argc, char *argv[], const char *fmt)
  * 3. Neither the name of the team nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS ``AS IS'' AND
  * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
  * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR

@@ -1,0 +1,8 @@
+# bin/w32 is not formatted yet: it is built with MSVC only, so the
+# result could not be checked by building it, and dirent.c and
+# dirent.h are written in another style, indented by four spaces, so
+# that formatting would change about a quarter of the lines here.
+# Remove this file to format it with bin/.clang-format.
+DisableFormat: true
+# DisableFormat does not stop include sorting.
+SortIncludes: Never
