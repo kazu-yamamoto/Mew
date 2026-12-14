@@ -1,0 +1,6 @@
+# Commits that "git blame" should skip: they change only whitespace
+# and line breaks.  GitHub uses this file in its blame view; with git,
+# run "git config blame.ignoreRevsFile .git-blame-ignore-revs" once.
+
+# bin: format the C sources with clang-format (#393)
+b54164b488f1672a6c8ba6f3aa546bf63812e175
