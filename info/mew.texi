@@ -20,8 +20,8 @@
 @end ifset
 
 @set version 7.1
-@set modified 2026/04/16
-@set X-Mailer Mew version 7.1 on Emacs 30.2
+@set modified 2026/12/18
+@set X-Mailer Mew version 7.1 on Emacs 31.1
 
 @titlepage
 @sp 10
@@ -14283,7 +14283,7 @@ granted to copy, modify, redistribute this manual but no warranty.
 @c      Privacy Policy
 @c %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-@node Privacy Policy, Variable Index, ml, Top
+@node Privacy Policy, Variable Index, Copyright, Top
 @ifset ja
 @chapter プライバシポリシー
 @end ifset
