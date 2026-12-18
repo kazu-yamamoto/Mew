@@ -156,7 +156,6 @@ CONTINUE, YANK-ACTION and SEND-ACTIONS are ignored."
     (if mew-theme-file (load mew-theme-file 'no-err 'no-msg))
     (switch-to-buffer buf)
     (mew-window-configure '(1 0)) ;; Using mew-mode-name-message
-    (mew-hello)
     (message "Setting up Mew world...")
     (mew-set-environment)
     (run-hooks 'mew-init-hook)
@@ -729,7 +728,6 @@ Mew remain, so you can resume with buffer operations."
 (require 'mew-message)
 (require 'mew-draft)
 (require 'mew-attach)
-(require 'mew-demo)
 (require 'mew-refile)
 (require 'mew-ext)
 (require 'mew-fib)

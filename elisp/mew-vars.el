@@ -1438,26 +1438,6 @@ only. Use `t' in `mew-summary-form instead'."
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
-;;; Demo
-;;;
-
-(defcustom mew-demo t
-  "*Mew demo is displayed at boot time if *non-nil*."
-  :group 'mew-env
-  :type 'boolean)
-
-(defcustom mew-demo-picture t
-  "*A picture of cats is displayed if *non-nil*."
-  :group 'mew-env
-  :type 'boolean)
-
-(defcustom mew-demo-sit-for 0
-  "*Time of demo picture staying."
-  :group 'mew-env
-  :type '(choice integer (const nil)))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;
 ;;; Limits
 ;;;
 
