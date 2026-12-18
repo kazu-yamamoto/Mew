@@ -1,7 +1,7 @@
 Info file: mew.info,    -*-Text-*-
 produced by ‘texinfo-format-buffer’
 from file ‘tmp.texi’
-using ‘texinfmt.el’ version 2.42 of  7 Jul 2006.
+using ‘texinfmt.el’ on Emacs version 31.1.
 
 INFO-DIR-SECTION Message User Agent
 START-INFO-DIR-ENTRY
@@ -15,16 +15,16 @@ END-INFO-DIR-ENTRY
 
 File: mew.info, Node: Top, Next: Overview, Prev: (dir), Up: (dir)
 
-Mew 6.11 Manual
-***************
+Mew 7.1 Manual
+**************
 
                                                          Kazu YAMAMOTO
                                                     Created 1996/02/18
-                                                   Modified 2026/04/16
+                                                   Modified 2026/12/18
 
-This manual documents Mew version 6.11. In addition to this manual,
-you may find useful information about Mew from Mew's official home
-page (http://www.Mew.org/).
+This manual documents Mew version 7.1. In addition to this manual, you
+may find useful information about Mew from Mew's official home page
+(http://www.Mew.org/).
 
 
 * Menu:
@@ -81,34 +81,28 @@ File: mew.info, Node: characteristic, Next: Emacsen, Prev: Overview, Up: Overvie
 Mew's features
 ==============
 
-The features of Mew 6.11 are as follows:
+The features of Mew 7.1 are as follows:
 
-   - You can easily display a very complicated structured
-     message. What you should do to view messages is just type `SPC'.
-   - If you know how to do file operations such as copy, you can
-     compose a very complicated message without any difficulty.
-   - You can start to read messages before they are all fully listed.
-   - Since Mew preserves lists of messages in Summary mode, when you
-     move messages to a new folder, they will automatically be listed
-     incrementally.
-   - Mew neatly suggests default folders for refiling. Those who
-     receive many messages cannot live without this feature.
-   - In Draft mode, you can complete field names, e-mail addresses,
-     receiver's names, domain names, and folder names.
-   - You can easily search messages with keywords etc.
-   - Mew automatically decodes messages encrypted with PGP or
-     S/MIME. It also automatically verifies signed messages.
-   - You can easily encrypt or sign a message with PGP or S/MIME.
-   - It takes a bit of time to analyze MIME syntax or to verify a PGP
-     or S/MIME signature. While the user is reading a message, Mew
+ - You can easily display a very complicated structuredmessage. What you should do to view messages is just type `SPC'.
+ - If you know how to do file operations such as copy, you cancompose a very complicated message without any difficulty.   -
+     You can start to read messages before they are all fully listed.
+ - Since Mew preserves lists of messages in Summary mode, whenyou move messages to a new folder, they will automatically be
+     listed incrementally.   - Mew neatly suggests default folders
+     for refiling. Those who receive many messages cannot live without
+     this feature.   - In Draft mode, you can complete field names,
+     e-mail addresses, receiver's names, domain names, and folder
+     names.   - You can easily search messages with keywords etc.
+ - Mew automatically decodes messages encrypted with PGP orS/MIME. It also automatically verifies signed messages.   - You
+     can easily encrypt or sign a message with PGP or S/MIME.   - It
+     takes a bit of time to analyze MIME syntax or to verify a PGP or
+     S/MIME signature. While the user is reading a message, Mew
      processes the next message so that the next message can be
-     displayed faster. Analyzed messages are cached briefly.
-   - You can view multiple folders simultaneously.
-   - Selection/Thread, a mechanism to display the flow of messages, is
-     supported. You can make Selection from messages matched to a
-     keyword and make Thread from the Selection.
-   - When you input a folder name, you can search it with a substring
-     of the name.
+     displayed faster. Analyzed messages are cached briefly.   - You
+     can view multiple folders simultaneously.   - Selection/Thread,
+     a mechanism to display the flow of messages, is supported. You
+     can make Selection from messages matched to a keyword and make
+     Thread from the Selection.   - When you input a folder name,
+     you can search it with a substring of the name.
 
 
 
@@ -118,7 +112,7 @@ File: mew.info, Node: Emacsen, Next: modes, Prev: characteristic, Up: Overview
 Supported Emacs versions
 ========================
 
-Please use Emacs 26.1 or later. Mew doesn't support earlier versions
+Please use Emacs 27.1 or later. Mew doesn't support earlier versions
 nor XEmacs.
 
 
@@ -234,7 +228,7 @@ File: mew.info, Node: configuration, Next: password, Prev: folder convention, Up
 Configuration
 =============
 
-To execute Mew, the followings are necessary either in the site
+To execute Mew, the following are necessary either in the site
 configuration file or in your "~/.emacs".
 
      (autoload 'mew "mew" nil t)
@@ -271,7 +265,7 @@ incorrectly.
 When booting, Mew reads the file "~/.mew.el". All Mew configurations
 should be written in this file.
 
-To configure your e-mail address, the followings are necessary.
+To configure your e-mail address, the following are necessary.
 
      ;; (setq mew-name "your name") ;; (user-full-name)
      ;; (setq mew-user "user name of e-mail address") ;; (user-login-name)
@@ -281,14 +275,14 @@ To send e-mail messages by SMTP, the following is necessary.
 
      (setq mew-smtp-server "your SMTP server")  ;; if not localhost
 
-If you want to use POP to receive e-mail messages, the followings are
+If you want to use POP to receive e-mail messages, the following are
 necessary.
 
      ;; (setq mew-pop-user "your POP account")  ;; (user-login-name)
      (setq mew-pop-server "your POP server")    ;; if not localhost
 
 If you want to use a local mailbox to receive e-mail messages, the
-followings are necessary.
+following are necessary.
 
      ;; To use local mailbox "mbox" or "maildir" instead of POP
      (setq mew-mailbox-type 'mbox)
@@ -297,15 +291,14 @@ followings are necessary.
      ;; If /path/to/mbox is a file, it means "mbox".
      ;; If /path/to/mbox is a directory, it means "maildir".
 
-If you want to use IMAP to receive e-mail messages, the followings are
+If you want to use IMAP to receive e-mail messages, the following are
 necessary.
 
      (setq mew-proto "%")
      ;; (setq mew-imap-user "your IMAP account")  ;; (user-login-name)
      (setq mew-imap-server "your IMAP server")    ;; if not localhost
 
-To read and/or write articles of NetNews, the followings are
-necessary.
+To read and/or write articles of NetNews, the following are necessary.
 
      ;; (setq mew-nntp-user "your NNTP account")
      (setq mew-nntp-server "your NNTP server")
@@ -322,9 +315,8 @@ When fetching/sending messages or using PGP or S/MIME, you may be
 required to input your password. Before you type your password, check
 carefully to see if either the following conditions is satisfied:
 
-   - Emacs is running on a local computer
-   - Emacs is running on a remote computer, but an encryption
-     mechanism is being used for communication.
+ - Emacs is running on a local computer  - Emacs is runningon a remote computer, but an encryption mechanism is being used
+     for communication.
 
 If neither of these conditions are satisfied, do not input a
 password. Your password could be accessed without your knowledge.
@@ -332,10 +324,9 @@ password. Your password could be accessed without your knowledge.
 If you get sick of inputting your password from time to time, please
 use one of two password-cache mechanisms.
 
-  1. Storing passwords in memory temporarily. Not writing them to a
-     file.
-  2. Storing passwords in memory while Mew is running. When Mew/Emacs
-     quits, Mew encrypts the passwords and writes them to a file.
+ 1.  Storing passwords in memory temporarily. Not writing themto a file.   2.  Storing passwords in memory while Mew is
+     running. When Mew/Emacs quits, Mew encrypts the passwords and
+     writes them to a file.
 
 To use Feature 1., configure as follows:
 
@@ -572,14 +563,11 @@ mode but the first part is displayed with its header in Message mode.
 
 Each line of multipart consists of
 
-   - marks (Content-Transfer-Encoding:)
-   - part number
-   - data type (Content-Type:)
-   - description (Content-Description:)
-   - file name (Content-Disposition:).
-
-Content-Description: can be considered Subject: for each part. This
-format is very similar to that of the attachment region in Draft mode.
+ - marks (Content-Transfer-Encoding:)  - part number  -data type
+(Content-Type:)  - description (Content-Description:) - file name
+(Content-Disposition:).ent-Description: can be considered Subject: for
+each part. This format is very similar to that of the attachment
+region in Draft mode.
 
 If you type `SPC' or `n', the cursor moves onto part 2 and the content
 is displayed according to its data type. For instance, Text/Plain is
@@ -744,8 +732,8 @@ signed after encrypting the body.  It is likely that some part of the
 latter message was first signed then the body was encrypted.
 
 If some parts or the entire body is encrypted, Mew asks you to input
-your pass-phrase to get plain text. Please refer to *Note start:: to
-know what you should pay attention when inputting pass-phrase. The
+your pass-phrase to get plain text. Please refer to *Note password::
+to know what you should pay attention when inputting pass-phrase. The
 pass-phrase is used to decrypt your secret key. The secret key is then
 used to decrypt cipher text.
 
@@ -775,7 +763,7 @@ follows:
 
 The number enclosed by "<>" indicates which part was protected with
 PGP. "body" means the body was protected. This example tells us that
-the body was singed by kazu then encrypted for the reader. Mew first
+the body was signed by kazu then encrypted for the reader. Mew first
 decrypted the message and then verified its signature of the decrypted
 message. The fact that the signature is valid indicates that no one
 has modified the content of the message since it was signed by the
@@ -1052,10 +1040,9 @@ commands.
      Edit this message again to retry sending. Or edit this RFC822
      part typically included in a MIME-encapsulated error message.
 
-       1. In +draft, the message is just edited.
-       2. In +queue or +postq, the message is moved to +draft and is
-          edited.
-       3. Otherwise, the message is copied to +draft and is edited.
+      1.  In +draft, the message is just edited.   2.  In+queue or +postq, the message is moved to +draft and is
+          edited.   3.  Otherwise, the message is copied to +draft
+          and is edited.
 
      For +draft, +queue, and +postq, the "case" revives.
 
@@ -1224,7 +1211,7 @@ displays warnings such as:
 
 If you want to decode messages strictly, set `mew-decode-broken' to
 `nil'. This value can be toggled dynamically by `C-u.' (see
-*Note singlepart::).
+*Note analysis::).
 
 The following message is displayed as a mess since the character set
 specified with the charset parameter and the actual character set of
@@ -1251,16 +1238,15 @@ This section explains how to compose a message.
 
 Methods to enter Draft mode to write a new message are given below.
 
-  1. Type `M-x mew-send'.
-  2. Type `C-xm' if `mail-user-agent' is configured.
-  3. Press `w' in Summary mode.
+ 1.  Type `M-x mew-send'.   2.  Type `C-xm' if`mail-user-agent' is configured.   3.  Press `w' in Summary
+     mode.
 
 Then a buffer like the following is prepared.
 
      To:
      Subject:
      From: Kazu Yamamoto <kazu@example.org>
-     X-Mailer: Mew version 6.11 on Emacs 30.2
+     X-Mailer: Mew version 7.1 on Emacs 31.1
      ----
 
 We call this "Draft mode". In Draft mode, we call the region above
@@ -1429,9 +1415,8 @@ the entire address is completed as follows:
 There are three kinds of registered addresses to be used for the
 completion.
 
-  1. The expansion rule in an address book
-  2. The personal information in the address book
-  3. Learned addresses when sending
+ 1.  The expansion rule in an address book  2.  The personalinformation in the address book  3.  Learned addresses when
+     sending
 
 Mew provides two ways to complete addresses. You can select one of
 them with `mew-use-full-alias', which is default to `nil'.
@@ -1771,7 +1756,7 @@ following example:
      To: pooh
      Subject: the next Sunday
      From: Piglet <piglet@example.org>
-     X-Mailer: Mew version 6.11 on Emacs 30.2
+     X-Mailer: Mew version 7.1 on Emacs 31.1
      ----
      Would you like to play with me next Sunday?
 
@@ -1785,7 +1770,7 @@ This message is modified as follows, for example, if it is put into
      To: winnie-the-pooh@example.net
      Subject: the next Sunday
      From: Piglet <piglet@example.org>
-     X-Mailer: Mew version 6.11 on Emacs 30.2
+     X-Mailer: Mew version 7.1 on Emacs 31.1
      Mime-Version: 1.0
      Content-Type: Text/Plain; charset=us-ascii
      Content-Transfer-Encoding: 7bit
@@ -1860,15 +1845,13 @@ Here are the commands for citing text from Message mode to Draft mode.
 
 `C-cC-y'
      Copy and paste a part of a message from Message mode WITH
-     citation prefix and label.
-       1. Roughly speaking, it copies the body in Message mode. For
-          example, if Text/Plain is displayed, the entire Message mode
-          is copied. If Message/Rfc822 is displayed, the body without
-          the header is copied.
-       2. If you type `C-uC-cC-y', the header is also copied if
-          exists.
-       3. If an Emacs mark exists, the target is the region between
-          the mark and the cursor.
+     citation prefix and label.   1.  Roughly speaking, it
+          copies the body in Message mode. For example, if Text/Plain
+          is displayed, the entire Message mode is copied. If
+          Message/Rfc822 is displayed, the body without the header is
+          copied.   2.  If you type `C-uC-cC-y', the header is also
+          copied if exists.   3.  If an Emacs mark exists, the
+          target is the region between the mark and the cursor.
 `C-cC-t'
      Copy and paste a part of the message from Message mode WITHOUT
      citation prefix and label.
@@ -1919,7 +1902,7 @@ body. Now the entire draft looks like:
 
      To: mew-dist
      Subject: This is header
-     X-Mailer: Mew version 6.11 on Emacs 30.2
+     X-Mailer: Mew version 7.1 on Emacs 31.1
      ----
      This is the body.
 
@@ -1931,9 +1914,8 @@ body. Now the entire draft looks like:
 
 Here we designate three regions as follows:
 
-   * the region above "----" `header'
-   * the region from "----" to "attachments" `body'
-   * the region below "attachments" `attachments'
+ * the region above "----" `header'  * the region from "----"to "attachments" `body'  * the region below "attachments"
+     `attachments'
 
 In Draft mode, the key bindings differ according to the region.
 
@@ -2035,8 +2017,8 @@ supported suffixes are as follows:
      .tga       Image/X-Tga
      .au        Audio/Basic
      .wav       Audio/X-Wav
-     .aif?f     Auido/X-Aiff
-     .midi?     Auido/X-Midi
+     .aif?f     Audio/X-Aiff
+     .midi?     Audio/X-Midi
      .mpga|.mp[23]  Audio/X-Mpeg
      .mpe?g     Video/Mpeg
      .mov       Video/Quicktime
@@ -2060,11 +2042,8 @@ For instance, if you copy files with `c', the part becomes as follows:
 
 Each line of a multipart message consists of
 
-   - marks (Content-Transfer-Encoding:)
-   - part number
-   - data type (Content-Type:)
-   - description (Content-Description:)
-   - file name (Content-Disposition:).
+ - marks (Content-Transfer-Encoding:)  - part number  -data type (Content-Type:)  - description (Content-Description:)
+ - file name (Content-Disposition:).ifset
 
 You can change data types (Content-Type:) by pressing `T' at any
 time. If the data type is either text (Text/Plain) or binary
@@ -2221,7 +2200,7 @@ If you type `C-cC-f' again, the folded lines are unfolded.
 took into account automatically at composing with `C-cC-c' or
 `C-cC-m'. Its default value is `nil'.
 
-3) You can toggle the value of `mew-use-format-flowed' by
+You can also toggle the value of `mew-use-format-flowed' by
 `C-cC-pC-f'.
 
 
@@ -2248,11 +2227,9 @@ When `a' and `A' is used in Summary mode, a new draft is prepared in
 Draft mode. Values of To:, Cc:, and Newsgroups: are prepared according
 to three alists.
 
-  1. If called with `C-u', replying to the sender/poster only. In this
-     case, `mew-reply-sender-alist' is used.
-  2. If this message is sent by ME, you probably intend to reply with
-     the original header. In this case, `mew-reply-fromme-alist' is
-     used.
+ 1.  If called with `C-u', replying to the sender/posteronly. In this case, `mew-reply-sender-alist' is used.   2.  If
+     this message is sent by ME, you probably intend to reply with the
+     original header. In this case, `mew-reply-fromme-alist' is used.
   3. Otherwise, replying to all people listed. In this case,
      `mew-reply-all-alist' is used.
 
@@ -2265,9 +2242,8 @@ The default value of `mew-reply-sender-alist' is as follows:
 
 This is read as follows:
 
-  1. If Reply-To: exists, copy the values of Reply-To: and From: to
-     new To:.
-  2. Otherwise, copy the value of From: to To:.
+ 1.  If Reply-To: exists, copy the values of Reply-To: andFrom: to new To:.   2.  Otherwise, copy the value of From: to
+     To:.
 
 If you would like to reply only to the address on Reply-To: (if any),
 set `mew-reply-sender-alist' like this:
@@ -2287,8 +2263,7 @@ The default value of `mew-reply-fromme-alist' is as follows:
 
 This is read as follows:
 
-  1. Copying the value of To: to new To: and copying the value of Cc:
-     to new Cc: and copying the value of Newsgroups: to new
+ 1.  Copying the value of To: to new To: and copying the valueof Cc: to new Cc: and copying the value of Newsgroups: to new
      Newsgroups:.
 
 The default value of `mew-reply-all-alist' is as follows:
@@ -2308,16 +2283,13 @@ The default value of `mew-reply-all-alist' is as follows:
 
 This is read as follows:
 
-  1. If the value of Followup-To: is "poster", copying the value of
-     From: to new To:.
-  2. If Followup-To: exists, copying the values of Followup-To: and
-     Newsgroups: to new Newsgroups:.
-  3. If Newsgroups: exists, copying the value of Newsgroups: to
-     Newsgroups:.
-  4. If Reply-To: exists, copying the values of Reply-To: and From: to
-     new To:. And copying the values of To:, Cc:, and Apparently-To:
-     to new Cc:.
-  5. Otherwise, copying the value of From: to new To:. And copying the
+ 1.  If the value of Followup-To: is "poster", copying thevalue of From: to new To:.   2.  If Followup-To: exists,
+     copying the values of Followup-To: and Newsgroups: to new
+     Newsgroups:.   3.  If Newsgroups: exists, copying the value of
+     Newsgroups: to Newsgroups:.   4.  If Reply-To: exists, copying
+     the values of Reply-To: and From: to new To:. And copying the
+     values of To:, Cc:, and Apparently-To: to new Cc:.   5.
+     Otherwise, copying the value of From: to new To:. And copying the
      values of To:, Cc:, and Apparently-To: to new Cc:.
 
 You may want to set `mew-reply-all-alist' like this:
@@ -2561,7 +2533,22 @@ PGP/MIME, not to old PGP. If you want to create old PGP signature with
 `C-cC-m' or `C-cC-c' always, set
 `mew-protect-privacy-with-old-pgp-signature' to `t'.
 
-For PGP/MIME and S/MIME, Mew supports GnuPG 1.x and 2.0, not 2.1.
+For PGP/MIME, Mew supports GnuPG 1.x and 2.x. From GnuPG 2.1,
+gpg-agent manages passphrases. If `mew-use-pgp-loopback-pinentry' is
+`t' (the default), Mew asks for the passphrase itself and hands it to
+GnuPG (`--pinentry-mode loopback'). This is also used for the password
+file of `mew-use-master-passwd'.
+
+If gpg-agent is told "no-allow-loopback-pinentry", GnuPG refuses this
+and Mew says so. Then set `mew-use-pgp-loopback-pinentry' to `nil' and
+let gpg-agent use mew-pinentry, which asks on the terminal of GnuPG
+where Mew can answer. Put the following to "~/.gnupg/gpg-agent.conf"
+and restart gpg-agent (`gpgconf --kill gpg-agent'):
+
+     pinentry-program /usr/local/bin/mew-pinentry
+
+With `nil' and another pinentry program, that program asks instead of
+Mew.
 
 
 
@@ -2793,7 +2780,7 @@ previous message, configure as follows:
 
      (setq mew-delete-unread-mark-by-mark nil)
 
-The followings are summary of commands related to the `U' mark.
+The following is a summary of the commands related to the `U' mark.
 
 `zSPC'
      Toggle the target of `SPC', `n', and `p'. Toggling means change
@@ -2820,19 +2807,16 @@ For local folders, a trash is +trash. For IMAP, it is %trash.
 
 To really delete messages in the trashes, there are two methods:
 
-  1. Type `D' in Summary mode.
-  2. Put the `D' mark in the trashes then type `x'.
+ 1.  Type `D' in Summary mode.   2.  Put the `D' mark in thetrashes then type `x'.
 
 Exactly speaking, the following rule is applied for local folders.
 (`mew-trash-folder' is default to +trash.
 `mew-trash-folder-list' is default to `nil'.)
 
-   - If `mew-trash-folder' is `nil', messages marked with
-     `D' are deleted.
-   - If `mew-trash-folder-list' is defined, messages marked with `D'
-     in one of the folders defined in it are deleted. Otherwise, they
-     are moved to the trash.
-   - If `mew-trash-folder-list' is `nil', messages marked with `D' in
+ - If `mew-trash-folder' is `nil', messages marked with `D' aredeleted.   - If `mew-trash-folder-list' is defined, messages
+     marked with `D' in one of the folders defined in it are
+     deleted. Otherwise, they are moved to the trash.   - If
+     `mew-trash-folder-list' is `nil', messages marked with `D' in
      `mew-trash-folder' are deleted.  Otherwise, they are moved to the
      trash. (This is default.)
 
@@ -2973,7 +2957,9 @@ list of commands which handle multiple messages.
      Apply "uudecode" on messages marked with `*'.
 
 For `M-t', messages marked with `*' are supposed to be in the right
-order. If out of order, sorting with `S' would help.
+order. If out of order, sorting with `S' would help.  Mew asks for the
+file to save to; the name on the "begin" line, without its directory
+part, is only offered as the default.
 
 
 
@@ -2991,11 +2977,9 @@ with `*' already, these messages are merged to the results of
 For this sake, the escape mark `$' is provided. A typical usage is as
 follows:
 
-  1. Change the `*' marks to the `$' marks with `m$'.
-  2. Put the `*' marks to messages, for instance, with `/' and process
-     the messages marked with `*'.
-  3. Cancel the `*' marks with `U*'.
-  4. Get the old `*' marks back with `m*'.
+ 1.  Change the `*' marks to the `$' marks with `m$'.   2.Put the `*' marks to messages, for instance, with `/' and process
+     the messages marked with `*'.   3.  Cancel the `*' marks with
+     `U*'.   4.  Get the old `*' marks back with `m*'.
 
 Here is summary of the commands related to the `$' mark.
 
@@ -3047,7 +3031,7 @@ Marks have levels of strength. You can override a mark by another
 same-level mark weak mark. Also stronger marks can override weaker
 marks.
 
-The followings shows the marks in the strong order:
+The following shows the marks in the strong order:
 
 `o', `D', and `X'
      After marking a message newly, the next message is shown. After
@@ -3103,13 +3087,11 @@ server:
 
 To allow off-line operations, Mew synchronizes marks with an IMAP
 server every time when a user makes an action. Mew does not
-automatically synchronize marks repeatedly. The followings are how Mew
+automatically synchronize marks repeatedly. The following is how Mew
 synchronizes marks.
 
-  1. `s' + 'update
-        - Reflecting modified marks of the existing messages to the server
-        - For newly arrived messages, reflecting flags of the server
-          to the messages.
+ 1.  `s' + 'update  - Reflecting modified marks of the     existing messages to the server  - For newly arrived
+          messages, reflecting flags of the server to the messages.
 
   2. `x'
         - Reflecting modified marks of the existing messages to the server
@@ -3149,10 +3131,8 @@ Mew implements delayed jobs processing and viewing refiled messages
 without retrieval. If you want to process marks off-line, type `lx'.
 `lx' carries out the following jobs.
 
-  1. Deleting messages marked with `o' and/or `D' from folder A.
-  2. Queuing these jobs in %queue.
-  3. Moving messages marked with `o' to folder B and marking them
-     invalid.
+ 1.  Deleting messages marked with `o' and/or `D' from folderA.   2.  Queuing these jobs in %queue.   3.  Moving messages
+     marked with `o' to folder B and marking them invalid.
 
 'invalid' means that you can read it but you cannot put the `o'/`D'
 mark on it. Invalid messages are marked with `#'. When you go to
@@ -3383,7 +3363,7 @@ messages. If you want to limit it to 3000 messages, put the following to
      (setq mew-lisp-max-length 3000)
 
 The function name to provide this feature is
-`mew-refile-guess-by-message-id'.
+`mew-refile-guess-by-thread'.
 
 
 
@@ -3724,7 +3704,7 @@ Sorting
 To make selection by sorting messages, use `S'. Then you will be asked
 to input the field name as follows:
 
-     Sort by? (default date):
+     Sort by? (date):
 
 There are some cases where strings stored in the specified field
 should not be compared as text. For example, while Subject: can be
@@ -3782,12 +3762,10 @@ Mew can list messages which have relationship with the current
 message. Let's call this "dialog". This is different from thread
 described later in the following points:
 
-   - Thread can be made from one folder or one virtual
-     folder. Messages relating to dialog can ubiquitously exist in
+ - Thread can be made from one folder or one virtualfolder. Messages relating to dialog can ubiquitously exist in
      several folders.
 
-   - Thread visualizes tree structures with indentation while dialog
-     lists up messages in order of time.
+ - Thread visualizes tree structures with indentation whiledialog lists up messages in order of time.
 
 To use the feature of dialog, execute `kI' to create database. Since
 new messages are not automatically registered into the database, you
@@ -3837,6 +3815,23 @@ following commands.
      matched to a specified pattern. If you want to specify multiple
      folders, separate them with ",". You can also use a wildcard "*".
 
+With an expression such as `subject=...', `?' and `/' call
+`mewl'. `mewl' decodes the encoded-words of RFC 2047 in a header
+before matching. If it is built with iconv, it converts them into
+UTF-8, so a non-ASCII string in Subject:, From: and so on can be found
+(with `head=' too). Without iconv, only encoded-words in UTF-8 and
+ASCII in the other charsets, such as the name of a mailing list, can
+be found. If it is built with utf8proc as well, differences in case
+and between precomposed and decomposed characters are settled by the
+Unicode rules; see *Note condition::. A body is read as it is, so a
+non-ASCII string in a body matches nothing. With a plain string,
+`grep' is called, which reads the message files as they are, so only
+ASCII can be found with it.
+
+The search engines behind `k?' and `k/' index a message after its
+encodings are undone. So, look for a non-ASCII string in a body with
+those instead.
+
 
 
 File: mew.info, Node: condition, Next: dbsearch, Prev: search, Up: Virtual
@@ -3878,6 +3873,16 @@ Here is a list of expression elements. (In the strong order)
      Match if <pattern1> AND <pattern2>. You can omit this.
 `<pattern1> | <pattern2>'
      Match if <pattern1> OR <pattern2>.
+
+If `mewl' is built with utf8proc, it compares by the Unicode rules.
+`=' and `!=' apply Unicode case folding, so "Straße" matches "STRASSE"
+and "Ä" matches "ä"; `!=' excludes accordingly more.  With every
+operator, precomposed and decomposed characters (NFC and NFD) are
+taken to be the same. If configure is given
+`--enable-utf8proc-char-fold', `=' and `!=' also ignore differences
+such as width. Without utf8proc, or when a value is not valid UTF-8,
+the comparison is byte by byte, and only ASCII letters match
+regardless of case. `head' is compared as it is in any case.
 
 Some examples are shown below.
 
@@ -3929,7 +3934,7 @@ To operate search engines, the following commands are provided:
 `kc'
      Switch one search engine to another.
 
-The followings are expiation of each search engines.
+The following explains each search engine.
 
 `Hyper Estraier'
      Type `kM' periodically. It's OK to execute "mewest" on the
@@ -3945,10 +3950,6 @@ The followings are expiation of each search engines.
 `Google Desktop'
      Type `kM' just once. `km' is not necessary. Only `k/' is
      available.
-`Notmuch'
-     Type `kM' periodically. It's OK to execute "notmuch new" on the
-     command line instead. Only `k/' is available. The search pattern
-     given by '`k/' is passed directly to the "notmuch" command.
 
 The default search engine is automatically set to the one found first.
 If you explicitly specify it, set `mew-search-method' to one out of
@@ -4154,10 +4155,9 @@ default value is as follows:
 
 Like this, `mew-summary-form' is a list of list, symbol, and string.
 
-  1. A string is printed as it is.
-  2. A list consists of an integer and a symbol. The symbol specifies
-     a function to be called. The name of the function is produced by
-     concatenating "mew-summary-form-" and the symbol name.
+ 1.  A string is printed as it is.   2.  A list consists ofan integer and a symbol. The symbol specifies a function to be
+     called. The name of the function is produced by concatenating
+     "mew-summary-form-" and the symbol name.
      (e.g. `mew-summary-form-date' for the symbol 'date'). Pre-defined
      symbols are 'type, 'time, 'date, 'year, 'size, 'from, 'subj and
      'body. For more details, see the explanation of the functions
@@ -4167,9 +4167,9 @@ Like this, `mew-summary-form' is a list of list, symbol, and string.
      necessary. A negative value means padding SPCs on the left if
      necessary. If a negative value is specified, the corresponding
      function must return an ASCII string. 0 means the remaining width
-     of the line and is treated as a positive value.
-  3. A symbol is equivalent to (1 symbol).
-  4. '(mark) is appended to `mew-summary-form' when used.
+     of the line and is treated as a positive value.   3.  A symbol
+     is equivalent to (1 symbol).   4.  '(mark) is appended to
+     `mew-summary-form' when used.
   5. `t' means the position of thread indentation.
 
 An example is as follows:
@@ -4195,24 +4195,16 @@ Consider the following examples:
 
 Each element returns the following value:
 
-  1. 'name:: Name part, if any
-          A. Kazu Yamamoto
-          B. (No match)
-          C. Kazuhiko Yamamoto (Kazu)
-  2. 'comment:: Comment part, if any
-          A: (No match)
-          B: Kazu Yamamoto
-          C: (Kazu)
-  3. 'address:: Address part
-          A: kazu@example.org
-          B: kazu@example.org
-          C: kazu@example.org
-  4. 'nickname:: one element of personal information in Addrbook
-     according to `mew-addrbook-for-summary'. The default value of
+ 1.  'name:: Name part, if any A. Kazu Yamamoto B. (No match)C. Kazuhiko Yamamoto (Kazu)  2.  'comment:: Comment part, if
+     any A: (No match) B: Kazu Yamamoto C: (Kazu)  3.  'address::
+     Address part A: kazu@example.org B: kazu@example.org C:
+     kazu@example.org  4.  'nickname:: one element of personal
+     information in Addrbook according to
+     `mew-addrbook-for-summary'. The default value of
      `mew-addrbook-for-summary' is `'nickname'. So, From: is converted
      a nickname by default. To know what kind of value can be used,
-     refer to *Note draft-mode::.
-  5. (regex):: The substring first matched.
+     refer to *Note draft-mode::.   5.  (regex):: The substring
+     first matched.
 
 If an element does not match, the next element is applied. If no
 element matches to the From: field, or this value is `nil', the whole
@@ -4321,6 +4313,40 @@ If you want to set it to "firefox", for example, configure like this:
      (setq mew-prog-text/html-ext
            '("firefox" ("-a" "firefox" "-remote" "openFile(%s)") t))
 
+If Emacs is built with xwidgets and runs on a graphical frame,
+`C-cC-e' displays HTML with xwidget-webkit in the Message window
+instead of an external browser, if you configure like this:
+
+     (setq mew-html-ext-use-xwidget t)
+
+HTML displayed by `C-cC-e' is made safe before it is passed to a
+browser.  All <meta> elements of the message are disabled, so that
+<meta http-equiv="refresh"> cannot move to another URL.  All <link>
+elements are disabled too, so that <link rel="preconnect"> and the
+like cannot connect to a host of the sender.  A
+Content-Security-Policy is put at the top, so that scripts, form
+submission and <base> do not work and remote images, style sheets and
+fonts are not fetched.  Remote images are fetched only if
+`mew-html-blocked-images' is `nil'.  Since a Content-Security-Policy
+cannot express a regexp, any non-`nil' value of
+`mew-html-blocked-images' blocks all remote images, whatever the
+regexp is.  The file is written in UTF-8.
+
+Fetching remote content tells the sender that you opened the message,
+when and from where.  To fetch remote images, style sheets and fonts
+only for a message you trust, type `C-uC-uC-cC-e'.  Then <link>
+elements are not disabled.  If `mew-html-ext-allow-remote' is `t',
+remote content is always fetched.  Scripts do not work in either case.
+On a part other than HTML, `C-uC-uC-cC-e' is the same as `C-uC-cC-e'.
+
+Clicking a link moves to the page.  Images referred to by cid:
+(Multipart/Related) are not displayed.  Only HTML parts are made safe;
+Text/XML and Application/XML parts are passed to a browser as they
+are.  To pass HTML to a browser as it is, configure like this.  Then
+the file is written in the charset of the HTML.
+
+     (setq mew-html-ext-sanitize nil)
+
 You can visualize an Office-family file to each application by typing
 `C-cC-e'. On Windows and Mac, an Office-family application is
 executed. On Unix, "soffice" is set to the default application as
@@ -4356,7 +4382,9 @@ good idea to get back to *Note multipart:: to review how to use
      (setq mew-mime-multipart-alternative-list
            '("Text/Html" "Text/Plain" ".*"))
 
-You can decrypt a ZIP attach file and display it with `zz'.
+You can decrypt a ZIP attach file and display it with `zz'.  A gzip
+attach file, such as a DMARC report (`.xml.gz'), can also be
+decompressed and displayed with `zz'.
 
 
 
@@ -4494,15 +4522,11 @@ sign, is getting more and more popular instead of Latin 1
 (ISO-8859-1). If characters of both Latin 1 and Lain 9 exist in a
 draft, Mew takes the following step to decide a charset.
 
-  1. If `unify-8859-on-decoding-mode' is used:
-       1. Use "iso-8859-1" if no loss.
-       2. Otherwise, use "utf-8".
-  2. If `unify-8859-on-decoding-mode' is not used:
-       1. If both ISO-8859-1 and ISO-8859-15 can be used with no loss,
-          "ISO-8859-1" is used.
-       2. Use "iso-8859-1" if no loss.
-       3. Use "iso-8859-15" if no loss.
-       4. Otherwise, use "utf-8".
+ 1.  If `unify-8859-on-decoding-mode' is used:  1.  Use"iso-8859-1" if no loss.   2.  Otherwise, use "utf-8".  
+     2.  If `unify-8859-on-decoding-mode' is not used:  1.  If
+          both ISO-8859-1 and ISO-8859-15 can be used with no loss,
+          "ISO-8859-1" is used.   2.  Use "iso-8859-1" if no loss.
+      3.  Use "iso-8859-15" if no loss.   4.  Otherwise, use"utf-8".
 
 The default value of `mew-charset-latin' is "iso-8859-15". If you want
 to set it to "iso-8859-1", configure like this:
@@ -4909,9 +4933,9 @@ follows:
 
 Please refer also to TLS/SSL (*Note TLS/SSL::).
 
-Some SMTP servers are mis-configured. They requests authentication
-though errors occur if passwords are received. Mew automatically ask a
-user to input user's password and send it to an SMTP server if it
+Some SMTP servers are mis-configured. They request authentication
+though errors occur if passwords are received. Mew automatically asks
+a user to input user's password and send it to an SMTP server if it
 requires authentication. To get along with such SMTP servers above,
 configure as follows:
 
@@ -4975,9 +4999,11 @@ Each key which can be specified in `mew-config-alist' corresponds to
 the variable `mew-"key"'. The following list enumerates such keys.
 
      name, user, mail-domain,
-     cc, fcc, dcc, reply-to, organization, header-alist, proto,
+     cc, bcc, fcc, dcc, reply-to, organization, header-alist, proto,
+     use-x-mailer, use-format-flowed,
+     safe-addresses, safe-domains, warn-addresses, warn-domains,
      smtp-server, smtp-port, smtp-ssh-server, smtp-ssl, smtp-ssl-port,
-     smtp-user, smtp-auth-list,
+     smtp-user, smtp-auth-list, use-smtp-auth, smtp-auth-plain-authorize-id,
      smtp-msgid-user, smtp-msgid-domain, smtp-helo-domain, smtp-mail-from,
      pop-server, pop-port, pop-ssh-server, pop-ssl, pop-ssl-port,
      pop-user, pop-auth, pop-auth-list,
@@ -4986,21 +5012,29 @@ the variable `mew-"key"'. The following list enumerates such keys.
      imap-server, imap-port, imap-ssh-server, imap-ssl, imap-ssl-port,
      imap-user, imap-auth, imap-auth-list,
      imap-size, imap-header-only, imap-delete,
-     imap-trash-folder, imap-queue-folder, imap-spam-field, imap-spam-word,
+     imap-inbox-folder, imap-trash-folder, imap-trash-folder-list,
+     imap-queue-folder, imap-spam-folder, imap-spam-field, imap-spam-word,
+     imap-spam-pattern, imap-friend-folder, imap-prefix-list,
      imap-proxy-server, imap-proxy-port,
      nntp-server, nntp-port, nntp-ssh-server, nntp-ssl, nntp-ssl-port,
-     nntp-user, nntp-size, nntp-header-only,
+     nntp-user, nntp-size, nntp-header-only, nntp-newsgroup,
      nntp-msgid-user, nntp-msgid-domain,
+     ssh-prog, ssh-prog-args, ssh-prog-ver,
      prog-ssl-arg, ssl-cert-directory, ssl-verify-level,
-     inbox-folder, queue-folder, postq-folder,
+     ssl-algorithm-priority, ssl-client-keycert-list, ssl-trustfiles,
+     ssl-proxy-server, ssl-proxy-port,
+     oauth2-client-id, oauth2-client-secret,
+     oauth2-redirect-url, oauth2-redirect-port,
+     oauth2-auth-url, oauth2-token-url, oauth2-resource-url,
+     inbox-folder, queue-folder, postq-folder, inbox-action-alist,
      mailbox-type, mbox-command, mbox-command-arg,
      signature-file, content-type, refile-guess-alist,
      spam-prog, spam-prog-args, ham-prog, ham-prog-args,
-     use-old-pgp, pgp-signer, smime-signer, privacy-method,
+     use-old-pgp, pgp-signer, smime-signer,
+     draft-privacy-method,
      protect-privacy-always, protect-privacy-always-type,
      protect-privacy-encrypted, protect-privacy-encrypted-type,
-     protect-privacy-with-old-pgp-signature,
-     use-format-flowed
+     protect-privacy-with-old-pgp-signature
 
 A value for From: is made of 'name', 'user', and 'mail-domain'
 according to the following rule:
@@ -5047,6 +5081,16 @@ You can automatically set the "case" in Draft mode.
      If this variable is `t', the "case" is automatically guessed
      according `mew-case-guess-when-replied-alist' when a draft is
      prepared by replying. The default is `t'.
+`mew-case-guess-first-match'
+     If this variable is `t', only the first "case" matched by a guess
+     is used. Rules are tried in the order of the alist. If `nil', all
+     matched "cases" are used. The default is `nil'.
+`mew-case-guess-by-from'
+     If this variable is `t', the "case" of a draft follows its
+     From:. The "case" whose From: in `mew-config-alist' has the same
+     address is chosen when From: is cycled with `C-cTAB' and when the
+     draft is sent. A From: changed by hand wins over
+     `mew-case-guess-when-composed'. The default is `nil'.
 
 The syntax of `mew-case-guess-alist' and
 `mew-case-guess-when-replied-alist' is the same as
@@ -5078,16 +5122,13 @@ The format of configuration
 In Mew 6.1, configuration format of "mew.el" is improved. You can use
 a new format as well as the old format.
 
-   - In the old format, sometime "." appears. In the new format, no
-     "."  appears at all. For instance, you can write ("foo" "bar")
-     instead of ("foo" . "bar").
-   - In the old format, a numeric port is specified as string. An
-     example is "25". In the new format, you can write it as
-     integer. An example is 25. The string is still valid. An example
-     is "smtp".
-   - In the old format, the cases and the keys of `mew-config-alist'
-     are written as string. In the new format, you can specify them as
-     symbol.
+ - In the old format, sometime "." appears. In the new format,no "."  appears at all. For instance, you can write ("foo" "bar")
+     instead of ("foo" . "bar").   - In the old format, a numeric
+     port is specified as string. An example is "25". In the new
+     format, you can write it as integer. An example is 25. The string
+     is still valid. An example is "smtp".   - In the old format,
+     the cases and the keys of `mew-config-alist' are written as
+     string. In the new format, you can specify them as symbol.
 
 Here is an example of the new format:
 
@@ -5347,13 +5388,14 @@ For more details, see *Note (emacs)Network Security::.
 
 It is recommended to use `network-security-level' to specify the
 verification level when using GnuTLS.  However, Mew traditionally used
-`mew-ssl-verify-level' variable to specify the verification level
-for Stunnel program.  To keep backward compatibility with it,
-`network-security-level' will be temporarily set to `'low'
-if and only if `mew-ssl-verify-level' is `0'.  Note that the
-default value of `mew-ssl-verify-level' is `1' and there
-will be no change with `network-security-level' when
-`mew-ssl-verify-level' is not `0'.
+`mew-ssl-verify-level' variable to specify the verification level for
+Stunnel program.  To keep backward compatibility with it, NSM does not
+verify the server certificate if and only if `mew-ssl-verify-level' is
+`0'.  This affects only Mew's connections of that case.  Note that the
+default value of `mew-ssl-verify-level' is `1'.  All the other values
+mean the same: NSM verifies the certificate according to
+`network-security-level'.  The level `3', verification with locally
+installed certificates, is not available with GnuTLS.
 
 GnuTLS has own variable, `gnutls-verify-error', to configure the
 verification level.  This variable controls if the TCP connection must
@@ -5549,16 +5591,15 @@ company. You might write an non-employee's address by mistake. If you
 tells your company's domains, for instance, to Mew, it turns
 non-employee's addresses to red.
 
-There are four variables to decide which address should trun red.
+There are four variables to decide which address should turn red.
 They are all a list of strings. Mew takes the following rules:
 
-  1. If an address is specified in `mew-safe-addresses', no warning.
-  2. If the address is specified in `mew-warn-addresses', warning.
-  3. If its domain is specified in `mew-safe-domains', no warning.
-  4. If its domain is specified in `mew-warn-domains', warning.
-  5. If either `mew-warn-addresses' or `mew-safe-domains' defined,
-     warning.
-  6. No warning.
+ 1.  If an address is specified in `mew-safe-addresses', nowarning.   2.  If the address is specified in
+     `mew-warn-addresses', warning.   3.  If its domain is specified
+     in `mew-safe-domains', no warning.   4.  If its domain is
+     specified in `mew-warn-domains', warning.   5.  If either
+     `mew-warn-addresses' or `mew-safe-domains' defined, warning.  
+     6.  No warning.
 
 Here is an example that an address whose domain is not "@example.org"
 turns red.
@@ -5607,10 +5648,9 @@ Edit
 ====
 
 Edit mode is a mode to edit a message to generate another new message.
-The followings are typical examples:
+The following are typical examples:
 
-   - Saving a new message with big attachments removed
-   - Saving a decrypted message whose original one is encrypted with
+ - Saving a new message with big attachments removed  -Saving a decrypted message whose original one is encrypted with
      PGP/MIME or S/MIME
 
 To edit a current message in Edit mode, type `M-e'. Then, a new draft
@@ -5659,12 +5699,17 @@ If everything is set up properly, the authorization screen will be
 displayed in your local browser only once when you start using it. The
 issued access token will be saved using Mew's password mechanism.
 
+While Mew waits for the authorization in the browser, type C-g to
+cancel it. If the browser does not answer in `mew-oauth2-auth-timeout'
+seconds (300 by default), Mew stops waiting. Without an authorization,
+Mew ends the connection without sending a token.
+
 Currently, communication with XOAUTH2 has been confirmed with gmail
 and MS365. For MS365, the following settings are also required.
 
      (setq mew-oauth2-auth-url "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize")
      (setq mew-oauth2-token-url "https://login.microsoftonline.com/organizations/oauth2/v2.0/token")
-     (setq mew-oauth2-resource-url "https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send offline_access")
+     (setq mew-oauth2-resource-url "https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/POP.AccessAsUser.All https://outlook.office.com/SMTP.Send offline_access")
 
 
 
@@ -5743,10 +5788,10 @@ Why are "mewl" and "mewencode" necessary?
      by Emacs, Mew uses the native function.)
 
 Why does the cursor jump onto the end of line when searching(`C-s', `C-r')?
-     Thread informations are not displayed in Summary mode. This is
-     because the "invisible" property is dynamically put onto them
-     when displayed. Strings with this property is not a target of the
-     string search. But, thread informations of undisplayed lines do
+     Thread information is not displayed in Summary mode. This is
+     because the "invisible" property is dynamically put onto it when
+     displayed. Strings with this property are not targets of the
+     string search. But, thread information of undisplayed lines does
      not have this property, so the string search targets them. Then a
      matched line is displayed and the "invisible" property is
      put. So, it seems to you that the string search matches the end
@@ -5825,15 +5870,14 @@ Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
 met:
 
-  1. Redistributions of source code must retain the above copyright
-     notice, this list of conditions and the following disclaimer.
-  2. Redistributions in binary form must reproduce the above copyright
-     notice, this list of conditions and the following disclaimer in
-     the documentation and/or other materials provided with the
-     distribution.
-  3. Neither the name of the team nor the names of its contributors
-     may be used to endorse or promote products derived from this
-     software without specific prior written permission.
+ 1.  Redistributions of source code must retain the abovecopyright notice, this list of conditions and the following
+     disclaimer.   2.  Redistributions in binary form must reproduce
+     the above copyright notice, this list of conditions and the
+     following disclaimer in the documentation and/or other materials
+     provided with the distribution.   3.  Neither the name of the
+     team nor the names of its contributors may be used to endorse or
+     promote products derived from this software without specific
+     prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE TEAM AND CONTRIBUTORS "AS IS" AND ANY
 EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
@@ -5857,7 +5901,7 @@ granted to copy, modify, redistribute this manual but no warranty.
 
 
 
-File: mew.info, Node: Privacy Policy, Next: Variable Index, Prev: ml, Up: Top
+File: mew.info, Node: Privacy Policy, Next: Variable Index, Prev: Copyright, Up: Top
 
 Privacy Policy
 **************
@@ -5893,6 +5937,8 @@ Variable Index
 * mew-before-cite-hook:         hooks.
 * mew-biff-interval:            biff.                   (line   5)
 * mew-case-guess-alist:         config.                 (line   5)
+* mew-case-guess-by-from:       config.
+* mew-case-guess-first-match:   config.
 * mew-case-guess-when-composed: config.
 * mew-case-guess-when-prepared: config.
 * mew-case-guess-when-replied-alist: config.            (line   5)
@@ -5912,8 +5958,8 @@ Variable Index
 * mew-dcc:                      draft-mode.             (line   5)
 * mew-debug:                    status-update.          (line   5)
 * mew-decode-broken:            analysis.
+* mew-decode-broken:            invalid.                (line   5)
 * mew-decode-broken:            status-update.          (line   5)
-* mew-decode-quoted:            invalid.                (line   5)
 * mew-delete-unread-mark-by-mark: unread mark.          (line   5)
 * mew-draft-mode-edit-again-hook: hooks.
 * mew-draft-mode-hook:          hooks.
@@ -5940,6 +5986,9 @@ Variable Index
 * mew-header-mode-hook:         hooks.
 * mew-header-veil-count:        features.               (line   5)
 * mew-highlight-body-max-size:  highlight.              (line   5)
+* mew-html-ext-allow-remote:    message-mode.           (line   5)
+* mew-html-ext-sanitize:        message-mode.           (line   5)
+* mew-html-ext-use-xwidget:     message-mode.           (line   5)
 * mew-imap-auth:                imap.
 * mew-imap-auth-list:           imap.
 * mew-imap-delete:              imap.
@@ -5996,9 +6045,11 @@ Variable Index
 * mew-nntp-user:                nntp.
 * mew-nntp2-flush-hook:         hooks.
 * mew-nntp2-sentinel-hook:      hooks.
+* mew-oauth2-auth-timeout:      xauth2.                 (line   5)
 * mew-oauth2-auth-url:          xauth2.                 (line   5)
 * mew-oauth2-client-id:         xauth2.                 (line   5)
 * mew-oauth2-client-secret:     xauth2.                 (line   5)
+* mew-oauth2-redirect-port:     xauth2.                 (line   5)
 * mew-oauth2-redirect-url:      xauth2.                 (line   5)
 * mew-oauth2-resource-url:      xauth2.                 (line   5)
 * mew-oauth2-token-url:         xauth2.                 (line   5)
@@ -6142,6 +6193,7 @@ Variable Index
 * mew-use-node-folder:          by-folder.              (line   5)
 * mew-use-old-pgp:              shortcut.               (line   5)
 * mew-use-old-pgp:              status-update.          (line   5)
+* mew-use-pgp-loopback-pinentry: shortcut.              (line 135)
 * mew-use-samba-encoding:       custom-misc.            (line   5)
 * mew-use-smtp-auth:            smtp.
 * mew-use-text-body:            analysis.
@@ -6238,6 +6290,7 @@ Key Index
 * C-uC-cC-e (Summary):          message-mode.           (line   5)
 * C-uC-cC-f (Summary):          cipher-viewing.         (line   5)
 * C-uC-cC-l (Summary):          invalid.                (line   5)
+* C-uC-uC-cC-e (Summary):       message-mode.           (line   5)
 * C-uD (Summary):               delete mark.            (line   5)
 * C-uD (Summary):               features.               (line   5)
 * C-uM-n (Summary):             keyword.                (line   5)
@@ -6272,6 +6325,7 @@ Key Index
 * F (Summary):                  target mark.            (line   5)
 * G (Attach):                   mark-b-comp.            (line   5)
 * I (Attach):                   charset-guess.          (line   5)
+* I (Attach):                   mime-comp.              (line   5)
 * I (Summary):                  retrieving.             (line   5)
 * J (Summary):                  target mark.            (line   5)
 * M-RET (Summary):              singlepart.             (line   5)
@@ -6347,7 +6401,6 @@ Key Index
 * f (Summary):                  sum-write.              (line   5)
 * g (Summary):                  moving.                 (line   5)
 * h (Summary):                  message-mode.           (line   5)
-* i (Attach):                   mime-comp.              (line   5)
 * i (Summary):                  retrieving.             (line   5)
 * i (Summary):                  send.                   (line   5)
 * j (Summary):                  singlepart.             (line   5)
@@ -6357,6 +6410,7 @@ Key Index
 * kM:                           dbsearch.               (line   5)
 * kc:                           dbsearch.               (line   5)
 * km:                           dbsearch.               (line   5)
+* l (Attach):                   mime-comp.              (line   5)
 * lc (Summary):                 copy-msg.               (line   5)
 * lh (Summary):                 spam2.                  (line   5)
 * li (Summary):                 copy-msg.               (line   5)
@@ -6393,7 +6447,7 @@ Key Index
 * s (Summary):                  off-line.               (line   5)
 * s (Summary):                  retrieving.             (line   5)
 * t (Attach):                   mime-comp.              (line   5)
-* t (Virtual):                  thread.                 (line   5)
+* t$ (Virtual):                 thread.                 (line   5)
 * t* (Virtual):                 thread.                 (line   5)
 * tM-d (Virtual):               thread.                 (line   5)
 * tSPC (Virtual):               thread.                 (line   5)
@@ -6427,115 +6481,115 @@ Key Index
 * zz (Summary):                 message-mode.           (line   5)
 
 Tag table:
-Node: Top285
-Node: Overview1549
-Node: characteristic2442
-Node: Emacsen4169
-Node: modes4386
-Node: folder convention5153
-Node: configuration8205
-Node: password10978
-Node: start15280
-Node: Viewing16448
-Node: singlepart17744
-Node: multipart19233
-Node: analysis22464
-Node: cipher-viewing26407
-Node: retrieving31433
-Node: moving35442
-Node: sum-write38090
-Node: features40467
-Node: status-update42947
-Node: invalid43972
-Node: Composing46172
-Node: header48221
-Node: cheader49221
-Node: addr-comp51023
-Node: addrbook52901
-Node: auto-alias56094
-Node: addr-comp157815
-Node: addr-comp260237
-Node: send62454
-Node: cite65548
-Node: mime-comp67794
-Node: charset-guess75142
-Node: longline78829
-Node: reply80657
-Node: forward84475
-Node: resend85348
-Node: shortcut87421
-Node: mark-b-comp92863
-Node: pgp-key95828
-Node: anonymous96709
-Node: Marks98276
-Node: unread mark99920
-Node: delete mark101421
-Node: refile mark103665
-Node: target mark105276
-Node: escape mark106907
-Node: unmark107762
-Node: mark change108741
-Node: sync110185
-Node: off-line111364
-Node: mew-mark113214
-Node: Refile113936
-Node: by-folder115796
-Node: by-alist117693
-Node: by-thread119773
-Node: by-from-folder120629
-Node: by-from121986
-Node: by-newsgroups123564
-Node: by-default123899
-Node: guess-rule124353
-Node: auto-refile126139
-Node: copy-msg128351
-Node: Virtual129619
-Node: selection131278
-Node: sorting131973
-Node: dialog133816
-Node: search134945
-Node: condition136110
-Node: dbsearch138365
-Node: keyword139589
-Node: thread140446
-Node: thread-op141706
-Node: Quit143876
-Node: Customize144425
-Node: summary-mode145240
-Node: message-mode149400
-Node: draft-mode153155
-Node: charset156122
-Node: highlight158328
-Node: hooks161304
-Node: pop165769
-Node: imap167594
-Node: nntp169290
-Node: smtp170790
-Node: config173521
-Node: config2179465
-Node: custom-misc180983
-Node: Tips182004
-Node: region182767
-Node: visiting183457
-Node: SSH183987
-Node: TLS/SSL184953
-Node: Stunnel185979
-Node: GnuTLS188017
-Node: TLS/SSL2191223
-Node: spam192827
-Node: spam2195123
-Node: addr-warn196454
-Node: biff197582
-Node: edit198340
-Node: xauth2199610
-Node: Convention200746
-Node: Implementation202816
-Node: Avail205179
-Node: obtain205486
-Node: ml205778
-Node: Copyright206054
-Node: Privacy Policy208003
-Node: Variable Index208258
-Node: Key Index224540
+Node: Top279
+Node: Overview1540
+Node: characteristic2433
+Node: Emacsen4162
+Node: modes4379
+Node: folder convention5146
+Node: configuration8198
+Node: password10965
+Node: start15264
+Node: Viewing16432
+Node: singlepart17728
+Node: multipart19217
+Node: analysis22433
+Node: cipher-viewing26376
+Node: retrieving31405
+Node: moving35414
+Node: sum-write38062
+Node: features40442
+Node: status-update42922
+Node: invalid43947
+Node: Composing46145
+Node: header48201
+Node: cheader49201
+Node: addr-comp51003
+Node: addrbook52887
+Node: auto-alias56080
+Node: addr-comp157801
+Node: addr-comp260223
+Node: send62440
+Node: cite65532
+Node: mime-comp67779
+Node: charset-guess75123
+Node: longline78810
+Node: reply80640
+Node: forward84460
+Node: resend85333
+Node: shortcut87406
+Node: mark-b-comp93545
+Node: pgp-key96510
+Node: anonymous97391
+Node: Marks98958
+Node: unread mark100602
+Node: delete mark102107
+Node: refile mark104349
+Node: target mark105960
+Node: escape mark107716
+Node: unmark108580
+Node: mark change109559
+Node: sync111002
+Node: off-line112171
+Node: mew-mark114024
+Node: Refile114746
+Node: by-folder116606
+Node: by-alist118503
+Node: by-thread120583
+Node: by-from-folder121435
+Node: by-from122792
+Node: by-newsgroups124370
+Node: by-default124705
+Node: guess-rule125159
+Node: auto-refile126945
+Node: copy-msg129157
+Node: Virtual130425
+Node: selection132084
+Node: sorting132779
+Node: dialog134614
+Node: search135727
+Node: condition137808
+Node: dbsearch140637
+Node: keyword141851
+Node: thread142708
+Node: thread-op143968
+Node: Quit146138
+Node: Customize146687
+Node: summary-mode147502
+Node: message-mode151616
+Node: draft-mode157210
+Node: charset160177
+Node: highlight162381
+Node: hooks165357
+Node: pop169822
+Node: imap171647
+Node: nntp173343
+Node: smtp174843
+Node: config177574
+Node: config2184696
+Node: custom-misc186206
+Node: Tips187227
+Node: region187990
+Node: visiting188680
+Node: SSH189210
+Node: TLS/SSL190176
+Node: Stunnel191202
+Node: GnuTLS193240
+Node: TLS/SSL2196585
+Node: spam198189
+Node: spam2200485
+Node: addr-warn201816
+Node: biff202973
+Node: edit203731
+Node: xauth2204996
+Node: Convention206438
+Node: Implementation208508
+Node: Avail210868
+Node: obtain211175
+Node: ml211467
+Node: Copyright211743
+Node: Privacy Policy213700
+Node: Variable Index213962
+Node: Key Index230726
 
 End tag table
