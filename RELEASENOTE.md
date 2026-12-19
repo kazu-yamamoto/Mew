@@ -82,6 +82,9 @@ security, and all Lisp files now use lexical binding.
   scripts in the external browser; the file is written in UTF-8.  Use
   `C-u C-u C-c C-e` for a message you trust.
   [#376](https://github.com/kazu-yamamoto/Mew/pull/376)
+* The startup demo is removed, and so are `mew-demo`,
+  `mew-demo-picture` and `mew-demo-sit-for`.
+  [#395](https://github.com/kazu-yamamoto/Mew/pull/395)
 
 ### Security
 
