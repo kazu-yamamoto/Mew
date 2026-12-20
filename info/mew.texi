@@ -343,7 +343,7 @@ A mode to list and select messages.
 @item Virtual mode
 A mode to list messages selected with a specific condition from one or
 more folders. This is similar to Summary mode. This mode is
-categorized to Selection or Thread.
+categorized into Selection or Thread.
 @item Message mode
 A mode to display the content of a message.
 @item Draft mode
@@ -373,8 +373,8 @@ Mew の用語では、メッセージが届く場所を「メールボックス�
 バ、および NNTP サーバがあります。
 @end ifset
 @ifset en
-With Mew's terminology, a place where messages are deliver is called
-'mailbox'. There are three kinds of mailbox: local, POP server, IMAP
+With Mew's terminology, a place where messages are delivered is called a
+'mailbox'. There are four kinds of mailbox: local, POP server, IMAP
 server, and NNTP server.
 @end ifset
 
@@ -386,8 +386,8 @@ server, and NNTP server.
 @ifset en
 A box which contains messages used by Mew is called "folder". The name
 of a folder is in the format that "proto" is followed by a string,
-where "proto" is one sign letter. For example, the proto of "+inbox"
-is "+".
+where "proto" is a single symbol character. For example, the proto of
+"+inbox" is "+".
 @end ifset
 
 @ifset ja
@@ -395,7 +395,7 @@ Mew のフォルダには、「ローカル・フォルダ」と「リモート�
 類があります。
 @end ifset
 @ifset en
-Mew's folders are categorized to two types: "local folder" and "remote
+Mew's folders are categorized into two types: "local folder" and "remote
 folder".
 @end ifset
 
@@ -405,7 +405,7 @@ folder".
 もしそのフォルダのメッセージを消してしまうと復元できません。)
 @end ifset
 @ifset en
-A local folder is a folder which is *original* and is created the
+A local folder is a folder which is *original* and is created on the
 computer on which Mew is running. Also, messages stored in the folder
 are *original*. (So, if you remove them, you cannot revive them.)
 @end ifset
@@ -447,7 +447,7 @@ stored.
 A local folder where e-mail messages to be sent are stored. The
 messages in "+queue" will be eventually sent by SMTP.
 @item +postq
-A local folder where NetNews message to be sent are stored. The
+A local folder where NetNews messages to be sent are stored. The
 messages in "+postq" will be eventually sent by NNTP.
 @end ifset
 @end table
@@ -466,7 +466,7 @@ message in a remote folder is a cache which is copied from the server.
 利用できるリモート・フォルダの修飾子を以下に示します。
 @end ifset
 @ifset en
-Here are a list of available proto of remote folders:
+Here is a list of available protos for remote folders:
 @end ifset
 
 @table @samp
@@ -481,7 +481,7 @@ POP サーバのサーバ側のフォルダ。例："$inbox" (POP サーバの�
 @end ifset
 @ifset en
 @item %
-Folders on an IMAP servers. Example: "%inbox"
+Folders on an IMAP server. Example: "%inbox"
 @item $
 The folder on a POP server. Example: "$inbox" (Since there is only one
 folder in a POP server, "$inbox" is the only folder whose name starts
@@ -756,7 +756,7 @@ Emacs が遠隔のコンピュータで動いているが、なんらかの暗�
 @ifset en
 When fetching/sending messages or using PGP or S/MIME, you may be
 required to input your password. Before you type your password, check
-carefully to see if either the following conditions is satisfied:
+carefully to see if either of the following conditions is satisfied:
 
 @itemize @minus
 @item
@@ -815,7 +815,7 @@ To use Feature 1., configure as follows:
 @ifset en
 To use Feature 2., install GnuPG first. GnuPG version 1.x and 2.1.23
 or later are supported for this feature. If you use GnuPG 2.1.23 or
-later, put the following to "~/.gnupg/gpg.conf":
+later, put the following into "~/.gnupg/gpg.conf":
 @end ifset
 
 @example
@@ -838,7 +838,7 @@ Then, configure as follows:
 両方の変数が @samp{t} の場合、2. の機能が利用されます。
 @end ifset
 @ifset en
-If both variables are @samp{t}, the feature 2. is used.
+If both variables are @samp{t}, Feature 2 is used.
 @end ifset
 
 @ifset ja
@@ -850,7 +850,7 @@ If both variables are @samp{t}, the feature 2. is used.
 @end ifset
 @ifset en
 Feature 1.: Any passwords including POP and PGP are cached in
-memory. While a password is cached, you can omit to input the
+memory. While a password is cached, you can skip entering the
 password. The cached password will expire after a certain period (20
 minutes by default). However, its timer is cleared (reset to 20
 minutes) if the password is used internally.
@@ -873,10 +873,10 @@ Feature 2: When Mew boots, Mew asks you to input a master password.
 Mew decrypts encrypted passwords in a file and caches them in memory.
 For instance, if you have already typed POP password, it is to be
 stored in memory. Thus, when the POP password is required, you can
-omit to input it. If you use a master password at the first time,
+skip entering it. If you use a master password for the first time,
 you are asked to input it twice. When Mew boots, you might type
 a wrong master password. In this case, if you enabled Feature 1.,
-it is used. Otherwise, no password-cache mechanisms is used.
+it is used. Otherwise, no password-cache mechanism is used.
 @end ifset
 
 @ifset ja
@@ -909,9 +909,9 @@ Keychain といった、プラットフォームが提供するパスワード�
 応しています。
 @end ifset
 @ifset en
-While the master password feature is one of the feature of Mew, Emacs
+While the master password feature is one of the features of Mew, Emacs
 supports ``auth-source'' password manager.  Auth-source is similar to
-Mew's master password but supports variety of platform-dependent
+Mew's master password but supports a variety of platform-dependent
 password stores including .netrc-style plain text, GNOME Keyring, and
 macOS Keychain.
 @end ifset
@@ -963,7 +963,7 @@ there is no protection in a plain text file.  For more details, see
 @end ifset
 @ifset en
 If you use encrypted version of the .netrc-style text file as your
-password store, Mew will ask you passphrase of the decryption key to
+password store, Mew will ask you for the passphrase of the decryption key to
 retrieve passwords from the file.  For encryption and decryption, an
 Emacs package named EasyPG Assistant, which calls GnuPG from Emacs, is
 used.  While it works with no specific configuration in most cases,
@@ -1037,7 +1037,7 @@ Mew が起動していなければ、まず Mew を起動する。そして、�
 @ifset en
 @item M-x mew
 Execute Mew first unless Mew is running. And retrieve arrived
-messages or just visit to the default folder.
+messages or just visit the default folder.
 
 @samp{proto} is determined by @samp{mew-proto} and the "case" (see
 @ref{config}).
@@ -1050,7 +1050,7 @@ messages is chosen according to @samp{proto}.
 If @samp{mew-auto-get} is @samp{t}, arrived messages are asynchronously fetched
 and listed up in Summary mode.
 
-@samp{mew-auto-get} is @samp{nil}, just visit to the folder determined by
+If @samp{mew-auto-get} is @samp{nil}, just visit the folder determined by
 @samp{proto}.
 @item C-uM-x mew
 Perform @samp{M-x mew} with @samp{mew-auto-get} reversed.
@@ -1094,8 +1094,8 @@ For the methods of quitting Mew, please refer to @ref{Quit}.
 はメッセージを以下のように一覧表示します。
 @end ifset
 @ifset en
-If you input @samp{M-x mew} (regardless Mew is running or not), Mew
-displays a list of message like this:
+If you input @samp{M-x mew} (regardless of whether Mew is running), Mew
+displays a list of messages like this:
 @end ifset
 
 @example
@@ -1125,7 +1125,7 @@ messages in Summary mode.
 日付、差出人、Subject:、本文から構成されています。
 @end ifset
 @ifset en
-As you can see the example above, the format of Summary mode consists of
+As you can see in the example above, the format of Summary mode consists of
 a mark, data type (a mark by Mew), date, a sender, Subject:, and a body.
 @end ifset
 
@@ -1150,7 +1150,7 @@ For the method of terminating Summary mode, please see @ref{Quit}.
 * invalid::                     規格違反のメッセージ
 @end ifset
 @ifset en
-* singlepart::                  Reading Basis
+* singlepart::                  Reading Basics
 * multipart::                   Displaying MIME
 * analysis::                    Controlling MIME analysis
 * cipher-viewing::              Visualizing cipher or signature
@@ -1169,7 +1169,7 @@ For the method of terminating Summary mode, please see @ref{Quit}.
 @section 読み方の基礎
 @end ifset
 @ifset en
-@section Reading Basis
+@section Reading Basics
 @end ifset
 @kindex SPC (Summary)
 @kindex C-uSPC (Summary)
@@ -1224,7 +1224,7 @@ processing are listed as follows:
 @ifset en
 @item SPC
 Read through messages. That is, display a message, scroll it, and
-move-then-display another message. refer to @ref{summary-mode} to know
+move-then-display another message. Refer to @ref{summary-mode} to know
 which direction the cursor moves.
 @item C-uSPC
 Redisplay the message from its header.
@@ -1412,7 +1412,7 @@ format is very similar to that of the attachment region in Draft mode.
 @ifset en
 If you type @samp{SPC} or @samp{n}, the cursor moves onto part 2 and the
 content is displayed according to its data type. For instance,
-Text/Plain is showed in Message mode and PostScript is visualized with
+Text/Plain is shown in Message mode and PostScript is visualized with
 "ghostview".
 @end ifset
 
@@ -1483,7 +1483,7 @@ multipart.
 す。
 @end ifset
 @ifset en
-Since the syntax of MIME messages can be complex, it sometime takes a
+Since the syntax of MIME messages can be complex, it sometimes takes a
 bit of time to analyze the syntax. However, Mew guesses the message to
 be read next and analyzes it beforehand while the user is reading the
 current message. Analyzed messages are temporarily cached.
@@ -1498,7 +1498,7 @@ current message. Analyzed messages are temporarily cached.
 @end ifset
 @ifset en
 To make it clear where the message ends, Mew displays the string "[End
-of message]" in the end of the message. At the end of each part, Mew
+of message]" at the end of the message. At the end of each part, Mew
 displays the string "[Message is continued]". These strings are
 customized by @samp{mew-end-of-message-string} and
 @samp{mew-end-of-part-string}, respectively.
@@ -1570,7 +1570,7 @@ less than or equal to this value, it is analyzed and displayed.
 Otherwise, the message is displayed fragmentarily since the analysis
 is stopped. The default value is 100 lines.
 @item mew-decode-broken
-Whether Mew be liberal or conservative to invalid messages. If the value
+Whether Mew is liberal or conservative toward invalid messages. If the value
 is @samp{t}, the setting is liberal. If the value is @samp{nil}, the
 setting is conservative. If conservative and invalid portions are
 found, they are reported in the X-Mew: field. The default value is
@@ -1613,7 +1613,7 @@ command acts as follows:
 が削除され、メッセージが解析されて再表示されます。
 @end ifset
 @ifset en
-1) If this command executed on a message, the cache of the
+1) If this command is executed on a message, the cache of the
 message is removed and the message is analyzed then displayed.
 @end ifset
 
@@ -1648,7 +1648,7 @@ it.
 @end ifset
 @ifset en
 1c) If the current message is displayed by @samp{:}, the multipart
-structure is displayed different from the normal display. In this
+structure is displayed differently from the normal display. In this
 situation, this command gets the multipart structure back to the
 normal display.
 @end ifset
@@ -1787,7 +1787,7 @@ PGP/MIME や S/MIME では、一部のパートに電子署名を施したり、
 @samp{E} マークが付くのは、本文全体が対象になっている場合です。
 @end ifset
 @ifset en
-PGP/MIME and/or S/MIME also allow to sign and/or encrypt some parts of
+PGP/MIME and/or S/MIME also allow signing and/or encrypting some parts of
 a message. In this case, these marks do not appear. The @samp{S} or
 @samp{E} mark appears only when the entire body of the message is
 signed or encrypted.
@@ -1801,7 +1801,7 @@ signed or encrypted.
 @end ifset
 @ifset en
 The terms "sign" and "encrypt" used above mean the last procedure
-applied the body is "sign" and "encryption", respectively. The above
+applied to the body is signing and encryption, respectively. The above
 examples may have been produced with more complex processes.  For
 instance, in the case of the former message, the body may have been
 signed after encrypting the body.  It is likely that some part of the
@@ -1818,9 +1818,9 @@ latter message was first signed then the body was encrypted.
 @ifset en
 If some parts or the entire body is encrypted, Mew asks you to input
 your passphrase to get plain text. Please refer to @ref{password} to know
-what you should pay attention when inputting passphrase. The passphrase
-is used to decrypt your secret key. The secret key is then used to
-decrypt cipher text.
+what you should pay attention to when inputting your passphrase. The
+passphrase is used to decrypt your secret key. The secret key is then
+used to decrypt cipher text.
 @end ifset
 
 @ifset ja
@@ -1874,7 +1874,7 @@ the original message has signatures and/or which parts were encrypted.
 Mew は以下のようにヘッダに X-Mew: フィールドを挿入します。
 @end ifset
 @ifset en
-To inform users the results of verification of signatures or which parts
+To inform users of the results of verification of signatures or which parts
 were decrypted, Mew inserts the X-Mew: field in the header as follows:
 @end ifset
 
@@ -1906,7 +1906,7 @@ key whose ID is kazu@@example.org. The validity of the public key used to
 verify the signature is "complete". Thus, the receiver can be sure that
 the public key actually belongs to the user indicated by the ID. That
 is, this message was verified by a reliable public key AND its results
-were correct, so no alternation was found.
+were correct, so no alteration was found.
 @end ifset
 
 @ifset ja
@@ -1986,9 +1986,9 @@ Mew では PGPv2、PGPv5、GNUPG に対応しています。これらは Summary
 い。なおパスフレーズは、それぞれの PGP に対し独立に保存されます。
 @end ifset
 @ifset en
-Mew supports PGPv2, PGPv5, and GNUPG. You can select one of these by
+Mew supports PGPv2, PGPv5, and GnuPG. You can select one of these by
 typing @samp{C-cC-v} in Summary mode. If you want to use those PGPs, you
-should set the command name of PGPv2, PGPv5, and GNUPG to
+should set the command name of PGPv2, PGPv5, and GnuPG to
 @samp{mew-prog-pgp2}, @samp{mew-prog-pgp5}, and @samp{mew-prog-gpg},
 respectively. Also, set the default PGP name to
 @samp{mew-prog-pgp}. Note that passphrases are cached independently for
@@ -2001,7 +2001,7 @@ each PGP.
 @end ifset
 @ifset en
 Old fashioned PGP messages cannot be processed automatically. You can
-decrypt and/or verify this kind messages with @samp{C-cC-z}.
+decrypt and/or verify this kind of message with @samp{C-cC-z}.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -2036,7 +2036,7 @@ To copy arrived messages to your mailbox to +inbox and list up a list of
 the messages, use @samp{i}. The mailbox is determined according to
 @samp{mew-mailbox-type}. (When you type @samp{M-x mew} and if
 @samp{mew-proto} is @samp{+}, messages are also copied according to
-@samp{mew-mailbox-type}.) Here are summary of its values.
+@samp{mew-mailbox-type}.) Here is a summary of its values.
 @end ifset
 
 @table @samp
@@ -2085,7 +2085,7 @@ for IMAP and NetNews.
 ます。
 @end ifset
 @ifset en
-If you use @samp{s}, it asks you a range. Here are a summary of
+If you use @samp{s}, it asks you for a range. Here is a summary of
 important ranges for Mew.
 @end ifset
 
@@ -2242,7 +2242,7 @@ Here is a summary of the commands concerned with message retrieval:
 In a local folder, fetch arrived messages, store them to the +inbox
 folder and create a list. If @samp{mew-auto-flush-queue} is @samp{t},
 send messages in +queue. Please refer to @ref{send} for more
-information. In a remote folder, visit to its inbox folder and execute
+information. In a remote folder, visit its inbox folder and execute
 @samp{s} + @samp{update}.
 @item C-ui
 Perform @samp{i} with @samp{mew-auto-flush-queue} reversed.
@@ -2320,7 +2320,7 @@ automatically displays the differences.
 と、デフォルトのフォルダを入力したものとして扱われます。
 @end ifset
 @ifset en
-The string in "()" is a default. If you specifies "+" by simply typing
+The string in "()" is a default. If you specify "+" by simply typing
 @samp{RET}, Mew considers that the default folder name is specified.
 @end ifset
 
@@ -2335,7 +2335,7 @@ To make use of completion, type @samp{TAB} or @samp{SPC}.
 さて、話を @samp{g} を押した直後に戻しましょう。
 @end ifset
 @ifset en
-Now, lets get back to the state just after typing @samp{g}.
+Now, let's get back to the state just after typing @samp{g}.
 @end ifset
 
 @example
@@ -2708,8 +2708,8 @@ Toggle normal lines, wrapped lines and long lines.
 @item zv
 If @samp{mew-use-header-veil} is non-nil, field lines of To: and Cc:
 over @samp{mew-header-veil-count} are covered with invisible
-veils. This commands toggles visibility of these lines.
-@samp{mew-use-header-veil} and @samp{mew-header-veil-count} are
+veils. This command toggles visibility of these lines.
+@samp{mew-use-header-veil} and @samp{mew-header-veil-count}
 default to @samp{t} and 4, respectively.
 @item M-l
 Make the current line the center of the Summary mode.
@@ -2736,7 +2736,7 @@ Send the content of Message buffer to a command via pipe.
 Send the body of Message buffer (excluding its header) to a command via
 pipe.
 @item \
-Executing an external command specifying this message as an argument.
+Execute an external command specifying this message as an argument.
 @item B
 De-capsulate embedded messages in MIME format.
 @item C-uB
@@ -2797,8 +2797,8 @@ Rename this folder.
 @end ifset
 @ifset en
 In some cases of configuration modifications, you have to update status
-to reflect them. When you think configuration modifications don't make
-any effects or some errors occur, use one of the following commands:
+to reflect them. When you think configuration modifications have no
+effect or some errors occur, use one of the following commands:
 @end ifset
 
 @table @samp
@@ -3092,7 +3092,7 @@ We call this "Draft mode". In Draft mode, we call the region above
 でも Summary モードから Draft モードへ移行します。
 @end ifset
 @ifset en
-Also, replying a message (@samp{a} or @samp{A}) and/or forwarding
+Also, replying to a message (@samp{a} or @samp{A}) and/or forwarding
 messages (@samp{f} or @samp{F}) lead you to Draft mode from Summary
 mode.
 @end ifset
@@ -3364,7 +3364,7 @@ To: kazu@@example.org@samp{C-cTAB}
 の次の候補に変換します。
 @end ifset
 @ifset en
-After completion, pressing @samp{C-cTAB} one more times inserts the next
+After completion, pressing @samp{C-cTAB} one more time inserts the next
 domain of @samp{mew-mail-domain-list}. This completion is looped.
 @end ifset
 
@@ -3528,7 +3528,7 @@ Learned addresses when sending
 @end ifset
 @ifset en
 Mew provides two ways to complete addresses. You can select one of
-them with @samp{mew-use-full-alias}, which is default to @samp{nil}.
+them with @samp{mew-use-full-alias}, which defaults to @samp{nil}.
 @end ifset
 
 @ifset ja
@@ -3581,7 +3581,7 @@ Address Completion(2).
 とです。
 @end ifset
 @ifset en
-An advantage of Address Completion(2) (@pxref{addr-comp1}) is that Mew
+An advantage of Address Completion(2) (@pxref{addr-comp2}) is that Mew
 can learn addresses whose user names are the same. One of
 disadvantages is that only the first address of personal information
 can be used (the other addresses are useless). And for the explicit
@@ -3608,7 +3608,7 @@ Mew ではアドレス帳("~/Mail/Addrbook")が利用できます。アドレス
 情報」を記述するための書式です。
 @end ifset
 @ifset en
-Mew provides an address book ("~/Mail/Addrbook). The address book has 2
+Mew provides an address book ("~/Mail/Addrbook"). The address book has 2
 formats. One specifies expansion rules, while the other defines personal
 information.
 @end ifset
@@ -3634,7 +3634,7 @@ First, let's look at the format that specifies expansion rules.
 In this way, you should specify a short name and a full address
 separated by @samp{:}. If you want to expand the short name to multiple
 addresses, you can delimit them with a comma @samp{,}. (This is exactly
-same as addresses delimited by @samp{,} in the To: field, for instance.)
+the same as addresses delimited by @samp{,} in the To: field, for instance.)
 A space SPC is allowed after the comma @samp{,}. For example:
 @end ifset
 
@@ -3838,7 +3838,7 @@ address book are valid.
 アドレス "kazu@@example.org" が自動登録されます。
 @end ifset
 @ifset en
-In the case of Address Completion(1) (@pxref{addr-comp2}): When this message
+In the case of Address Completion(2) (@pxref{addr-comp2}): When this message
 is sent, the address "kazu@@example.org" is automatically registered.
 @end ifset
 
@@ -3897,7 +3897,7 @@ properly.
 ユーザ名(短縮名)が一意であることが前提となっています。
 @end ifset
 @ifset en
-As far as Address Completion (2) is concerned, there is an assumption:
+As far as Address Completion (1) is concerned, there is an assumption:
 user names or short names of expansion rules, personal information and
 learned addresses are unique.
 @end ifset
@@ -4079,7 +4079,7 @@ To: kazu@@example.org@samp{M-TAB}
 このように @samp{M-TAB} を押すと、以下のように正式名称が付加されます。
 @end ifset
 @ifset en
-Like this, typing @samp{M-TAB} replace the address with the following
+Like this, typing @samp{M-TAB} replaces the address with the following
 format.
 @end ifset
 
@@ -4370,7 +4370,7 @@ Mime-Version: 1.0
 Content-Type: Text/Plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-Would you like to play with me in the next Sunday?
+Would you like to play with me next Sunday?
 
 // Piglet
 @end ifset
@@ -4383,7 +4383,7 @@ Date: や Message-Id: が付加されたのはお分かりになるでしょう�
 すべきでしょう。
 @end ifset
 @ifset en
-As you can see, Data: and Message-Id: are added. You should note that
+As you can see, Date: and Message-Id: are added. You should note that
 both its data type and its character set are guessed correctly and
 added.
 @end ifset
@@ -4404,7 +4404,7 @@ make use of a feature that identifies errors in a header.
 @end ifset
 @ifset en
 Suppose you set @samp{mew-ask-subject} to @samp{t}. If Subject: is
-empty, Mew asks you its value. If you want to leave it empty, just type
+empty, Mew asks you for its value. If you want to leave it empty, just type
 @samp{RET}. The default value of this variable is @samp{nil}.
 @end ifset
 
@@ -4433,8 +4433,8 @@ Mew は、サーバがユーザ認証を要求すると、送信のためのパ�
 Mew asks you to input your password for sending if the server requires
 user authentication. Historically speaking, passwords are not
 necessary to send e-mail messages. This is one reason why e-mail
-addresses can be faked. In the near future, passwords are always
-required for sending messages as are for receiving messages.
+addresses can be faked. In the near future, passwords will always
+be required for sending messages, as they are for receiving messages.
 @end ifset
 
 @ifset ja
@@ -4465,12 +4465,12 @@ If @samp{mew-auto-flush-queue} is @samp{t}, the messages being held in
 +queue will be sent after the incoming messages have been received.
 This method is appropriate for dial-up environments, since one can save
 on connection fees and repeated authentication for sending.
-@samp{mew-auto-flush-queue} is default to @samp{t}.
+@samp{mew-auto-flush-queue} defaults to @samp{t}.
 @item C-cC-c
-Send messages in +queue. Method is appropriate if you like to preview
-composed messages first in +queue and then send them. If
+Send messages in +queue. This method is appropriate if you would like
+to preview composed messages first in +queue and then send them. If
 @samp{mew-ask-flush-queue} is @samp{t}, you are asked, "Flush queue? (y
-or n) ". @samp{mew-ask-flush-queue} is default to @samp{nil}.
+or n) ". @samp{mew-ask-flush-queue} defaults to @samp{nil}.
 @end ifset
 @end table
 
@@ -4507,7 +4507,7 @@ body of the message.
 @end ifset
 @ifset en
 The first one is signature. To insert your signature file
-("~/.signature") on the cursor point, type @samp{C-cTAB}. You can define
+("~/.signature") at the cursor point, type @samp{C-cTAB}. You can define
 your own signature file to @samp{mew-signature-file}. Setting
 @samp{mew-signature-as-lastpart} and @samp{mew-signature-insert-last},
 you can customize the action of @samp{C-cTAB}.
@@ -4520,7 +4520,7 @@ you can customize the action of @samp{C-cTAB}.
 @end ifset
 @ifset en
 @item C-cTAB
-Insert "~/.signature" on the cursor point.
+Insert "~/.signature" at the cursor point.
 @end ifset
 @end table
 
@@ -4572,7 +4572,7 @@ Roughly speaking, it copies the body in Message mode. For example, if
 Text/Plain is displayed, the entire Message mode is copied. If
 Message/Rfc822 is displayed, the body without the header is copied.
 @item
-If you type @samp{C-uC-cC-y}, the header is also copied if exists.
+If you type @samp{C-uC-cC-y}, the header is also copied if it exists.
 @item
 If an Emacs mark exists, the target is the region between the mark and
 the cursor.
@@ -4587,7 +4587,7 @@ prefix and label.
 引用ラベルと引用記号の初期値は、以下のようになります。
 @end ifset
 @ifset en
-The default label and prefix is as follows:
+The default label and prefix are as follows:
 @end ifset
 
 @example
@@ -4634,8 +4634,8 @@ purpose.
 色付けをやり直すことができます。
 @end ifset
 @ifset en
-When highlighting gets wrong, type @samp{C-cC-l} to re-highlight both
-the header and the body
+When highlighting goes wrong, type @samp{C-cC-l} to re-highlight both
+the header and the body.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -4888,8 +4888,8 @@ Copy a file (possibly via networks) on ".". To copy a remote file, use
 the "/[user@@]hostname:/filepath" syntax.
 @item l
 Link a file with a symbolic link on ".". If you want to edit the
-attached file, you should @samp{c} instead of @samp{l} so that you do not
-edit the original file.
+attached file, you should use @samp{c} instead of @samp{l} so that you
+do not edit the original file.
 @item d
 Delete this file or this directory.
 @item m
@@ -5090,7 +5090,7 @@ value of Content-Disposition:, namely the file name to which the
 receiver saves the part. If Content-Disposition: exists, Mew displays
 it. Otherwise, Mew displays the copied file name with @samp{*}
 appended. When you copy a file, the file name is specified as
-Content-Disposition:. But this is not true for both Message/* and
+Content-Disposition:. But this is not true for either Message/* or
 Multipart/*. To specify Content-Disposition: for Message/*, use
 @samp{P}.
 @end ifset
@@ -5121,7 +5121,7 @@ can change it by pressing @samp{T}.
 @end ifset
 @ifset en
 Once you are ready to send a multipart message, type @samp{C-cC-m} or
-@samp{C-c C-c} to send it as described the previous subsection.
+@samp{C-c C-c} to send it as described in the previous subsection.
 @end ifset
 
 @ifset ja
@@ -5244,7 +5244,7 @@ Shift_JIS を見事に推測し、日本語用の内部表現に変換してバ�
 イルの文字コードを気にすることなしに、ファイルを添付可能です。
 @end ifset
 @ifset en
-For example, in Japan, ISO-2022-JP, EUC-JP, and Shift_JIS is readily
+For example, in Japan, ISO-2022-JP, EUC-JP, and Shift_JIS are readily
 guessed and stored in buffer as internal representations for
 Japanese. Mew chooses ISO-2022-JP as the character set of the transfer
 form from the internal representation. That is, even if the character
@@ -5332,7 +5332,7 @@ B    3  Text/Plain(euc-jp)                                      text2
 バイリンガル Emacs では @samp{C} と @samp{I} は利用できません。
 @end ifset
 @ifset en
-Note that both @samp{C} and @samp{I} are not available on Bilingual
+Note that neither @samp{C} nor @samp{I} is available on Bilingual
 Emacs.
 @end ifset
 
@@ -5358,8 +5358,8 @@ Emacs.
 format パラメータに flowed という値が定義されました。
 @end ifset
 @ifset en
-For a long period, when you are writing a message, you should fold
-each line around 70 characters by yourself. RFC 3676 extended
+For a long time, when you were writing a message, you had to fold
+each line at around 70 characters by yourself. RFC 3676 extended
 Text/Plain and defined "flowed" as a value of the "format" parameter.
 @end ifset
 
@@ -5370,8 +5370,8 @@ Text/Plain and defined "flowed" as a value of the "format" parameter.
 @end ifset
 @ifset en
 Thanks to this, long lines can be automatically folded on a sender
-side while they can be unfolded on a receiver side. From the point of
-user view, you can write long lines casually.
+side while they can be unfolded on a receiver side. From the user's point
+of view, you can write long lines casually.
 @end ifset
 
 @ifset ja
@@ -5435,7 +5435,7 @@ If you type @samp{C-cC-f} again, the folded lines are unfolded.
 @end ifset
 @ifset en
 2) If @samp{mew-use-format-flowed} is @samp{t}, this functionality is
-took into account automatically at composing with @samp{C-cC-c} or
+taken into account automatically when composing with @samp{C-cC-c} or
 @samp{C-cC-m}. Its default value is @samp{nil}.
 @end ifset
 
@@ -5467,7 +5467,7 @@ mode.
 @end ifset
 @ifset en
 If @samp{mew-flowed-auto-wrap} is @samp{t}, at visualizing a message,
-@samp{_} is automatically executed so as unfolded lines are folded.
+@samp{_} is automatically executed so that unfolded lines are folded.
 The default value of @samp{mew-flowed-auto-wrap} is @samp{t}.
 @end ifset
 
@@ -5506,7 +5506,7 @@ Summary モードで @samp{a} や @samp{A} を使うと、新しい草稿が Dra
 て用意されます。
 @end ifset
 @ifset en
-When @samp{a} and @samp{A} is used in Summary mode, a new draft is
+When @samp{a} or @samp{A} is used in Summary mode, a new draft is
 prepared in Draft mode. Values of To:, Cc:, and Newsgroups: are prepared
 according to three alists.
 @end ifset
@@ -5777,7 +5777,7 @@ Also, you can prepare the attachments region by yourself, then copy
 (@samp{c}) the messages or make links (@samp{l}) to the messages. If
 the file names of the messages are numeric ([0-9]+), they are
 automatically considered as messages. @samp{y} is very convenient
-because it make a link to the message displayed in Message mode.
+because it makes a link to the message displayed in Message mode.
 @end ifset
 
 @ifset ja
@@ -5827,7 +5827,7 @@ pooh 宛のメッセージを作成して、+queue に入れ、すぐさまそ�
 For instance, you may want to send a message with the same body to
 multiple receivers independently. Please imagine the case where you put
 a created message destined to Pooh in +queue and then you wish to send
-an another message to Piglet by copying it and modifying its header.
+another message to Piglet by copying it and modifying its header.
 Let's call this recycle sending.
 @end ifset
 
@@ -5841,7 +5841,7 @@ Let's call this recycle sending.
 Also, you occasionally wish to send a message adding the Resent-To:
 field to a target message. This is a kind of forwarding. This is called
 header conversion because a message header is modified. The forwarding
-described the previous subsection is called encapsulation because a
+described in the previous subsection is called encapsulation because a
 message is embedded into another new message.
 @end ifset
 
@@ -5899,8 +5899,8 @@ In Header mode, you can make use of completion and circular completion
 like in Draft mode. When you are finished inputting the header, send the
 message using one of the following commands. You may be concerned
 because the body of the message is not displayed in your new
-message. But you need not worry, since the body and a part of the target
-message is certainly used.
+message. But you need not worry, since the body and part of the target
+message are certainly used.
 @end ifset
 
 @table @samp
@@ -6029,7 +6029,7 @@ mark based composing described in the next section.
 @end ifset
 @ifset en
 To sign a message, type @samp{C-cC-s}. When signing, because your secret
-key is needed to be decrypted, you may be asked for your passphrase if
+key needs to be decrypted, you may be asked for your passphrase if
 it is not cached. Created messages are stored in +queue or +postq.
 @end ifset
 
@@ -6041,7 +6041,7 @@ it is not cached. Created messages are stored in +queue or +postq.
 @ifset en
 Your secret key is identified in From: address. If From: does not
 exist, your default secret key is selected. When you want to specify a
-secret key that is not identified the address of From:, type
+secret key that is not identified by the From: address, type
 @samp{C-uC-cC-s}.
 
 @end ifset
@@ -6090,7 +6090,7 @@ messages are stored in +queue.
 @end ifset
 @ifset en
 It is very likely that you will forget to sign and/or encrypt a draft
-even if you intended to do so. To prevent this, Mew provides an
+even if you intended to do so. To prevent this, Mew provides a
 mechanism to automatically sign or encrypt a message when
 @samp{C-cC-m} or @samp{C-cC-c} is typed.
 @end ifset
@@ -6103,7 +6103,7 @@ mechanism to automatically sign or encrypt a message when
 @ifset en
 If you want to protect privacy of all drafts, set
 @samp{mew-protect-privacy-always} to @samp{t} and set
-@samp{mew-protect-privacy-always-type} to one of services.
+@samp{mew-protect-privacy-always-type} to one of the services.
 @end ifset
 
 @ifset ja
@@ -6114,11 +6114,11 @@ If you want to protect privacy of all drafts, set
 ルに対する設定よりも優先されます。
 @end ifset
 @ifset en
-If you want to protect the privacy of drafts when replying encrypted
+If you want to protect the privacy of drafts when replying to encrypted
 messages, set @samp{mew-protect-privacy-encrypted} to @samp{t} and set
 @samp{mew-protect-privacy-encrypted-type} to one of the services.
 This configuration is preferred to the configuration for all drafts
-described above in the case of replying encrypted messages.
+described above in the case of replying to encrypted messages.
 @end ifset
 
 @ifset ja
@@ -6127,9 +6127,9 @@ described above in the case of replying encrypted messages.
 ビスは、モードラインに表示されます。
 @end ifset
 @ifset en
-The following services are available. The strings enclosed in braces are
-the symbols for each service. The service applied when typing
-@samp{C-cC-m} or @samp{C-cC-c} is displayed in the mode line.
+The following services are available. The strings enclosed in
+parentheses are the symbols for each service. The service applied when
+typing @samp{C-cC-m} or @samp{C-cC-c} is displayed in the mode line.
 @end ifset
 
 @table @asis
@@ -6189,7 +6189,7 @@ The following example works for signing all drafts.
 @end ifset
 @ifset en
 The following example is for encrypting drafts with PGP when replying
-encrypted messages.
+to encrypted messages.
 @end ifset
 
 @lisp
@@ -6252,8 +6252,8 @@ your service explicitly or use @samp{C-cC-s}, @samp{C-cC-e}, etc.
 @end ifset
 @ifset en
 If @samp{mew-use-old-pgp} is set to @samp{t} (the default value is
-@samp{nil}), @samp{C-cC-s} and @samp{C-cC-e}, etc create old fashioned
-PGP message instead of PGP/MIME. If the attachment region exists, an
+@samp{nil}), @samp{C-cC-s} and @samp{C-cC-e}, etc. create old-fashioned
+PGP messages instead of PGP/MIME. If the attachment region exists, an
 error occurs.
 @end ifset
 
@@ -6300,7 +6300,7 @@ GnuPG の端末でパスフレーズを訊きます。"~/.gnupg/gpg-agent.conf" 
 If gpg-agent is told "no-allow-loopback-pinentry", GnuPG refuses this
 and Mew says so. Then set @samp{mew-use-pgp-loopback-pinentry} to
 @samp{nil} and let gpg-agent use mew-pinentry, which asks on the
-terminal of GnuPG where Mew can answer. Put the following to
+terminal of GnuPG where Mew can answer. Add the following to
 "~/.gnupg/gpg-agent.conf" and restart gpg-agent (@samp{gpgconf --kill
 gpg-agent}):
 @end ifset
@@ -6552,7 +6552,7 @@ To distribute a PGP public key, please use @samp{p} on attachments in
 Draft mode. It asks whose public key you want to distribute. Just type
 @samp{RET} if it is yours. If you want to distribute someone else's key,
 input his e-mail address with completion. The PGP public key will
-distributed as Content-Type: Application/Pgp-Keys.
+be distributed as Content-Type: Application/Pgp-Keys.
 @end ifset
 
 @ifset ja
@@ -6647,7 +6647,7 @@ From: Pooh <winnie-the-pooh@@example.net>
 @end ifset
 @ifset en
 The receiver knows that the sender is Pooh, but will not know who else
-received the message. Also, the string "party:;" is not address, so the
+received the message. Also, the string "party:;" is not an address, so the
 receiver cannot reply to it.
 @end ifset
 
@@ -6659,7 +6659,7 @@ receiver cannot reply to it.
 @ifset en
 You should understand that enumerating many addresses on To: or Cc: is
 basically not a good practice anyway. If you often have the occasion to
-send messages a set group of people, you should create a mailing-list.
+send messages to a set group of people, you should create a mailing-list.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -6682,9 +6682,9 @@ send messages a set group of people, you should create a mailing-list.
 @end ifset
 @ifset en
 Here is a listing of marks that a user can use for insertion or
-deletion in Summary mode. This mark is displayed in the beginning of a
+deletion in Summary mode. These marks are displayed at the beginning of a
 line as follows: (Note that the marks that Mew inserts are displayed
-left side of date.)
+to the left of the date.)
 @end ifset
 
 @example
@@ -6962,9 +6962,9 @@ Put the @samp{D} mark in the trashes then type @samp{x}.
 @samp{mew-trash-folder-list} の初期値は @samp{nil}。)
 @end ifset
 @ifset en
-Exactly speaking, the following rule is applied for local folders.
-(@samp{mew-trash-folder} is default to +trash.
-@samp{mew-trash-folder-list} is default to @samp{nil}.)
+Strictly speaking, the following rule is applied for local folders.
+(@samp{mew-trash-folder} defaults to +trash.
+@samp{mew-trash-folder-list} defaults to @samp{nil}.)
 @end ifset
 
 @itemize @minus
@@ -7006,7 +7006,7 @@ For IMAP, the same rule is applied according to both
 @end ifset
 @ifset en
 It is convenient if you can change the @samp{*} mark to the @samp{D}
-mark since you can put many the @samp{D} marks at once. To achieve this,
+mark since you can put many @samp{D} marks at once. To achieve this,
 use @samp{md}.
 @end ifset
 
@@ -7015,7 +7015,7 @@ use @samp{md}.
 セージがある場合、1 つを残して他のメッセージに @samp{D} が付きます。
 @end ifset
 @ifset en
-Also, typing @samp{Md} put the @samp{D} mark to all duplicated
+Also, typing @samp{Md} puts the @samp{D} mark to all duplicated
 messages excluding one for each.
 @end ifset
 
@@ -7045,7 +7045,7 @@ Messages marked with @samp{X} are deleted when @samp{x} is typed. The
 以下に、@samp{D} マークと @samp{X} マークに関するコマンドをまとめます。
 @end ifset
 @ifset en
-The following is a summary regarding with the @samp{D} mark and the
+The following is a summary regarding the @samp{D} mark and the
 @samp{X} mark.
 @end ifset
 
@@ -7148,8 +7148,8 @@ moved to the first folder, and it is copied to the other folders.
 リンクが張られるか、その他のフォルダへ複製されます。
 @end ifset
 @ifset en
-If the number of specified folders are 1, and it is the current folder,
-refiling means do nothing. If the number is more than two and the
+If the number of specified folders is 1, and it is the current folder,
+refiling does nothing. If the number is two or more and the
 current folder is included, refiling means that the message number in
 the current folder remains and hard links are created from the other
 folders (or it is copied to the other folders).
@@ -7233,7 +7233,7 @@ that of the current message.
 @end ifset
 @ifset en
 Please put the @samp{*} mark onto messages that you want to review
-later. @samp{?} also put the @samp{*} mark onto matched messages (for
+later. @samp{?} also puts the @samp{*} mark onto matched messages (for
 more information, refer to @ref{search}). Use @samp{N} and @samp{P} to
 walk around messages marked with @samp{*}.
 @end ifset
@@ -7311,7 +7311,7 @@ format.
 A large message is occasionally fragmented into multiple messages whose
 Content-Type: is Message/Partial. Mew puts the @samp{P} mark to these
 messages. Now a user marks these messages with @samp{*} and executing
-this commands results in producing the original message.
+this command results in producing the original message.
 @item mI 
 Retrieve the rest of truncated(@samp{T}) messages marked with
 @samp{*}.
@@ -7402,7 +7402,7 @@ Get the old @samp{*} marks back with @samp{m*}.
 @samp{$} マークに関するコマンドを以下にまとめます。
 @end ifset
 @ifset en
-Here is summary of the commands related to the @samp{$} mark.
+Here is a summary of the commands related to the @samp{$} mark.
 @end ifset
 
 @table @samp
@@ -7440,7 +7440,7 @@ Change the @samp{$} marks to the @samp{*} marks.
 消すことはありません。
 @end ifset
 @ifset en
-Refiling and deleting is not processed unless you type @samp{x}. So, if
+Refiling and deleting are not processed unless you type @samp{x}. So, if
 you press @samp{u} to unmark before you type @samp{x}, messages do not
 disappear accidentally.
 @end ifset
@@ -7490,7 +7490,7 @@ the targets of the operation.
 To solve this problem, a method to recover @samp{*} marks is provided.
 The command is bound to @samp{M*}. This method would not be friendly
 to users since the @samp{*} marks to recover are invisible. But
-because the marks are canceled, these message are surely the target of
+because the marks are canceled, these messages are surely the targets of
 any operations.
 @end ifset
 
@@ -7528,8 +7528,8 @@ Recover the @samp{*} marks which are canceled by the last @samp{U*}.
 強いマークは弱いマークを上書きできます。
 @end ifset
 @ifset en
-Marks have levels of strength. You can override a mark by another
-same-level mark weak mark. Also stronger marks can override weaker
+Marks have levels of strength. You can override a mark with another
+mark of the same level. Also stronger marks can override weaker
 marks.
 @end ifset
 
@@ -7537,7 +7537,7 @@ marks.
 マークを強い順に示します。
 @end ifset
 @ifset en
-The following shows the marks in the strong order:
+The following shows the marks in order of strength:
 @end ifset
 
 @table @asis
@@ -7566,7 +7566,7 @@ After marking a message, the cursor stays on the message.
 を参照して下さい。
 @end ifset
 @ifset en
-refer to @ref{summary-mode} to know which direction the cursor moves
+Refer to @ref{summary-mode} to know which direction the cursor moves
 after putting a strong mark.
 @end ifset
 
@@ -7626,7 +7626,7 @@ messages to be moved picked by @samp{?}.
 @samp{*} -> @samp{o} :: It is useful when you put @samp{o} marks to
 messages to be copied picked by @samp{?}.  
 @item e
-Exchange the first input mark to the second one. The @samp{o} mark is
+Exchange the first input mark for the second one. The @samp{o} mark is
 not exchangeable.
 @end ifset
 @end table
@@ -7672,7 +7672,7 @@ Mew がマークの整合性を取る方法を以下に示します。
 @end ifset
 @ifset en
 To allow off-line operations, Mew synchronizes marks with an IMAP
-server every time when a user makes an action. Mew does not
+server every time a user takes an action. Mew does not
 automatically synchronize marks repeatedly. The following is how Mew
 synchronizes marks.
 @end ifset
@@ -7749,7 +7749,7 @@ IMAP ユーザは、フォルダ A のメッセージをキャッシュし、出
 An IMAP user may want to cache messages in folder A and go out. Then he
 may want to put the @samp{o} and/or @samp{D} marks, and process the
 marks off-line. In this story, these jobs should be done in his IMAP
-server after connecting the Internet.
+server after connecting to the Internet.
 @end ifset
 
 @ifset ja
@@ -7778,7 +7778,7 @@ only in folder A.
 @ifset en
 Suppose you refile a message in folder A to folder B off-line. It is
 very inconvenient for you to retrieve a corresponding message in folder
-B from your IMAP server , in order to read it, after refile jobs are
+B from your IMAP server, in order to read it, after refile jobs are
 done online. You may want to read the messages refiled to folder B by
 just going to the folder B, without retrieval from the IMAP server.
 @end ifset
@@ -7922,7 +7922,7 @@ This message is invalid. Please refer to @ref{off-line}.
 えば、次のようになります。
 @end ifset
 @ifset en
-When you come to receive hundreds of messages in a day (do not you
+When you come to receive hundreds of messages in a day (don't you
 believe it?), refiling messages becomes a very tough job. Mew neatly
 guesses default folders where the message is supposed to be refiled when
 you type @samp{o}. You can see an example below.
@@ -7939,7 +7939,7 @@ Folder name (+work/mew-dist): +
 @end ifset
 @ifset en
 If the default value in () is proper, just type @samp{RET}. The messages
-will be marked with @samp{o} if its refiling folders are decided.
+will be marked with @samp{o} if their refiling folders are decided.
 @end ifset
 
 @ifset ja
@@ -7953,13 +7953,13 @@ will be marked with @samp{o} if its refiling folders are decided.
 @end ifset
 @ifset en
 You can refile a message to folders of the same world to which the
-message belong. As described above, a world is identified by a
+message belongs. As described above, a world is identified by a
 combination of "case" and proto. When you input a folder to which the
 message is refiled, you must not specify "case" and you must input a
 folder whose proto is the same. The reason why you must not specify
 @w{"}case" is that the "case" is already known. With other commands, you
 have to specify the "case", if necessary, when you input folder name
-in minibuffer. This command is only the exception.
+in minibuffer. This command is the only exception.
 @end ifset
 
 @ifset ja
@@ -7977,7 +7977,8 @@ the difference, please refer to @ref{refile mark}.
 @end ifset
 @ifset en
 As you know, the more excellent refiling guess algorithms become, the
-less user's job troublesome. Mew provides you with the following rules.
+less troublesome the user's job becomes. Mew provides you with the
+following rules.
 @end ifset
 
 @menu
@@ -8059,7 +8060,7 @@ Mew, however, you would not be smart if you do not use it.
 はないかと思うでしょう。
 @end ifset
 @ifset en
-Smart users may wonder that they get a trouble in the following
+Smart users may worry that they will get into trouble in the following
 situation where private addresses are on To: or Cc:.
 @end ifset
 
@@ -8143,8 +8144,8 @@ to make this function faster:
 以下のように設定して下さい。
 @end ifset
 @ifset en
-By default, candidate includes node folders as well as leaf folders.
-If you want to not select node folders but leave folders only,
+By default, candidates include node folders as well as leaf folders.
+If you want to select only leaf folders, not node folders,
 configure as follows:
 @end ifset
 
@@ -8209,7 +8210,7 @@ selected and if To: has staff@@example.net +net/staff is chosen.
 規則は、以下のように書きます。
 @end ifset
 @ifset en
-The format of this rule is as follow:
+The format of this rule is as follows:
 @end ifset
 
 @example
@@ -8260,7 +8261,7 @@ can specify <folder> to be returned in addition to guessed values.
 正規表現を知っている人は、以下のような複雑な規則を設定できます。
 @end ifset
 @ifset en
-If you know regular expression, a more advanced rule can be defined like
+If you know regular expressions, a more advanced rule can be defined like
 this.
 @end ifset
 
@@ -8312,8 +8313,8 @@ current message was refiled before.
 @end ifset
 @ifset en
 For example, Pooh, Piglet, and Roo had a chat to go and get honey. So,
-Pooh made +project/honey then refiled the message to it. The further
-messages, if they are properly replied, they are supposed to be refiled
+Pooh made +project/honey then refiled the message to it. Further
+messages, if they are proper replies, are supposed to be refiled
 to +project/honey.
 @end ifset
 
@@ -8325,7 +8326,7 @@ to +project/honey.
 下のように設定して下さい。
 @end ifset
 @ifset en
-Information that which folder was chosen for messages is stored to
+Information about which folder was chosen for messages is stored in
 @w{"}~/Mail/.mew-refile-msgid-alist". @samp{mew-lisp-max-length}
 controls the amount of this information. The default value is 2000
 messages. If you want to limit it to 3000 messages, put the following to
@@ -8363,8 +8364,8 @@ The function name to provide this feature is
 @ifset en
 In addition to the mechanism to select a mailing-list folder described
 in @ref{by-folder}, Mew provides a mechanism to choose a private
-folder. Since private folders locate under +from, we can say that this
-mechanism select a folder from the folders under +from. Let's see the
+folder. Since private folders are located under +from, we can say that
+this mechanism selects a folder from the folders under +from. Let's see the
 following example:
 @end ifset
 
@@ -8382,7 +8383,7 @@ piglet から pooh にメッセージが来ました。pooh がこの機能を�
 @ifset en
 Pooh received a message from Piglet. If Pooh uses this mechanism,
 +from/piglet will be chosen according to From:. (Folders under +from can
-be recurse. And you can select the entire address for a folder name
+be nested. And you can select the entire address for a folder name
 instead of the user part.)
 @end ifset
 
@@ -8429,7 +8430,7 @@ can be customized.
 @ifset en
 If @samp{mew-refile-guess-from-me-is-special} is @samp{t} and if an
 address in From: is yourself, @samp{mew-refile-guess-by-from-folder}
-select a folder under +from according to To: and/or Cc:.
+selects a folder under +from according to To: and/or Cc:.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -8505,9 +8506,9 @@ From: とフォルダの情報は、"~/Mail/.mew-refile-from-alist" に保存さ
 @xref{by-thread} と同様に @samp{mew-lisp-max-length} で決定します。
 @end ifset
 @ifset en
-Information for relationship between From: and folder is stored to
-@w{"}~/Mail/.mew-refile-from-alist". @samp{mew-lisp-max-length}
-controls the amount of this information as the same as
+Information about the relationship between From: and folders is
+stored in @w{"}~/Mail/.mew-refile-from-alist". @samp{mew-lisp-max-length}
+controls the amount of this information, as in
 @ref{by-thread}.
 @end ifset
 
@@ -8723,7 +8724,7 @@ and @samp{mew-refile-guess-by-default}.
 るための自動整理整頓関数を提供しています。:) @samp{M-o} がその呪文です。
 @end ifset
 @ifset en
-Those who receives many messages everyday is prone to store thousands of
+Those who receive many messages every day are prone to store thousands of
 messages in the +inbox (or %inbox) folder. In such a case, they may want
 to speak out like this, "Hey messages, get out of the folder to
 somewhere". Mew provides a feature to satisfy such laziness. :)
@@ -8754,7 +8755,7 @@ non-marked messages (i.e. read). The default value of
 係なく @samp{*} マークの付いたメッセージを対象にします。
 @end ifset
 @ifset en
-@samp{C-uM-o} targets messages marked with @samp{*} regardless the value
+@samp{C-uM-o} targets messages marked with @samp{*} regardless of the value
 of @samp{mew-refile-auto-refile-skip-any-mark}.
 @end ifset
 
@@ -8766,7 +8767,7 @@ of @samp{mew-refile-auto-refile-skip-any-mark}.
 @ifset en
 Refile rule is the same described in the previous section. Please note
 that what this function does is just mark messages with
-@samp{o}. Messages are not refiled until you will press @samp{x}.
+@samp{o}. Messages are not refiled until you press @samp{x}.
 @end ifset
 
 @ifset ja
@@ -8974,7 +8975,7 @@ Virtual モードでメッセージにマークを付けると、対応する Su
 If you put a mark on a message in Virtual mode and if corresponding
 Summary mode exists, the mark is also put onto the corresponding
 message there.  But if you put a mark on a message in Summary mode,
-the mark is not put any corresponding messages in Virtual mode.
+the mark is not put on any corresponding messages in Virtual mode.
 @end ifset
 
 @ifset ja
@@ -9065,9 +9066,9 @@ original folder.) See @ref{sorting}.
 Listing messages which have relationship with the current message. See
 @ref{dialog}.
 @item /
-Listing messaged matched to a search condition on a folder. see @ref{search}.
+Listing messages matching a search condition on a folder. see @ref{search}.
 @item k/
-Listing messaged matched to a search condition from all folders. See
+Listing messages matching a search condition from all folders. See
 @ref{search}.
 @end ifset
 @end table
@@ -9446,7 +9447,7 @@ mewl/grep pick pattern:
 @end ifset
 @ifset en
 If you specify just a keyword, Mew executes @samp{grep}.
-On the contrast if you type an expression, Mew calls @samp{mewl}.
+In contrast, if you type an expression, Mew calls @samp{mewl}.
 @end ifset
 
 @ifset ja
@@ -9587,7 +9588,7 @@ Cmd opts pattern: grep -l -e
 列や条件式)が自動的に検索エンジンの書式に変換されます。
 @end ifset
 @ifset en
-When you use an search engine with @samp{k?} or @samp{k/}, the pattern
+When you use a search engine with @samp{k?} or @samp{k/}, the pattern
 (including just a keyword and an expression) will be converted to the
 syntax of the search engine.
 @end ifset
@@ -9769,7 +9770,7 @@ Display a message in the forward direction and find a keyword and
 highlight it. In Summary mode, the target is messages marked with
 @samp{*}. In Virtual mode, it is all messages. If you repeat this
 command, text around the keyword is displayed from one to another. If
-no key word is set to the variable, this command first asks you a
+no key word is set to the variable, this command first asks you for a
 keyword.
 @item C-uM-n
 The same as @samp{M-n} except that you can change the stored keyword
@@ -9842,7 +9843,7 @@ with indentation is called thread. Here is an example:
 レッドを作ると、*+inbox* というバッファが用意されます。
 @end ifset
 @ifset en
-The thread feature is implemented as virtual folder. For instance, if
+The thread feature is implemented as a virtual folder. For instance, if
 you make threads for +inbox, a buffer *+inbox* is prepared.
 @end ifset
 
@@ -9961,19 +9962,19 @@ Here are commands to mark messages in a thread.
 @end ifset
 @ifset en
 @item t*
-Put the @samp{*} mark all messages of the current sub-thread. Please
+Put the @samp{*} mark on all messages of the current sub-thread. Please
 refer to @ref{target mark} for more information.
 @item t$
-Put the @samp{$} mark all messages of the current sub-thread. Please
+Put the @samp{$} mark on all messages of the current sub-thread. Please
 refer to @ref{escape mark} for more information.
 @item td
-Put the @samp{D} mark all messages of the current sub-thread. Please
+Put the @samp{D} mark on all messages of the current sub-thread. Please
 refer to @ref{delete mark} for more information.
 @item tM-d
-Put the @samp{X} mark all messages of the current sub-thread. Please
+Put the @samp{X} mark on all messages of the current sub-thread. Please
 refer to @ref{delete mark} for more information.
 @item to
-Put the @samp{o} mark all messages of the current sub-thread. Please
+Put the @samp{o} mark on all messages of the current sub-thread. Please
 refer to @ref{refile mark} for more information.
 @end ifset
 @end table
@@ -10058,7 +10059,7 @@ Mew を終了させたり、一時中断させたり、そのモード(正確に
 する方法を以下に示します。
 @end ifset
 @ifset en
-Here are how to quit and suspend Mew and how to erase a mode (buffer).
+Here is how to quit and suspend Mew and how to erase a mode (buffer).
 @end ifset
 
 @ifset ja
@@ -10142,7 +10143,7 @@ Erase the buffer.
 明します。主に "~/.mew.el" で設定して下さい。
 @end ifset
 @ifset en
-Here are explained how to change default setting of Mew and make Mew
+Here we explain how to change the default settings of Mew and make Mew
 your favorite. Edit "~/.mew.el" to do it!
 @end ifset
 
@@ -10379,7 +10380,7 @@ C: kazu@@example.org
 'nickname:: one element of personal information in Addrbook according to
 @samp{mew-addrbook-for-summary}. The default value of
 @samp{mew-addrbook-for-summary} is @samp{'nickname}. So, From: is
-converted a nickname by default. To know what kind of value can be used,
+converted to a nickname by default. To know what kind of value can be used,
 refer to @ref{draft-mode}.
 @item
 (regex):: The substring first matched.
@@ -10587,9 +10588,9 @@ Text/Html の設定を完了させて下さい。これで、たとえば WORD �
 @end ifset
 @ifset en
 If you install "wvHtml", "xlhtml", and "ppthtml", you can display text
-parts of WORD, Excel, and PowerPoint file in Message,
-respectively. Since these commands uses HTML, the configuration of
-Text/Html above is required. With this, a WORD file, for example, can
+parts of Word, Excel, and PowerPoint files in Message mode.
+Since these commands use HTML, the configuration of
+Text/Html above is required. With this, a Word file, for example, can
 be displayed in Message mode as if it were text.
 @end ifset
 
@@ -10792,7 +10793,7 @@ application, type @samp{C-uC-cC-e}.
 み、@samp{:} の使い方も思い出しておきましょう。)
 @end ifset
 @ifset en
-Recently there are many message whose have Multipart/Alternative,
+Recently, many messages have Multipart/Alternative,
 which consists of Text/Plain and Text/Html (so-called HTML email). By default, Mew selects
 Text/Plain. If you prefer to choose
 Text/Html, add the following to "~/.mew.el". (Now, it's a
@@ -10811,8 +10812,8 @@ gzip で圧縮された添付ファイル(DMARC のレポートの @file{.xml.gz
 @samp{zz} で展開し表示できます。
 @end ifset
 @ifset en
-You can decrypt a ZIP attach file and display it with @samp{zz}.
-A gzip attach file, such as a DMARC report (@file{.xml.gz}), can also
+You can decrypt a ZIP attachment and display it with @samp{zz}.
+A gzip attachment, such as a DMARC report (@file{.xml.gz}), can also
 be decompressed and displayed with @samp{zz}.
 @end ifset
 
@@ -11091,7 +11092,7 @@ If you want to check a chosen charset when composing, configure
 @end ifset
 @ifset en
 @item nil
-Not ask.
+Do not ask.
 @item A list of charset
 Ask if the charset is not a member of the list.
 @item t
@@ -11108,8 +11109,8 @@ Ask if @samp{mew-charset-m17n} is used.
 @end lisp
 @end ifset
 @ifset en
-For instance, if you want to check when charset other than US-ASCII,
-ISO-8859-1, and ISO-8859-15, configure like this:
+For instance, if you want to confirm when a charset other than US-ASCII,
+ISO-8859-1, and ISO-8859-15 is used, configure like this:
 
 @lisp
 (setq mew-ask-charset '("us-ascii" "iso-8859-1" "iso-8859-15"))
@@ -11148,8 +11149,8 @@ Typing @samp{y} makes the composed message sent (or queued). If you type
 @ifset en
 In Europe Latin 9 (ISO-8859-15 or Latin 0), which includes the euro
 sign, is getting more and more popular instead of Latin 1
-(ISO-8859-1). If characters of both Latin 1 and Lain 9 exist in a
-draft, Mew takes the following step to decide a charset.
+(ISO-8859-1). If characters of both Latin 1 and Latin 9 exist in a
+draft, Mew takes the following steps to decide a charset.
 @end ifset
 
 @enumerate
@@ -11296,8 +11297,8 @@ highlighted. The default is @samp{t}.
 値は ">" です。
 @end ifset
 @ifset en
-If @samp{mew-use-cursor-mark} is @samp{t}, the mark specified
-@samp{mew-cursor-mark} is putted to the beginning of the current line.
+If @samp{mew-use-cursor-mark} is @samp{t}, the mark specified by
+@samp{mew-cursor-mark} is put at the beginning of the current line.
 The default is @samp{nil}. The default of @samp{mew-cursor-mark} is ">".
 @end ifset
 
@@ -11342,7 +11343,7 @@ feature, install the "netpbm" package and the "compface" package.
 @samp{mew-theme-file} に指定して下さい。
 @end ifset
 @ifset en
-To modify colors, copy "conf/dot.theme" contained Mew's source file to
+To modify colors, copy "conf/dot.theme" contained in Mew's source files to
 an appropriate place, say "~/.mew-theme.el". First, set
 @samp{mew-theme-file} to this file name in ".mew.el" as follows:
 @end ifset
@@ -11589,13 +11590,13 @@ edited again.
 @item mew-message-mode-hook
 Hook called in Message mode.
 @item mew-message-hook
-Hook called whenever message displayed.
+Hook called whenever a message is displayed.
 @item mew-make-message-hook
 Hook called before making a message in Draft mode. A good example is as
 follows: (add-hook 'mew-make-message-hook 'ispell-message)
 @item mew-send-hook
 Hook called before sending/queuing an e-mail message in Draft mode.
-Note that this hook is called before composition of the message
+Note that this hook is called before composition of the message.
 @item mew-post-hook
 Hook called before posting/queuing a NetNews message in Draft mode.
 Note that this hook is called before composition of the message.
@@ -11603,18 +11604,18 @@ Note that this hook is called before composition of the message.
 Hook called before sending/queuing an e-mail message in Draft mode.
 Note that this hook is called after composition of the message.
 @item mew-real-post-hook
-Hook called before sending/queuing a NetNews message in Draft mode.
+Hook called before posting/queuing a NetNews message in Draft mode.
 Note that this hook is called after composition of the message.
 @item mew-smtp-flush-hook
 Hook called before SMTP runs if messages exist in +queue.
 @item mew-nntp2-flush-hook
 Hook called before NNTP runs if messages exist in +postq.
 @item mew-smtp-sentinel-hook
-Hook called when a SMTP process finished.
+Hook called when an SMTP process finished.
 @item mew-nntp-sentinel-hook
-Hook called when a NNTP process to receive messages finished.
+Hook called when an NNTP process to receive messages finished.
 @item mew-nntp2-sentinel-hook
-Hook called when a NNTP process to post messages finished.
+Hook called when an NNTP process to post messages finished.
 @item mew-pop-sentinel-hook
 Hook called when a POP process finished.
 @item mew-pop-sentinel-non-biff-hook
@@ -11636,9 +11637,9 @@ Hook called when @samp{M-s} in Summary mode finished.
 @item mew-pack-hook
 Hook called when @samp{O} in Summary mode finished.
 @item mew-summary-delete-folder-hook
-Hook called when a folder deleted.
+Hook called when a folder is deleted.
 @item mew-summary-rename-folder-hook
-Hook called when a folder renamed. 
+Hook called when a folder is renamed. 
 @item mew-summary-toggle-disp-msg-hook
 Hook called when @samp{v} in Summary finished.
 @item mew-syntax-format-hook
@@ -11768,7 +11769,7 @@ default is @samp{'apop}.
 A list of SASL methods in the preferred order.
 Currently, "XOAUTH2", "CRAM-MD5" and "PLAIN" can be used.
 @item mew-pop-delete
-Whether or not delete messages on a POP server after retrieval by POP.
+Whether or not to delete messages on a POP server after retrieval by POP.
 If @samp{t}, delete the messages. If @samp{nil}, retain the messages.
 If number N, delete the messages N days after the first access. The
 default is @samp{t}.
@@ -11858,7 +11859,7 @@ LOGIN (i.e. plain password). @samp{t} means SASL according to
 A list of SASL methods in the preferred order.
 Currently, "XOAUTH2", "CRAM-MD5" and "LOGIN" can be used.
 @item mew-imap-delete
-Whether or not delete messages on an IMAP server after retrieval by
+Whether or not to delete messages on an IMAP server after retrieval by
 IMAP. If @samp{t}, delete the messages. If @samp{nil}, retain the
 messages. If number N, delete the messages N days after the first
 access. Otherwise they are not deleted. The default is @samp{t}.
@@ -12048,10 +12049,10 @@ address is automatically set.
 A list of SMTP AUTH methods in the preferred order.
 Currently, "XOAUTH2", "CRAM-MD5", "PLAIN" and "LOGIN" can be used.
 @item mew-smtp-helo-domain
-An e-mail domain to tell a SMTP server with HELO/EHLO. The default is
+An e-mail domain to tell an SMTP server with HELO/EHLO. The default is
 "localhost".
 @item mew-smtp-mail-from
-An e-mail address to tell a SMTP server with
+An e-mail address to tell an SMTP server with
 MAIL FROM:. If @samp{nil}, an address specified by the From: field is used.
 The default is @samp{nil}.
 @item mew-smtp-msgid-user
@@ -12061,7 +12062,7 @@ A user name for creation of Message-Id:. If @samp{nil}, the value of
 A domain name for creation of Message-Id:. If @samp{nil}, the value of
 @samp{mew-mail-domain} is used. The default is @samp{nil}.
 @item mew-use-8bit
-Whether or not send 8bit text without MIME encoding. If @samp{nil}, an
+Whether or not to send 8bit text without MIME encoding. If @samp{nil}, an
 appropriate MIME encoding is applied. The default is @samp{nil}.
 @end ifset
 @end vtable
@@ -12125,9 +12126,9 @@ SMTP サーバが認証を要求したとき、パスワードを送るかどう
 @end ifset
 @ifset en
 @item mew-use-smtp-auth
-If non-nil, Mew send user's password if an SMTP server requests
+If non-nil, Mew sends the user's password if an SMTP server requests
 authentication. The default value is @samp{t}.
-If @samp{nil}, Mew does not send user's password even if
+If @samp{nil}, Mew does not send the user's password even if
 the (mis-configured) SMTP server requests authentication.
 @end ifset
 @end vtable
@@ -12152,7 +12153,7 @@ the (mis-configured) SMTP server requests authentication.
 つけられます。以下の設定例を使って説明します。
 @end ifset
 @ifset en
-With @samp{mew-config-alist}, you can differ actions of
+With @samp{mew-config-alist}, you can vary the behavior of
 sending/receiving messages. Let's look at the following example:
 @end ifset
 
@@ -12175,7 +12176,7 @@ sending/receiving messages. Let's look at the following example:
 @end ifset
 @ifset en
 This example defines three "cases": "home", "ext", and "default". For each
-case, some pair of key and value are defined.
+case, some key-value pairs are defined.
 @end ifset
 
 @ifset ja
@@ -12205,7 +12206,7 @@ looking up "pop-server" results in "pop.example.org".
 If the "case" is "home", looking up "inbox-folder" results in
 "+inbox-home". If the "case" is "ext", looking up "inbox-folder"
 results in the value of @samp{mew-inbox-folder} since there is no
-specified key for both "ext" and "default". If the "case" is
+specified key for either "ext" or "default". If the "case" is
 "default", looking up "inbox-folder" also results in the value of
 @samp{mew-inbox-folder}.
 @end ifset
@@ -12220,8 +12221,8 @@ specified key for both "ext" and "default". If the "case" is
 @ifset en
 "proto" (@samp{mew-proto}) is used to specify a folder which is
 selected when you type @samp{M-x mew}. (If you input @samp{M-x mew}
-when Mew is not executed, ""proto" for the "default" "case" is
-used. If you type @samp{M-x mew} when Mew is running, "proto" is
+when Mew is not executed, "proto" for the "default" "case" is
+used.) If you type @samp{M-x mew} when Mew is running, "proto" is
 chosen according to the value of the "case".
 @end ifset
 
@@ -12314,7 +12315,7 @@ the rule above. see @ref{cheader}.
 @end ifset
 @ifset en
 Cases configured in @samp{mew-config-alist} can be specified to the
-@w{"}case". When Mew boots up, both the "case" is "default".
+@w{"}case". When Mew boots up, the "case" is "default".
 @end ifset
 
 @ifset ja
@@ -12401,15 +12402,16 @@ You can automatically set the "case" in Draft mode.
 @ifset en
 @item mew-case-guess-when-prepared
 If this variable is @samp{t}, the "case" is automatically guessed
-according @samp{mew-case-guess-alist} when a draft is prepared. The
+according to @samp{mew-case-guess-alist} when a draft is prepared. The
 default is @samp{t}.
 @item mew-case-guess-when-composed
 If this variable is @samp{t}, the "case" is automatically guessed
-according @samp{mew-case-guess-alist} when a message is composed. The
+according to @samp{mew-case-guess-alist} when a message is composed.
+The
 default is @samp{nil}.
 @item mew-case-guess-when-replied
 If this variable is @samp{t}, the "case" is automatically guessed
-according @samp{mew-case-guess-when-replied-alist} when a draft is
+according to @samp{mew-case-guess-when-replied-alist} when a draft is
 prepared by replying. The default is @samp{t}.
 @item mew-case-guess-first-match
 If this variable is @samp{t}, only the first "case" matched by a guess
@@ -12450,8 +12452,8 @@ When typing @samp{C-cC-c} in Draft mode to send a draft, the "case" in
 Draft mode is used to determine an SMTP/NNTP server, etc. When typing
 @samp{C-cC-c} in Summary mode to flush messages in +queue/+postq, the
 @w{"}case" in Summary mode is used even if it is different from the
-one which was used in Draft mode. @samp{C-uC-cC-c} in Summary mode let
-you specify the "case" to flush messages in +queue/postq.
+one which was used in Draft mode. @samp{C-uC-cC-c} in Summary mode lets
+you specify the "case" to flush messages in +queue/+postq.
 @end ifset
 
 
@@ -12512,17 +12514,17 @@ a new format as well as the old format.
 @end ifset
 @ifset en
 @item
-In the old format, sometime "." appears. In the new format, no "."
+In the old format, sometimes "." appears. In the new format, no "."
 appears at all. For instance, you can write ("foo" "bar") instead of
 ("foo" . "bar").
 @item
-In the old format, a numeric port is specified as string. An example
-is "25". In the new format, you can write it as integer. An example is
-25. The string is still valid. An example is "smtp".
+In the old format, a numeric port is specified as a string. An
+example is "25". In the new format, you can write it as an integer. An
+example is 25. The string is still valid. An example is "smtp".
 @item
 In the old format, the cases and the keys of @samp{mew-config-alist}
-are written as string. In the new format, you can specify them as
-symbol.
+are written as strings. In the new format, you can specify them as
+symbols.
 @end ifset
 @end itemize
 
@@ -12606,8 +12608,8 @@ Summary モードで @samp{#} と押すと、現在のメッセージを印刷�
 You can print the current message by typing @samp{#} in Summary mode.
 A function for printing can be set to @samp{mew-print-function}.
 Since its default value is @samp{ps-print-buffer}, a message is
-converted into a PostScript file before sent to a printer. You can set
-your own print function as follows:
+converted into a PostScript file before being sent to a printer. You
+can set your own print function as follows:
 @end ifset
 
 @lisp
@@ -12770,7 +12772,7 @@ Summary モードにおいて、@samp{C} でケースを設定した後に、各
 に設定しましょう。
 @end ifset
 @ifset en
-If you want to visit to an appropriate inbox after setting the "case"
+If you want to visit an appropriate inbox after setting the "case"
 with @samp{C} in Summary mode, set
 @samp{mew-visit-inbox-after-setting-case} to @samp{t}.
 @end ifset
@@ -12804,11 +12806,11 @@ Mew は SSH として、SSH バージョン 1、2 および OpenSSH をサポー
 @end ifset
 @ifset en
 Mew supports SSH version 1 and version 2 and OpenSSH for SSH. You must
-execute "ssh" on the command and obtain server's public key before you
-use Mew with SSH. That is, you should set up so that you can login the
-server with your user password or with the password to decrypt the
-secret key of the local machine. In addition, you can omit the password
-to decrypt the secret key if you use "ssh-agent".
+execute "ssh" on the command line and obtain the server's public key
+before you use Mew with SSH. That is, you should set up so that you can
+log in to the server with your user password or with the password to
+decrypt the secret key of the local machine. In addition, you can omit
+the password to decrypt the secret key if you use "ssh-agent".
 @end ifset
 
 @ifset ja
@@ -12836,7 +12838,7 @@ TLS を使う必要がある場合、Mew では TLS だけを設定し、SSH ト
 ルはコマンドラインから張るようにして下さい。
 @end ifset
 @ifset en
-The implementation of Mew does not allow to use both SSH and TLS
+The implementation of Mew does not allow using both SSH and TLS
 at the same time. If you need to use TLS over an SSH tunnel,
 please configure TLS only with Mew and set up an SSH tunnel on a
 command line.
@@ -12873,9 +12875,9 @@ SSL の使用は避けて TLS のみを使用すべきだと考えられてい�
 @end ifset
 @ifset en
 SSL (Secure Socket Layer) was developed by Netscape Communications,
-Inc. back in 1990s and TLS has been developed as the successor.  While
-these two protocols are compatible with each other in some degree, and
-GnuTLS and ``stunnel'' support the both, as of 2020, SSL is considered
+Inc. back in the 1990s and TLS has been developed as the successor.  While
+these two protocols are compatible with each other to some degree, and
+GnuTLS and ``stunnel'' support both, as of 2020, SSL is considered
 as a ``should not use'' protocol because a lot of security flaws were
 found in the protocol.
 @end ifset
@@ -12898,7 +12900,7 @@ TLS を有効にするには、stunnel もしくは GnuTLS ライブラリのた
 @ifset en
 To enable TLS functionality, you have to configure variables for
 ``stunnel'' program or GnuTLS library, and then ones for enabling TLS
-of each supported protocols.
+of each supported protocol.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -12919,7 +12921,7 @@ Mew で利用する前に、TLS サーバに対して "stunnel" で TLS のコ�
 また、TLS を使うには、認証局方式の信用モデルを理解している必要があります。
 @end ifset
 @ifset en
-Before you use Mew with TLS, you must be sure that an TLS connection
+Before you use Mew with TLS, you must be sure that a TLS connection
 can be established to your TLS server. Since "stunnel" is linked to
 the "openssl" library, you should understand "openssl".
 Before you use TLS, you should understand the trust model of
@@ -12973,7 +12975,7 @@ To copy the certificate, do as follows:
 The certificates in the source of "openssl" do not cover all CAs. If
 the certificate of your TLS server is signed by another CA, you must
 copy the certificate of the CA to the directory. You can find trusted
-CA certificates on Internet from the following URLs:
+CA certificates on the Internet from the following URLs:
 @end ifset
 
 @example
@@ -12993,7 +12995,7 @@ There are two important Mew variables to control "stunnel".
 @samp{mew-ssl-cert-directory} is the directory where you install
 certificates of trusted CAs. Its default value is "~/.certs". Also,
 you can set the verification level with @samp{mew-ssl-verify-level}.
-It's default to 1. The meanings of the values are as follows:
+It defaults to 1. The meanings of the values are as follows:
 @end ifset
 
 @table @asis
@@ -13014,7 +13016,7 @@ It's default to 1. The meanings of the values are as follows:
 @item 0
 No verification.
 @item 1
-Verify server's certificate if present. If verification failed, an
+Verify server's certificate if present. If verification failed, a
 TLS connection is not created. If not present, a TLS
 connection is created.
 @item 2
@@ -13022,8 +13024,8 @@ Verify server's certificate. If verification failed, a TLS
 connection is not created. If not present, a TLS connection is
 not created.
 @item 3 
-Verify server's certificate which locally installed (not one from the
-server).
+Verify the server's certificate which is locally installed (not one
+from the server).
 @end ifset
 @end table
 
@@ -13129,13 +13131,13 @@ GnuTLS には、証明書の検証方法を制御するための
 TCP 接続と検証処理を分離しています。
 @end ifset
 @ifset en
-GnuTLS has own variable, @samp{gnutls-verify-error}, to configure the
+GnuTLS has its own variable, @samp{gnutls-verify-error}, to configure the
 verification level.  This variable controls if the TCP connection must
 be disconnected or not if verification of the server certificates
 failed upon the connection established.  The default value is
 @samp{nil}, which means connection will not be closed immediately even
 when the verification fails.  In this case, NSM will perform the
-verification and decides whether the connection should be disconnected
+verification and decide whether the connection should be disconnected
 or not.  You might think it is a bit odd that the default value of
 this variable is set to @samp{nil}.  This is because Emacs itself will
 check more details of the certificates and the connection than GnuTLS
@@ -13244,7 +13246,7 @@ TLS を有効にすることもできます。STARTTLS を利用したい場合�
 @end ifset
 @ifset en
 Mew can upgrade a plain TCP connection to a TLS connection by using
-STARTTLS extension in each supported protocols.  Before using this,
+STARTTLS extension in each supported protocol.  Before using this,
 you have to configure variables according to @ref{TLS/SSL}.
 @end ifset
 
@@ -13452,7 +13454,7 @@ policy. See a document in the bsfilter package.
 @section スパム(2)
 @end ifset
 @ifset en
-@section Spam messages(2)
+@section Spam messages (2)
 @end ifset
 @kindex lh (Summary)
 @kindex ls (Summary)
@@ -13531,7 +13533,7 @@ your <server> learn via SSH:
 @end ifset
 @ifset en
 If you use SSH, you need to configure related hosts so that you can
-login them without passwords.
+log in to them without passwords.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%
@@ -13554,8 +13556,8 @@ login them without passwords.
 @end ifset
 @ifset en
 Suppose you are writing a message which must be closed in your
-company. You might write an non-employee's address by mistake. If you
-tells your company's domains, for instance, to Mew, it turns
+company. You might write a non-employee's address by mistake. If you
+tell your company's domains, for instance, to Mew, it turns
 non-employee's addresses to red.
 @end ifset
 
@@ -13594,7 +13596,7 @@ If its domain is specified in @samp{mew-safe-domains}, no warning.
 @item
 If its domain is specified in @samp{mew-warn-domains}, warning.
 @item
-If either @samp{mew-warn-addresses} or @samp{mew-safe-domains} defined,
+If either @samp{mew-warn-addresses} or @samp{mew-safe-domains} is defined,
 warning.
 @item
 No warning.
@@ -13618,7 +13620,7 @@ turns red.
 さらに以下のように設定します。
 @end ifset
 @ifset en
-If you want "customers@@example.org" to turn red even its domain is 
+If you want "customers@@example.org" to turn red even if its domain is 
 @w{"}@@example.org", add the following line.
 @end ifset
 
@@ -13750,9 +13752,9 @@ message as if you were in Draft mode.
 ンドを実行すると、どのフォルダに保存するかを訊いてきます。
 @end ifset
 @ifset en
-To save edited message to a new message, type @samp{C-cC-c} or
-@samp{C-cC-m}. They are the exactly same command. To execute one of
-them, you are asked a folder to save the new message.
+To save the edited message to a new message, type @samp{C-cC-c} or
+@samp{C-cC-m}. They are exactly the same command. To execute one of
+them, you are asked for a folder to save the new message.
 @end ifset
 
 @ifset ja
@@ -13761,7 +13763,7 @@ them, you are asked a folder to save the new message.
 す。
 @end ifset
 @ifset en
-Please take care that you may confuse this command as retry
+Please take care not to confuse this command with retry
 sending (@pxref{sum-write}). Retry sending is to send a message after
 editing while Edit mode is to save a message after modifying.
 @end ifset
@@ -13771,7 +13773,7 @@ editing while Edit mode is to save a message after modifying.
 入るには以下のコマンドを使います。
 @end ifset
 @ifset en
-The following is summary of commands relating to Edit mode. To enter
+The following is a summary of commands relating to Edit mode. To enter
 Edit mode from Summary mode, use the following command.
 @end ifset
 
@@ -13905,11 +13907,11 @@ and MS365. For MS365, the following settings are also required.
 なるべく相手に理解してもらえるよう努力しましょう。
 @end ifset
 @ifset en
-When you exchange messages with other people, you should obey minimum
-manner. It gives a bad impression to the people if you violate the
-manner since such messages are hard to read. We always should try to
+When you exchange messages with other people, you should follow basic
+etiquette. It gives a bad impression to the people if you violate the
+etiquette since such messages are hard to read. We always should try to
 write concise yet comprehensive explanations and make an effort to make
-receivers well-understood.
+sure receivers understand you.
 @end ifset
 
 @ifset ja
@@ -13954,9 +13956,9 @@ Subject: を見て読むか決める人がいますから、不適切な Subject
 @end ifset
 @ifset en
 @item Fill To: and Cc: fields precisely
-To: is for target receivers and Cc: is for those who are received for
-their information. If his address is not on To:, he might skip to read
-the message. We should take care not to deliver to wrong people by
+To: is for target receivers and Cc: is for those who receive it for
+their information. If their address is not on To:, they might skip
+reading the message. We should take care not to deliver to wrong people by
 mistaking the addresses.
 
 @item The number of addresses To: and Cc: should be small
@@ -13970,7 +13972,7 @@ they might skip messages with improper Subject:. We should not write a
 long subject since it is hard to read.
 
 @item Cite only necessary sentences
-You should not bother to remove unnecessary sentences. With Mew,
+You should take the trouble to remove unnecessary sentences. With Mew,
 citation must be a piece of cake.
 
 @item Make your signature simple
@@ -13993,7 +13995,7 @@ text only.
 また、インターネットのマナーは RFC1855 を読むといいでしょう。
 @end ifset
 @ifset en
-If you wish to learn manner on the Internet more comprehensively, please
+If you wish to learn netiquette more comprehensively, please
 refer to RFC1855.
 @end ifset
 
@@ -14048,7 +14050,7 @@ MS のメールリーダは、ファイル名を符号化する際に、標準�
 @end ifset
 @ifset en
 @item Why are "mewl" and "mewencode" necessary?
-With Mew, you can read throw messages in Summary mode while you are
+With Mew, you can read through messages in Summary mode while you are
 retrieving messages or listing the messages again. This means that
 multiple control flows of program are necessary. To make multiple
 control flows by Emacs, the only way is to make a TCP connection or to
@@ -14057,7 +14059,7 @@ weight process). For POP and SMTP, Mew makes a TCP connection, so they
 are not a problem. However, to list the messages in Summary mode again,
 we have to execute a command. This is why "mewl" exists. The reason why
 "mewencode" exists is just for speed. When I programmed MIME encoding by
-Emacs Lisp in several ways, they are too slow to use. So, I decided to
+Emacs Lisp in several ways, they were too slow to use. So, I decided to
 continue to use "mewencode". (If Base64 is implemented by Emacs, Mew
 uses the native function.)
 
@@ -14070,7 +14072,7 @@ property, so the string search targets them. Then a matched line is
 displayed and the "invisible" property is put. So, it seems to you that
 the string search matches the end of the line. Mew puts the "invisible"
 property for all lines in Summary mode in background while there are no
-user key inputs. When this word is finished, the @samp{*} mark in the
+user key inputs. When this work is finished, the @samp{*} mark in the
 right side of the mode line in Summary mode disappears. In this
 situation, string search works exactly as you expect.
 
@@ -14079,7 +14081,7 @@ MS's mailers use "non-standard MS original" encoding to encode file
 names.  MS mailers should migrate to the standard encoding. I
 repeatedly asked MS to do so, but they did not. So, Mew took the
 following workaround: Mew basically uses the standard encoding. In
-addition, Mew add "MS original parameter" with file names encoded
+addition, Mew adds "MS original parameter" with file names encoded
 with "MS original" encoding.
 
 @end ifset
@@ -14223,7 +14225,7 @@ All rights reserved.
 責任はない。
 @end ifset
 @ifset en
-Mew conforms the following copyright.
+Mew is distributed under the following copyright.
 
 Copyright (C) 1994-2026 Mew developing team.@*
 All rights reserved.
@@ -14267,7 +14269,7 @@ CD ROM に入れて配布したいという方は、できるだけ教えて下�
 @ifset en
 If you wish to distribute Mew in CD or something, please let me know. I
 do not go mad even if you do not tell me but I'm very glad if you do so.
-I never have declined requirements.
+I have never declined such requests.
 @end ifset
 
 @ifset ja
@@ -14300,7 +14302,7 @@ granted to copy, modify, redistribute this manual but no warranty.
 
 @ifset en
 Users need to configure their e-mail addresses and e-mail servers but
-such information is not sent anywhere. Users are not trucked at all.
+such information is not sent anywhere. Users are not tracked at all.
 @end ifset
 
 @c %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
