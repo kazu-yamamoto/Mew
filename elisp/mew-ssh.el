@@ -78,7 +78,7 @@
 (defun mew-open-ssh-stream (case server serv sshserver)
   "Open SSH stream for SERVER's SERV via SSHSERVER.
 This function returns a process when an SSH connection is created
-successfully. A local port number can be obtained the process name
+successfully. A local port number can be obtained from the process name
 after ':'."
   (let* ((ssh (mew-ssh-prog case))
 	 (args (mew-ssh-prog-args case))

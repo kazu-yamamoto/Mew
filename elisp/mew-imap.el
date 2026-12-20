@@ -1834,7 +1834,7 @@ in one pass over the buffer."
 	  (mew-imap-retrieve case 'biff case:inbox passwd))))))
 
 (defun mew-imap-check ()
-  "See if messages are arrived by IMAP."
+  "See if messages have arrived by IMAP."
   (interactive)
   (let* ((case mew-case)
 	 (inbox (mew-proto-inbox-folder nil case))

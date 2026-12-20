@@ -22,7 +22,7 @@
 keep this as nil.")
 
 (defun mew-gnutls-p (type)
-  "Return if the type is gnutls or not"
+  "Return non-nil if the type is gnutls."
   (or (eq type 'native)
       (and (eq type t) (eq mew-ssl-default 'native))))
 

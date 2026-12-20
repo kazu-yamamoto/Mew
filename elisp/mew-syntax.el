@@ -220,7 +220,7 @@
       root))))
 
 (defun mew-syntax-add-entry (syntax n entry)
-  "Must not use in functions other than mew-syntax-insert-entry"
+  "Must not be used in functions other than mew-syntax-insert-entry."
   (let* ((len (1+ (length syntax)))
 	 (vec (make-vector len nil))
 	 (cnt 0) (thr (+ mew-syntax-magic (1- n))))
@@ -256,7 +256,7 @@
       root))))
 
 (defun mew-syntax-cut-entry (syntax n)
-  "Must not use in functions other than mew-syntax-remove-entry"
+  "Must not be used in functions other than mew-syntax-remove-entry."
   (let* ((len (1- (length syntax)))
 	 (vec (make-vector len nil))
 	 (cnt 0) (thr (+ mew-syntax-magic (1- n))))
@@ -339,8 +339,7 @@
 
 (defun mew-summary-info (arg)
   "Display the folder name of this message, its number, its size
-and its unique id. If this is a cache message, both the unique
-id and the size are also shown.  If called with
+and its unique id.  If called with
 `\\[universal-argument]', its Message-Id: and its parent\\='s
 Message-Id: are displayed instead.  If `mew-use-cut-file-name' is
 non-nil, the file path is pushed to the cut buffer of your window

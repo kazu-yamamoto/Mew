@@ -1241,7 +1241,7 @@ what happens for a message which is encrypted but not signed."
 ;;;
 
 (defun mew-attach-pgp-public-key ()
-  "Extract the PGP key for the specified user on '.'. in attachments"
+  "Extract the PGP key for the specified user on '.' in attachments."
   (interactive)
   (if (not (mew-attach-not-line012-1))
       (message "Cannot link here")
@@ -1371,7 +1371,7 @@ public keyring."
 (defun mew-pgp-fetch-key (arg)
   "Fetch a PGP public key.
 
-A PGP public key is fetch from one of the PGP PKS servers with a
+A PGP public key is fetched from one of the PGP PKS servers with a
 key ID which is extracted from the X-Mew: field. The list of the
 PGP PKS servers is specified by `mew-pgp-pks-servers'.
 

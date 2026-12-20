@@ -51,7 +51,7 @@
   (with-current-buffer buf mew-decode-syntax))
 
 (defvar mew-cache nil
-  "A list of decoded messages cache.
+  "A cache list of decoded messages.
 The (new ... old) order of ((\"+folder\" . \"message\") . cache-buffer)")
 
 (defun mew-cache-key (fld msg)
@@ -156,10 +156,10 @@ If MUST-HIT is non-nil and no valid cache entry is found, an error occurs."
 
 (defun mew-cache-message (fld msg &optional unlimit no-err)
   "Cache the message specified by FLD and MSG.
-If an invalid message are cached, deletes it and caches the message again.
+If the cached message is invalid, it is deleted and cached again.
 If UNLIMIT is non-nil, decodes the message to be cached without
-the limitations. If NO-ERR is non-nil, an error is caused
-if decode fails."
+the limitations. If decoding fails, an error is signaled, or
+only displayed if NO-ERR is non-nil."
   (let* ((cbuf (current-buffer))
 	 (cache (mew-cache-hit fld msg))
 	 (use-alternative mew-use-alternative)

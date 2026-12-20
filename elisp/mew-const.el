@@ -164,7 +164,7 @@
 
 (defconst mew-x-mailer
   (format "%s on Emacs %s" mew-version emacs-version)
-  "*A value inserted into X-Mailer: field in Draft mode if *non-nil*.")
+  "*A value inserted into the X-Mailer: field in Draft mode if *non-nil*.")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

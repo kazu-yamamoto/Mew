@@ -510,8 +510,8 @@
 
 (defun mew-summary-from-local-to-imap ()
   "Copy messages in local folders under specified folder prefix
-to a IMAP server decided by specified case. This may take very long
-time (even several days) if there are many local messages."
+to an IMAP server determined by the specified case. This may take
+a very long time (even several days) if there are many local messages."
   (interactive)
   (let* ((prefix (mew-input-local-folder mew-folder-local))
 	 (case (mew-input-case mew-case-default "IMAP"))

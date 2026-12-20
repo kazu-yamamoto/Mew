@@ -629,7 +629,7 @@ from the mailbox. When executed with `\\[universal-argument]',
 `mew-pop-delete'/`mew-imap-delete' is considered reversed.
 
 In a REMOTE folder: case and protocol are determined by the folder.
-The message in the server side is always retained."
+The message on the server is always retained."
   (interactive "P")
   (mew-pickable
    (mew-summary-msg
@@ -741,7 +741,7 @@ from the mailbox.  When executed with `\\[universal-argument]',
 `mew-pop-delete'/`mew-imap-delete' is considered reversed.
 
 In a REMOTE folder: case and protocol are determined by the folder.
-The messages in the server side is always retained."
+The messages on the server are always retained."
   (interactive "P")
   (mew-summary-only
    (let* ((bnm (mew-summary-folder-name 'ext))

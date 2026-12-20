@@ -1018,7 +1018,7 @@
 	  (mew-pop-retrieve case 'biff case:inbox passwd))))))
 
 (defun mew-pop-check ()
-  "See if messages are arrived by POP."
+  "See if messages have arrived by POP."
   (interactive)
   (let* ((case mew-case)
 	 (inbox (mew-proto-inbox-folder nil case))

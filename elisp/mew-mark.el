@@ -32,7 +32,7 @@
       (mew-mark-remove))))
 
 (defun mew-summary-undo (&optional count)
-  "Cancel the mark in COUNT times."
+  "Cancel the mark COUNT times."
   (interactive "P")
   (mew-mark-put-mark-loop 'mew-summary-undo-one count 'stayp))
 
@@ -93,7 +93,7 @@ If optional argument NO-MSG is non-nil, no message is displayed."
 ;;
 
 (defun mew-summary-mark-undo-all ()
-  "Unmark all message marked with `o' or `D' or `X'."
+  "Unmark all messages marked with `o' or `D' or `X'."
   (interactive)
   (message "Unmarking...")
   (dolist (mark mew-summary-mark-undo-marks)
@@ -173,7 +173,7 @@ If optional argument NO-MSG is non-nil, no message is displayed."
 ;;;
 
 (defun mew-summary-mark-collect (mark &optional begin end)
-  "This function returns a list of message number."
+  "This function returns a list of message numbers."
   (save-excursion
     (let ((regex (mew-mark-regex mark))
 	  (msglist nil)
@@ -291,7 +291,7 @@ See also mew-mark-afterstep-spec."
 (defun mew-mark-put-mark (newmark &optional no-msg valid-only)
   "Put the NEWMARK on the current line if possible.
 If NO-MSG is non-nil, no message is displayed.
-NO-MSG also means that this function is being called in loop."
+NO-MSG also means that this function is being called in a loop."
   (mew-summary-msg-or-part
    (let (oldmark oldlevel oldname newlevel newname case msg fld marked validp)
      (save-excursion
@@ -352,8 +352,8 @@ NO-MSG also means that this function is being called in loop."
 (defun mew-mark-put-mark-loop (func count stayp)
   "Unless COUNT is numeric, just call FUNC once.
 The cursor moves forward. STAYP has no effect.
-If COUNT is positive, call FUNC in COUNT times moving the cursor forward.
-If COUNT is negative, call FUNC in COUNT times moving the cursor backward.
+If COUNT is positive, call FUNC COUNT times moving the cursor forward.
+If COUNT is negative, call FUNC COUNT times moving the cursor backward.
 If COUNT is numeric and STAYP is non-nil, the cursor stays in the
 original position."
   (if (and (not (integerp count)) (mew-mark-active-p))
@@ -462,7 +462,7 @@ original position."
 
 (defun mew-summary-review (&optional count)
   "\\<mew-summary-mode-map>
-Put the review mark (default is '*') in COUNT times.
+Put the review mark (default is '*') COUNT times.
 Use '\\[mew-summary-display-review-down]' or '\\[mew-summary-display-review-up]' to jump to a message marked with '*'.
 See also '\\[mew-summary-mark-refile]', '\\[mew-summary-mark-delete]', '\\[mew-summary-mark-regexp]', and '\\[mew-summary-mark-all]'."
   (interactive "P")
@@ -479,7 +479,7 @@ See also '\\[mew-summary-mark-refile]', '\\[mew-summary-mark-delete]', '\\[mew-s
 
 (defun mew-summary-escape (&optional count)
   "\\<mew-summary-mode-map>
-Put the escape mark (default is '$') in COUNT times."
+Put the escape mark (default is '$') COUNT times."
   (interactive "P")
   (mew-mark-put-mark-loop 'mew-summary-escape-one count nil))
 
@@ -493,7 +493,7 @@ Put the escape mark (default is '$') in COUNT times."
 ;;;
 
 (defun mew-summary-delete (&optional count)
-  "Put the delete mark (default is `D') in COUNT times."
+  "Put the delete mark (default is `D') COUNT times."
   (interactive "P")
   (mew-summary-not-in-nntp
    (mew-mark-put-mark-loop 'mew-summary-delete-one count nil)))
@@ -508,7 +508,7 @@ Put the escape mark (default is '$') in COUNT times."
 ;;;
 
 (defun mew-summary-unlink (&optional count)
-  "Put the unlink mark (default is `X') in COUNT times."
+  "Put the unlink mark (default is `X') COUNT times."
   (interactive "P")
   (mew-summary-not-in-nntp
    (mew-mark-put-mark-loop 'mew-summary-unlink-one count nil)))
@@ -524,7 +524,7 @@ Put the escape mark (default is '$') in COUNT times."
 
 (defun mew-summary-unread (&optional count)
   "\\<mew-summary-mode-map>
-Put the unread mark (default is `U') in COUNT times."
+Put the unread mark (default is `U') COUNT times."
   (interactive "P")
   (mew-mark-put-mark-loop 'mew-summary-unread-one count nil))
 
@@ -649,7 +649,7 @@ BEG and END."
    (mew-summary-exchange-mark mew-mark-review mew-mark-delete 'valid-only)))
 
 (defun mew-summary-mark-unlink ()	;; * -> X
-  "Put the delete mark onto all messages marked with '*'."
+  "Put the unlink mark onto all messages marked with '*'."
   (interactive)
   (mew-summary-exchange-mark mew-mark-review mew-mark-unlink 'valid-only))
 
@@ -842,7 +842,7 @@ the specified mark."
 	  (throw 'loop mark)))))))
 
 (defun mew-summary-exchange-marks ()
-  "Exchange the first input mark to the second one.
+  "Change the first input mark into the second one.
 The `o' mark is not exchangeable."
   (interactive)
   (let* ((from (mew-summary-input-exchangeable-mark "Input mark from: "))

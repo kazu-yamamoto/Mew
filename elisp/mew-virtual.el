@@ -58,7 +58,7 @@
 ;;;
 
 (defun mew-summary-selection-by-pick (&optional regionp)
-  "Making selection according to a specified pick pattern.
+  "Make a selection according to a specified pick pattern.
 `mewl' or `grep' is called as a picking command. If called with
 `\\[universal-argument]', the target is the region."
   (interactive "P")
@@ -169,7 +169,7 @@
 ;;;
 
 (defun mew-summary-selection-by-mark (&optional ask-mark)
-  "Making selection for messages marked with `*'.
+  "Make a selection for messages marked with `*'.
 If called with `\\[universal-argument]', you can specify a target mark."
   (interactive "P")
   (if (not (mew-pickable))

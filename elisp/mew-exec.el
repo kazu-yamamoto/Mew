@@ -569,8 +569,8 @@ destination is the same as that of the current message are processed."
 (defun mew-summary-exec-offline (&optional arg)
   "\\<mew-summary-mode-map>Process marked messages in an IMAP folder *offline*. Messages to be refiled in
 a remote folder are moved to the corresponding folder but they are
-marked invalid. Invalid message are marked with '#'.
-Invalid messages will be overridden when the remote folder is scanned online.
+marked invalid. Invalid messages are marked with '#'.
+Invalid messages will be overwritten when the remote folder is scanned online.
 A job to delete or refile messages, which is created by this command,
 is queued in a queue folder (%queue for IMAP). To flush jobs in
 the queue, type '\\[mew-summary-send-message]' in the queue online."
@@ -599,7 +599,7 @@ the queue, type '\\[mew-summary-send-message]' in the queue online."
 (mew-defstruct jobinfo mailbox execinfo mark-hist)
 
 (defun mew-summary-exec-offline-region (beg end)
-  "Process the current marked message offline."
+  "Process the marked messages in the region offline."
   (interactive)
   (let* ((execinfo (mew-summary-exec-remote-get-execinfo beg end nil))
 	 (rmvs (mew-execinfo-get-remove execinfo))

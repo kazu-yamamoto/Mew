@@ -2077,8 +2077,8 @@ arrives.  Anything else has to be a whole address."
 ;;;
 
 (defmacro mew-test-with-cases (&rest body)
-  "Run BODY with cases \"default\", \"a\" and \"b\", where \"b\"
-and \"b2\" share an address."
+  "Run BODY with cases \"default\", \"a\", \"b\" and \"b2\", where
+\"b\" and \"b2\" share an address."
   `(let ((mew-config-alist '(("default" ("user" "me") ("mail-domain" "d.example.org"))
                              ("a" ("user" "me") ("mail-domain" "a.example.org"))
                              ("b" ("user" "me") ("mail-domain" "b.example.com"))

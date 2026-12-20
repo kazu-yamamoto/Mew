@@ -139,18 +139,18 @@
 ;;;
 
 (defcustom mew-image-display-resize t
-  "*If non-nil, image will be displayed with fitting to frame size"
+  "*If non-nil, images are displayed fitted to the frame size."
   :group 'mew-message
   :type 'boolean)
 
 (defcustom mew-image-display-resize-always nil
-  "*If nil, only a larger image than frame size will be displayed
-with fitting to frame size"
+  "*If nil, only an image larger than the frame is displayed
+fitted to the frame size."
   :group 'mew-message
   :type 'boolean)
 
 (defcustom mew-image-display-resize-care-height t
-  "*If nil, image will be displayed with fitting to only frame width"
+  "*If nil, images are displayed fitted to the frame width only."
   :group 'mew-message
   :type 'boolean)
 

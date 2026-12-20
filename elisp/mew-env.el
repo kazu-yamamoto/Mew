@@ -20,10 +20,10 @@
 (defvar mew-connection-type1 nil
   "Connection type for many processes. `t' means PTY and `nil' means PIPE.
 PIPE is usually recommended for speed but some OSes such as Linux
-requires PTY.")
+require PTY.")
 
 (defvar mew-connection-type2 t
-  "Connection type for processes that requires a password.")
+  "Connection type for processes that require a password.")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

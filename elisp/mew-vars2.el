@@ -45,12 +45,12 @@
 (defvar mew-reply-string "Re: ")
 (defvar mew-reply-regex
   "Re\\(\\|[*^]?[0-9]+\\|\\[[0-9]+\\]\\|([0-9]+)\\)[:>] *"
-  "Regexp of various Re: expression in Subject:")
+  "Regexp of various Re: expressions in Subject:")
 (defvar mew-forward-string "Fw: ")
 (defvar mew-forward-regex "\\(Fw\\|Fwd\\|Forward\\): *"
-  "Regexp of various Fw: expression in Subject:")
+  "Regexp of various Fw: expressions in Subject:")
 (defvar mew-was-regex " *[[(] *\\(was[^a-z]\\|Re:\\).*[])] *$"
-  "Regexp of various (was ...) expression in Subject:")
+  "Regexp of various (was ...) expressions in Subject:")
 
 (defvar mew-subject-simplify-replace-alist
   `(;; (REGEXP . NEW) --- NEW may be nil for deletion (same to "")
@@ -75,7 +75,7 @@
     ;; delete extra string (no new text means delete)
     (,mew-was-regex nil)) ;; regexp
   "*Replacement alist to simplify Subject: field body
-Each element is cons cell whose car is REGEXP to replace,
+Each element is a cons cell whose car is REGEXP to replace,
 cdr is new text.")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -177,7 +177,7 @@ for privacy reasons.")
     (nickname  mew-addrbook-nickname-get)
     (name      mew-addrbook-name-get))
   "Function database to get each field of Addrbook.
-`shortname', `address', `username', `nickname', and `name' is defined.")
+`shortname', `address', `username', `nickname', and `name' are defined.")
 
 (defun mew-addrbook-func (key)
   (mew-alist-get-value (assq key mew-addrbook-switch)))
@@ -215,8 +215,8 @@ for privacy reasons.")
 
 (defvar mew-mime-content-type-multipart-list
   `(,mew-ct-mlm ,mew-ct-mla)
-  "Candidate of `Content-Type: Multipart/' when CT: is changed
-in draft buffer.")
+  "Candidates for `Content-Type: Multipart/' when CT: is changed
+in a draft buffer.")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -303,7 +303,7 @@ according to the suffix of the file to be attached with <regular
 expression of file suffix>.
 
 For <content-transfer-encoding>, `nil', `mew-b64', or `mew-qp'
-should be specified. `mew-b64' and `mew-qp' means Base64 and
+should be specified. `mew-b64' and `mew-qp' mean Base64 and
 Quoted-Printable, respectively. This is used as an appropriate
 content-transfer-encoding when composing.
 
@@ -352,7 +352,7 @@ whose format is one of the following:
 Note that (1) indicates the action for `\\[mew-summary-display]' and
 \(2) indicates the action for `\\[mew-summary-execute-external]'.
 
-If you want to add an entry for new content-type, please let the author
+If you want to add an entry for a new content type, please let the author
 know. Such an entry should be shared by all users and be included in
 the next version of Mew.")
 
@@ -382,7 +382,7 @@ the next version of Mew.")
 
 (defvar mew-mime-content-type-for-ooffice nil
   "A list of (content-type suffix) for OpenOffice.org to be prepended
-`mew-mime-content-type'")
+to `mew-mime-content-type'")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -506,7 +506,7 @@ the next version of Mew.")
 ;;;
 
 (defvar mew-theme-file nil
-  "The file name which contains theme.")
+  "The name of the file which contains the theme.")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -570,12 +570,12 @@ the next version of Mew.")
     ("^\\(X\\|Original\\|UI\\)-" nil
      mew-face-header-private
      mew-face-header-marginal))
-  "*An alist of field spec for Message mode. Each spec
+  "*An alist of field specs for Message mode. Each spec
 consists of field-regular-expression, visible-p, face-for-key,
 and face-for-value. Fields whose visible-p is t are displayed in
 Message mode in the defined order. Fields whose visible-p is nil are
-hidden in Message mode. Type DEL to see them. Fields not matched
-to field-regular-expressions are operated by the value of
+hidden in Message mode. Type DEL to see them. Fields not matching
+any field-regular-expression are handled according to the value of
 `mew-field-other-visible'. If face-for-key is omitted,
 `mew-face-header-key' is used. If face-for-value is not
 present, mew-face-header-marginal is used."
@@ -662,7 +662,7 @@ The style becomes bold."
   "^\\(\\([ \t]\\{,7\\}\\([>:|]\\|\\w+\\([._-]+\\w+\\)*>+\\)\\)+\\).*")
 
 (defcustom mew-highlight-body-prefix-width 20
-  "*Maximum string width assume prefix for fancy highlight a body."
+  "*Maximum string width assumed for a prefix when highlighting a body."
   :group 'mew-highlight
   :type 'integer)
 
@@ -685,7 +685,7 @@ The style becomes bold."
     (,mew-mark-unlink mew-face-mark-unlink)
     (,mew-mark-refile mew-face-mark-refile)
     (,mew-mark-unread mew-face-mark-unread))
-  "A list of mark-face pair to used in Summary/Virtual mode.")
+  "A list of mark-face pairs used in Summary/Virtual mode.")
 
 (defun mew-highlight-mark-get-face (mark)
   (mew-alist-get-value (assoc mark mew-highlight-mark-keywords)))
@@ -710,21 +710,21 @@ actions after marking.
 ASCII code of the mark. For example, the value of the '*' mark
 \(mew-mark-review) is 42.
 
-Seven values following a mark value means as follows:
+The seven values following a mark value mean the following:
 
 1st is the case of no mark.
 2nd is the case where the new mark is equal to the old one.
 3rd is the case where level of the new mark is greater than that of the
     old one.
-4th, 5th, and 6th is the case where levels are equal.
-    4th and 5th is the case that the old mark has state.
-        4th means that the old mark is overrode.
+4th, 5th, and 6th are the cases where levels are equal.
+    4th and 5th are the cases where the old mark has state.
+        4th means that the old mark is overridden.
         5th means that the old mark remains.
     6th is the case that the old mark does not have state.
 7th is the case where level of the new mark is smaller than that of the
     old one.
 
-The value of cursor actions means as follows:
+The values of cursor actions mean the following:
 
 	0 means staying.
 	1 means moving according to the direction,
@@ -745,7 +745,7 @@ For more detail, see mew-mark-put-mark and mew-mark-afterstep.")
     (,mew-mark-unlink "unlink" 2 nil t   nil mew-mark-exec-unlink nil)
     (,mew-mark-refile "refile" 2 t   mew-mark-kill-refile mew-mark-unrefile
 		      mew-mark-exec-refile mew-mark-sanity-refile))
-  "*A list of lists which consists of
+  "*A list of lists, each of which consists of
 mark, name, level, statefullp, kill-line-p,
 undo-func, exec-func, and sanity-func.")
 
@@ -786,7 +786,7 @@ undo-func, exec-func, and sanity-func.")
 
 (defvar mew-inbox-action-alist nil
   "*This variable controls actions when retrieving messages.
-Currently this works when `\\<mew-summary-mode-map>\\[mew-summary-retrieve]'.
+Currently this works with `\\<mew-summary-mode-map>\\[mew-summary-retrieve]'.
 You can put any marks, typically `o' and `D' according to message
 headers.
 
@@ -794,13 +794,13 @@ This value must be a list of entries. An entry is a list whose first
 element is a field defined in `mew-scan-fields'.
 
 If the second element is a list, the first element of the list must be
-a mark (e.g. ?D) or a string which is a comma separated folders (e.g
+a mark (e.g. ?D) or a string of comma-separated folders (e.g.
 \"+foo,+bar\" for ?o). Other elements of the list are regular
 expressions to be matched to the value of the field.
 
 With the following configuration, Mew marks messages whose Subject:
 matches \"adult\" or \"money\" with `D'. And Mew marks messages whose
-Subject is \"daily log\" with `o' to be refiled \"+log\". Also Mew
+Subject is \"daily log\" with `o' to be refiled to \"+log\". Also Mew
 marks messages whose Content-Type: contains \"gb2312\" with `D'.
 
 \(setq mew-inbox-action-alist
@@ -827,11 +827,11 @@ to messages and puts them in your mailbox, configure as follows:
 
 With this configuration, messages with the \"X-Spam-Flag:\" whose
 value is \"Yes\" are automatically marked with `D' since the
-`mew-spam-assassin' function returns `D' marks when the value is
+`mew-spam-assassin' function returns the `D' mark when the value is
 \"Yes\".
 
 If you are using `bogofilter' which adds the \"X-Bogosity:\" field
-to messages and puts them to your mailbox, configure as follows:
+to messages and puts them in your mailbox, configure as follows:
 
 \(setq mew-spam: \"X-Bogosity:\")
 

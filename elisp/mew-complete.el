@@ -122,7 +122,7 @@
 
 (defun mew-draft-header-comp ()
   "Complete and expand address short names.
-First, a short name is completed. When completed solely or the @ character
+First, a short name is completed. When uniquely completed or the @ character
 is inserted before the cursor, the short name is expanded to its address."
   (interactive)
   (if (mew-draft-on-field-p)
@@ -133,7 +133,7 @@ is inserted before the cursor, the short name is expanded to its address."
 	(tab-to-tab-stop))))) ;; default keybinding
 
 (defun mew-complete-field ()
-  "Field complete function."
+  "Field completion function."
   (interactive)
   (let ((word (mew-delete-key))) ;; capitalized
     (if (null word)
@@ -145,7 +145,7 @@ is inserted before the cursor, the short name is expanded to its address."
        nil))))
 
 (defun mew-complete-newsgroups ()
-  "Newsgroup complete function."
+  "Newsgroup completion function."
   (interactive)
   (let ((word (mew-delete-backward-char)))
     (if (null word)
@@ -163,7 +163,7 @@ is inserted before the cursor, the short name is expanded to its address."
 
 (defun mew-complete-address ()
   "Complete and expand an address short name.
-First alias key is completed. When completed solely or the @ character
+First, the alias key is completed. When uniquely completed or the @ character
 is inserted before the cursor, the short name is expanded to its address."
   (interactive)
   (mew-draft-set-completion-ignore-case mew-complete-address-ignore-case)
@@ -216,7 +216,7 @@ is inserted before the cursor, the short name is expanded to its address."
 (put 'mew-complete-proto-folder 'lisp-indent-function 1)
 
 (defun mew-complete-local-folder ()
-  "Local folder complete function."
+  "Local folder completion function."
   (interactive)
   (mew-complete-proto-folder word
     (if (null word)
@@ -228,7 +228,7 @@ is inserted before the cursor, the short name is expanded to its address."
 
 ;; case is specified by mew-inherit-case.
 (defun mew-complete-imap-folder ()
-  "IMAP folder complete function."
+  "IMAP folder completion function."
   (interactive)
   (mew-complete-proto-folder word
     (if (null word)
@@ -240,7 +240,7 @@ is inserted before the cursor, the short name is expanded to its address."
        nil))))
 
 (defun mew-complete-fcc-folder ()
-  "Fcc: folder complete function."
+  "Fcc: folder completion function."
   (interactive)
   (mew-complete-proto-folder word
     (if (null word)
@@ -259,7 +259,7 @@ is inserted before the cursor, the short name is expanded to its address."
 ;;;
 
 (defun mew-complete-folder ()
-  "Folder complete function."
+  "Folder completion function."
   (interactive)
   (if mew-input-folder-search-direction
       (mew-input-folder-search-complete)
@@ -333,7 +333,7 @@ is inserted before the cursor, the short name is expanded to its address."
 	 nil)))))))
 
 (defun mew-complete-case ()
-  "Complete function for cases."
+  "Completion function for cases."
   (interactive)
   (let ((word (or (mew-delete-backward-char) ""))
 	(completion-ignore-case mew-complete-case-ignore-case))
@@ -349,7 +349,7 @@ is inserted before the cursor, the short name is expanded to its address."
 ;;;
 
 (defun mew-draft-circular-comp ()
-  "Switch function for circular complete functions."
+  "Switch function for circular completion functions."
   (interactive)
   (let ((func (mew-draft-on-value-p mew-field-circular-completion-switch)))
     (if func
@@ -359,7 +359,7 @@ is inserted before the cursor, the short name is expanded to its address."
 (defun mew-circular-complete-domain ()
   "Circular completion of domains for To:, Cc:, etc.
 If the @ character does not exist, the first value of
-mew-mail-domain-list is inserted. If exists, the next value of
+mew-mail-domain-list is inserted. If it exists, the next value of
 mew-mail-domain-list concerned with the string between @ and
 the cursor is inserted."
   (interactive)
@@ -388,7 +388,7 @@ the cursor is inserted."
        t))))) ;; use cdr
 
 (defun mew-circular-complete (msg sym &optional minibuf) ;; xxx msg
-  "General circular complete function."
+  "General circular completion function."
   (interactive)
   (let ((name (symbol-name sym))
 	(val (symbol-value sym))
@@ -407,7 +407,7 @@ the cursor is inserted."
 	  (mew-temp-minibuffer-message (format "[No matching %s]" msg)))))))
 
 (defun mew-circular-complete-from ()
-  "Circular complete function for From:."
+  "Circular completion function for From:."
   (interactive)
   (mew-circular-complete "from" 'mew-from-list)
   (if (and mew-case-guess-by-from (mew-draft-or-header-p))
@@ -421,7 +421,7 @@ the cursor is inserted."
 (defvar mew-circular-complete-function nil)
 
 (defun mew-circular-complete-switch ()
-  "A switch function to call a function defined to
+  "A switch function to call a function defined in
 `mew-circular-complete-function'."
   (interactive)
   (if mew-circular-complete-function (funcall mew-circular-complete-function)))
@@ -482,7 +482,7 @@ the cursor is inserted."
 
 (defun mew-expand-address ()
   "Address expansion function for To:, Cc:, etc.
-`user@domain' will be expands `name <user@domain>' if
+`user@domain' will be expanded to `name <user@domain>' if
 the name exists."
   (interactive)
   (let ((word (mew-delete-backward-char)) func name)
@@ -687,7 +687,7 @@ the name exists."
 ;;
 
 (defun mew-delete-backward-char (&optional here sep)
-  "Delete appropriate preceding word and return it."
+  "Delete the appropriate preceding word and return it."
   (interactive)
   (let ((case-fold-search t)
         (start nil)

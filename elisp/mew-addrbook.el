@@ -149,7 +149,7 @@
 (defun mew-alias-expand (key alist count)
   "Expand KEY to a list of addresses according to ALIST.
 Infinite loop is prevented by COUNT and `mew-expand-max-depth'.
-Before calling, `mew-alias-expand-prefix' must be set `nil'.
+Before calling, `mew-alias-expand-prefix' must be set to `nil'.
 If \"prefix:a,b,c;\" is given, `mew-alias-expand-prefix'
 is set to \"prefix\", and (expanded-a expanded-b expanded-c) is
 returned."

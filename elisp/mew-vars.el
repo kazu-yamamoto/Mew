@@ -111,12 +111,12 @@
   :type 'file)
 
 (defcustom mew-mail-path "~/Mail"
-  "*A directory where folders locate."
+  "*A directory where folders are located."
   :group 'mew-env
   :type 'directory)
 
 (defcustom mew-conf-path mew-mail-path
-  "*A directory where Mew\\='s configuration files locate."
+  "*A directory where Mew\\='s configuration files are located."
   :group 'mew-env
   :type 'directory)
 
@@ -143,8 +143,8 @@
 
 (defcustom mew-imap-trash-folder "%trash"
   "*The trash folder for IMAP. If non-nil, deleted messages are
-moved to this folder. Deleting messages in this folder makes them
-really deleted."
+moved to this folder. Deleting messages in this folder deletes them
+permanently."
   :group 'mew-folder
   :type '(choice string (const nil)))
 
@@ -159,7 +159,7 @@ really deleted."
   :type 'string)
 
 (defcustom mew-draft-folder "+draft"
-  "*The folder where draft are contained."
+  "*The folder where drafts are stored."
   :group 'mew-folder
   :type 'string)
 
@@ -201,7 +201,7 @@ really deleted."
 (defcustom mew-imap-spam-field nil
   "*The field name of anti spam information to be used for IMAP spam filter.
 If both `mew-imap-spam-field' and `mew-imap-spam-word' are defined,
-messages whose the field contains the word are automatically
+messages whose field contains the word are automatically
 removed or refiled to `mew-imap-spam-folder' or `mew-imap-trash-folder'
 \(if defined) while scanning %inbox."
   :group 'mew-imap
@@ -217,14 +217,14 @@ See `mew-imap-spam-field'."
 
 (defcustom mew-imap-spam-pattern nil
   "*IMAP SEARCH pattern to filter spams.
-If non-nil, `mew-imap-spam-field' and `mew-imap-spam-field'
-treated as `nil'."
+If non-nil, `mew-imap-spam-field' and `mew-imap-spam-word'
+are treated as `nil'."
   :group 'mew-imap
   :type '(choice (const :tag "Not use" nil)
 		 (string :tag "Spam word")))
 
 (defcustom mew-imap-spam-folder nil
-  "*A folder to be used for IMAP spam filter.
+  "*A folder to be used for the IMAP spam filter.
 See `mew-imap-spam-field'."
   :group 'mew-imap
   :type '(choice (const :tag "Not use" nil)
@@ -236,12 +236,12 @@ See `mew-imap-spam-field'."
 ;;;
 
 (defcustom mew-env-hook nil
-  "*Hook called at initialize time before setting environment."
+  "*Hook called at initialization time before setting environment."
   :group 'mew-env
   :type 'hook)
 
 (defcustom mew-init-hook nil
-  "*Hook called at initialize time."
+  "*Hook called at initialization time."
   :group 'mew-env
   :type 'hook)
 
@@ -271,7 +271,7 @@ See `mew-imap-spam-field'."
   :type 'hook)
 
 (defcustom mew-draft-mode-newdraft-hook nil
-  "*Hook called in Draft mode only when new draft is prepared."
+  "*Hook called in Draft mode only when a new draft is prepared."
   :group 'mew-draft
   :type 'hook)
 
@@ -308,7 +308,7 @@ is edited again."
   :type 'hook)
 
 (defcustom mew-message-hook nil
-  "*Hook called whenever message displayed."
+  "*Hook called whenever a message is displayed."
   :group 'mew-message
   :type 'hook)
 
@@ -338,7 +338,7 @@ Note that this hook is called after composition of the message."
   :type 'hook)
 
 (defcustom mew-real-post-hook nil
-  "*Hook called before sending/queuing a NetNews message in Draft mode.
+  "*Hook called before posting/queuing a NetNews message in Draft mode.
 Note that this hook is called after composition of the message."
   :group 'mew-draft
   :type 'hook)
@@ -354,42 +354,42 @@ Note that this hook is called after composition of the message."
   :type 'hook)
 
 (defcustom mew-smtp-sentinel-hook nil
-  "*Hook called when a SMTP process finished."
+  "*Hook called when an SMTP process finishes."
   :group 'mew-draft
   :type 'hook)
 
 (defcustom mew-nntp-sentinel-hook nil
-  "*Hook called when a NNTP process to receive messages finished."
+  "*Hook called when an NNTP process to receive messages finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-nntp2-sentinel-hook nil
-  "*Hook called when a NNTP process to post messages finished."
+  "*Hook called when an NNTP process to post messages finishes."
   :group 'mew-draft
   :type 'hook)
 
 (defcustom mew-pop-sentinel-hook nil
-  "*Hook called when a POP process finished."
+  "*Hook called when a POP process finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-pop-sentinel-non-biff-hook nil
-  "*Hook called when a non-Biff POP process finished."
+  "*Hook called when a non-Biff POP process finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-imap-sentinel-hook nil
-  "*Hook called when an IMAP process finished."
+  "*Hook called when an IMAP process finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-imap-sentinel-non-biff-hook nil
-  "*Hook called when a non-Biff IMAP process finished."
+  "*Hook called when a non-Biff IMAP process finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-scan-sentinel-hook nil
-  "*Hook called when scan finished."
+  "*Hook called when scan finishes."
   :group 'mew-summary
   :type 'hook)
 
@@ -399,30 +399,30 @@ Note that this hook is called after composition of the message."
   :type 'hook)
 
 (defcustom mew-summary-exec-hook nil
-  "*Hook called when mew-summary-exec finished."
+  "*Hook called when mew-summary-exec finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-sort-hook nil
-  "*Hook called when sort finished."
+  "*Hook called when sort finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-summary-toggle-disp-msg-hook nil
-  "*Hook called when mew-summary-toggle-disp-msg finished."
+  "*Hook called when mew-summary-toggle-disp-msg finishes."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-summary-delete-folder-hook nil
-  "*Hook called when a folder deleted.
+  "*Hook called when a folder is deleted.
 Each function is called with a deleted folder as the argument."
   :group 'mew-summary
   :type 'hook)
 
 (defcustom mew-summary-rename-folder-hook nil
-  "*Hook called when a folder renamed.
+  "*Hook called when a folder is renamed.
 Each function is called with a source folder and a destination
-folder as the argument."
+folder as arguments."
   :group 'mew-summary
   :type 'hook)
 
@@ -462,8 +462,8 @@ folder as the argument."
 ;;;
 
 (defcustom mew-mail-address-list nil
-  "*The addresses included in this list never appear on the Cc: field
-on a draft buffer. If nil, this value is automatically generated from
+  "*The addresses included in this list never appear in the Cc: field
+of a draft buffer. If nil, this value is automatically generated from
 `mew-config-alist'."
   :group 'mew-draft
   :type '(choice (const nil) (repeat string)))
@@ -484,22 +484,22 @@ also `mew-from'."
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-warn-addresses nil
-  "A list of addresses to be warned."
+  "A list of addresses to warn about."
   :group 'mew-draft
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-safe-addresses nil
-  "A list of addresses not to be warned."
+  "A list of addresses not to warn about."
   :group 'mew-draft
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-warn-domains nil
-  "A list of domains to be warned."
+  "A list of domains to warn about."
   :group 'mew-draft
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-safe-domains nil
-  "A list of domains not to be warned."
+  "A list of domains not to warn about."
   :group 'mew-draft
   :type '(choice (const nil) (repeat string)))
 
@@ -541,8 +541,8 @@ i.e. \"Friendly name <user@mail-domain>\"."
      ("To:" "From:")
      ("Cc:" "To:" "Cc:" "Apparently-To:")))
   "*Alist to be used to prepare To:/Cc:/Newsgroups: in a reply draft.
-For most cases, this alist is used.
-For more information, see the document of '\\<mew-summary-mode-map>\\[mew-summary-reply]'")
+In most cases, this alist is used.
+For more information, see the documentation of '\\<mew-summary-mode-map>\\[mew-summary-reply]'")
 
 (defvar mew-reply-sender-alist
   '(("Reply-To:"
@@ -551,7 +551,7 @@ For more information, see the document of '\\<mew-summary-mode-map>\\[mew-summar
      ("To:" "From:")))
   "*Alist to be used to prepare To:/Cc:/Newsgroups: in a reply draft.
 When `\\[universal-argument]' is specified for `\\<mew-summary-mode-map>\\[mew-summary-reply]' and `\\[mew-summary-reply-with-citation]', this alist is used.
-For more information, see the document of `\\[mew-summary-reply]'")
+For more information, see the documentation of `\\[mew-summary-reply]'")
 
 (defvar mew-reply-fromme-alist
   '((t
@@ -559,8 +559,8 @@ For more information, see the document of `\\[mew-summary-reply]'")
      ("Cc:" "Cc:")
      ("Newsgroups:" "Newsgroups:")))
   "*Alist to be used to prepare To:/Cc:/Newsgroups: in a reply draft.
-When the message to be replied is sent/posted by ME, this alist is used.
-For more information, see the document of `\\<mew-summary-mode-map>\\[mew-summary-reply]'")
+When the message being replied to was sent/posted by ME, this alist is used.
+For more information, see the documentation of `\\<mew-summary-mode-map>\\[mew-summary-reply]'")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -589,7 +589,7 @@ is kept for further connections. This must be `t' for IMAP and NNTP."
 ;; be different from the compile-time list.
 (defcustom mew-ssl-trustfiles nil
   "List of CA bundle location filenames used by GnuTLS.
-nil - use the default list specified at compile time of the Emacs."
+nil - use the default list specified at compile time of Emacs."
   :group 'mew-net
   :type '(choice (const :tag "System Default" nil)
 		 (repeat string)))
@@ -625,19 +625,19 @@ server, set an appropriate value."
   :type 'string)
 
 (defcustom mew-smtp-ssh-server nil
-  "*The name of SSH server which forwards the SMTP port."
+  "*The name of the SSH server which forwards the SMTP port."
   :group 'mew-smtp
   :type '(choice (const :tag "Not use" nil)
 		 (string :tag "Ssh server")))
 
 (defcustom mew-smtp-ssl nil
   "*If non-nil, SMTP connections are made over SSL/TLS.
-native - Use GnuTLS (this requires Emacs compiled with GnuTLS
+native - Use GnuTLS (this requires Emacs compiled with the GnuTLS
          library).  When mew-smtp-ssl-port is equal to
          mew-smtp-port, a plain connection will be opened and
          upgraded by STARTTLS.
 tunnel - Use an external program to establish a TLS tunnel.
-         stunnel(1) utility is used by default."
+         The stunnel(1) utility is used by default."
   :group 'mew-smtp
   :type '(choice (const :tag "No TLS/SSL" nil)
 		 (const :tag "Native (GnuTLS)" native)
@@ -662,12 +662,12 @@ Currently, \"CRAM-MD5\", \"PLAIN\", \"LOGIN\", and \"XOAUTH2\" can be used."
   :type '(repeat (choice (const "CRAM-MD5") (const "PLAIN") (const "LOGIN") (const "XOAUTH2"))))
 
 (defcustom mew-smtp-helo-domain "localhost"
-  "*An e-mail domain to tell a SMTP server with HELO/EHLO."
+  "*An e-mail domain to tell an SMTP server in HELO/EHLO."
   :group 'mew-smtp
   :type 'string)
 
 (defcustom mew-smtp-mail-from nil
-  "*An e-mail address to tell a SMTP server with MAIL FROM:.
+  "*An e-mail address to tell an SMTP server with MAIL FROM:.
 If nil, an address specified by the From: field is used."
   :group 'mew-smtp
   :type '(choice string (const nil)))
@@ -702,7 +702,7 @@ value of `mew-mail-domain' is used."
 ;;;
 
 (defcustom mew-mbox-command "incm"
-  "*A command to be execute if `mew-mailbox-type' is `mbox'."
+  "*A command to be executed if `mew-mailbox-type' is `mbox'."
   :group 'mew-pop
   :type '(choice string (const nil)))
 
@@ -718,7 +718,7 @@ For maildir, set this to `-u -d /path/to/mbox'."
 ;;;
 
 (defcustom mew-biff-interval 5
-  "*Minutes of biff interval. This should be smaller than
+  "*Biff interval in minutes. This should be smaller than
 `mew-passwd-timer-unit' * `mew-passwd-lifetime'."
   :group 'mew-net
   :type 'integer)
@@ -745,18 +745,18 @@ server, set an appropriate value."
   :type 'string)
 
 (defcustom mew-pop-ssh-server nil
-  "*The name of SSH server which forwards the POP3 port."
+  "*The name of the SSH server which forwards the POP3 port."
   :group 'mew-pop
   :type '(choice string (const nil)))
 
 (defcustom mew-pop-ssl nil
   "*If non-nil, POP connections are made over SSL/TLS.
-native - Use GnuTLS (this requires Emacs compiled with GnuTLS
+native - Use GnuTLS (this requires Emacs compiled with the GnuTLS
          library).  When mew-pop-ssl-port is equal to
          mew-pop-port, a plain connection will be opened and
          upgraded by STARTTLS.
 tunnel - Use an external program to establish a TLS tunnel.
-         stunnel(1) utility is used by default."
+         The stunnel(1) utility is used by default."
   :group 'mew-pop
   :type '(choice (const :tag "No TLS/SSL" nil)
 		 (const :tag "Native (GnuTLS)" native)
@@ -787,7 +787,7 @@ Currently, \"CRAM-MD5\", \"PLAIN\", and \"XOAUTH2\" can be used."
   :type '(repeat (choice (const "CRAM-MD5") (const "PLAIN") (const "XOAUTH2"))))
 
 (defcustom mew-pop-delete t
-  "*Whether or not delete messages on a POP server after retrieval by
+  "*Whether or not to delete messages on a POP server after retrieval by
 POP. If t, delete the messages. If nil, retain the messages. If
 number N, delete the messages N days after the first access.
 Otherwise they are not deleted."
@@ -799,25 +799,25 @@ Otherwise they are not deleted."
 
 (defcustom mew-pop-size (* 54 1024) ;; 4K hdr + 50K bdy
   "*The limit size of messages to be retrieved by POP. The default is
-55296 byte. 0 means unlimited, so you can get all messages from the
+55296 bytes. 0 means unlimited, so you can get all messages from the
 POP server."
   :group 'mew-pop
   :type 'integer)
 
 (defcustom mew-pop-body-lines 40
-  "*The limit of body lines to get when the size of message
+  "*The limit of body lines to get when the size of a message
 exceeds `mew-pop-size'."
   :group 'mew-pop
   :type 'integer)
 
 (defcustom mew-pop-header-only nil
   "*Whether or not the body of a message is retrieved by POP.
-If non-nil, only header is retrieved."
+If non-nil, only the header is retrieved."
   :group 'mew-pop
   :type 'boolean)
 
 (defcustom mew-pop-proxy-server nil
-  "*The name of POP proxy server."
+  "*The name of the POP proxy server."
   :group 'mew-pop
   :type '(choice (const :tag "Not use" nil)
 		 (string :tag "Pop proxy server")))
@@ -846,18 +846,18 @@ server, set an appropriate value."
   :type 'string)
 
 (defcustom mew-imap-ssh-server nil
-  "*The name of SSH server which forwards the IMAP4 port."
+  "*The name of the SSH server which forwards the IMAP4 port."
   :group 'mew-imap
   :type '(choice string (const nil)))
 
 (defcustom mew-imap-ssl nil
   "*If non-nil, IMAP connections are made over SSL/TLS.
-native - Use GnuTLS (this requires Emacs compiled with GnuTLS
+native - Use GnuTLS (this requires Emacs compiled with the GnuTLS
          library).  When mew-imap-ssl-port is equal to
          mew-imap-port, a plain connection will be opened and
          upgraded by STARTTLS.
 tunnel - Use an external program to establish a TLS tunnel.
-         stunnel(1) utility is used by default."
+         The stunnel(1) utility is used by default."
   :group 'mew-imap
   :type '(choice (const :tag "No TLS/SSL" nil)
 		 (const :tag "Native (GnuTLS)" native)
@@ -887,7 +887,7 @@ Currently, \"CRAM-MD5\", \"LOGIN\", and \"XOAUTH2\" can be used."
   :type '(repeat (choice (const "CRAM-MD5") (const "LOGIN") (const "XOAUTH2"))))
 
 (defcustom mew-imap-delete t
-  "*Whether or not delete messages on an IMAP server after retrieval by
+  "*Whether or not to delete messages on an IMAP server after retrieval by
 IMAP. If t, delete the messages. If nil, retain the messages. If
 number N, delete the messages N days after the first access.
 Otherwise they are not deleted."
@@ -896,14 +896,14 @@ Otherwise they are not deleted."
 
 (defcustom mew-imap-size (* 54 1024) ;; 4K hdr + 50K bdy
   "*The limit size of messages to be retrieved by IMAP. The default is
-55296 byte. 0 means unlimited, so you can get all messages from the
+55296 bytes. 0 means unlimited, so you can get all messages from the
 IMAP server."
   :group 'mew-imap
   :type 'integer)
 
 (defcustom mew-imap-header-only nil
   "*Whether or not the body of a message is retrieved by IMAP.
-If non-nil, only header is retrieved."
+If non-nil, only the header is retrieved."
   :group 'mew-imap
   :type 'boolean)
 
@@ -920,19 +920,19 @@ for the NAMESPACE command.
 The first list is prefixes of user mailboxes. Each element consists
 of a prefix and a separator.
 
-If this valuable is nil, the prefix in the first element of the
+If this variable is nil, the prefix in the first element of the
 list is used as a prefix of user mailboxes.
 
 If this value is a list of strings, matched elements are used.
 If the separator is non-nil, the prefix is used. If the separator
-is nil, the prefix is added to mailbox alist as a mailbox.
+is nil, the prefix is added to the mailbox alist as a mailbox.
 
-If you want to used your home directory with WU, configure as
+If you want to use your home directory with WU, configure as
 follows:
 
 	(setq mew-imap-prefix-list \\='(\"\"))
 
-If you want to used the MH directory with WU, configure as
+If you want to use the MH directory with WU, configure as
 follows:
 
 	(setq mew-imap-prefix-list \\='(\"#mh/\" \"#mhinbox\"))
@@ -944,7 +944,7 @@ Mail/inbox.
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-imap-proxy-server nil
-  "*The name of IMAP proxy server."
+  "*The name of the IMAP proxy server."
   :group 'mew-imap
   :type '(choice (const :tag "Not use" nil)
 		 (string :tag "Imap proxy server")))
@@ -973,18 +973,18 @@ server, set an appropriate value."
   :type 'string)
 
 (defcustom mew-nntp-ssh-server nil
-  "*The name of SSH server which forwards the NNTP port."
+  "*The name of the SSH server which forwards the NNTP port."
   :group 'mew-nntp
   :type '(choice string (const nil)))
 
 (defcustom mew-nntp-ssl nil
   "*If non-nil, NNTP connections are made over SSL/TLS.
-native - Use GnuTLS (this requires Emacs compiled with GnuTLS
+native - Use GnuTLS (this requires Emacs compiled with the GnuTLS
          library).  When mew-nntp-ssl-port is equal to
          mew-nntp-port, a plain connection will be opened and
          upgraded by STARTTLS.
 tunnel - Use an external program to establish a TLS tunnel.
-         stunnel(1) utility is used by default."
+         The stunnel(1) utility is used by default."
   :group 'mew-nntp
   :type '(choice (const :tag "No TLS/SSL" nil)
 		 (const :tag "Native (GnuTLS)" native)
@@ -1003,20 +1003,20 @@ used."
 		 (string :tag "Nntp user")))
 
 (defcustom mew-nntp-newsgroup "-fj.mail.reader.mew"
-  "*The name of default Newsgroup."
+  "*The name of the default newsgroup."
   :group 'mew-nntp
   :type 'string)
 
 (defcustom mew-nntp-size (* 54 1024) ;; 4K hdr + 50K bdy
   "*The limit size of messages to be retrieved by NNTP. The default is
-55296 byte. 0 means unlimited, so you can get all messages from the
+55296 bytes. 0 means unlimited, so you can get all messages from the
 NNTP server."
   :group 'mew-nntp
   :type 'integer)
 
 (defcustom mew-nntp-header-only nil
   "*Whether or not the body of a message is retrieved by NNTP.
-If non-nil, only header is retrieved."
+If non-nil, only the header is retrieved."
   :group 'mew-nntp
   :type 'boolean)
 
@@ -1042,7 +1042,7 @@ value of `mew-mail-domain' is used."
 (defcustom mew-range-list nil
   "*A list of (KEY VALUE) to define RANGE for each folder.
 
-If KEY is t, all folders matches it. The corresponding RANGE is
+If KEY is t, all folders match it. The corresponding RANGE is
 returned always.
 
 If KEY is a string, match-function is applied according to
@@ -1050,16 +1050,16 @@ If KEY is a string, match-function is applied according to
 returned.
 
 If KEY is a list of strings, match-function is applied according to
-`mew-range-list-list-type'. If a match found out of the strings,
+`mew-range-list-list-type'. If a match is found among the strings,
 the corresponding RANGE is returned.
 
-Candidate values for `mew-rage-list-string-type' and
+Candidate values for `mew-range-list-string-type' and
 `mew-range-list-list-type' are as follows:
 
 	\\='regex		Regular expression.
 	\\='recursive	Initial substring match. That is,
-			not only a folder specified but all so
-			all sub-folders are matched.
+			not only the specified folder but also
+			all its sub-folders are matched.
 	\\='string		String comparison.
 
 An example is as follows:
@@ -1100,10 +1100,10 @@ If this value is nil, an appropriate value is set when Mew is booting.
     (t nil))
   "*A list of (KEY VALUE) to define the read/unread marks for
 each folder when scanning. If VALUE is non-nil, messages are
-marked as unread. Otherwise, message are not marked, that is,
+marked as unread. Otherwise, messages are not marked, that is,
 marked as read.
 
-If KEY is t, all folders matches it. The corresponding VALUE is
+If KEY is t, all folders match it. The corresponding VALUE is
 returned always.
 
 If KEY is a string, match-function is applied according to
@@ -1111,16 +1111,16 @@ If KEY is a string, match-function is applied according to
 VALUE is returned.
 
 If KEY is a list of strings, match-function is applied according to
-`mew-unread-mark-list-list-type'. If a match found out of the strings,
+`mew-unread-mark-list-list-type'. If a match is found among the strings,
 the corresponding VALUE is returned.
 
-Candidate values for `mew-rage-list-string-type' and
+Candidate values for `mew-unread-mark-list-string-type' and
 `mew-unread-mark-list-list-type' are as follows:
 
 	\\='regex		Regular expression.
 	\\='recursive	Initial substring match. That is,
-			not only a folder specified but all so
-			all sub-folders are matched.
+			not only the specified folder but also
+			all its sub-folders are matched.
 	\\='string		String comparison.
 
 The default value is:
@@ -1128,7 +1128,7 @@ The default value is:
 	  (t nil))
 
 An example for the case where messages are marked as unread in any
-folders:
+folder:
 	\\='((t t))
 
 Note that this variable is effective only when `mew-use-unread-mark'
@@ -1213,7 +1213,7 @@ MUST be \\='(mark).")
   `(type (5 date) " " (14 from) " " t (30 subj)
 	 ,mew-summary-form-body-starter (0 body))
   "*The format in Summary mode, called summary-form. summary-form is a list
-of list, symbol, and string.
+of lists, symbols, and strings.
 
 \(a) A string is printed as it is.
 
@@ -1226,7 +1226,7 @@ Pre-defined symbols are `type', `time', `date', `year', `size', `from',
 `subj' and `body'. For more details, see the explanation of the
 functions called `mew-summary-form-<symbol>'.
 
-The integer specifies the width of field which will be filled with a
+The integer specifies the width of the field which will be filled with a
 return string of the function.
 
 A positive value means padding SPCs on the right if necessary.
@@ -1237,7 +1237,7 @@ ASCII string.
 
 0 means the remaining width and is treated as a positive value.
 
-\(c) A symbol except `t' is equivalent to (1 symbol).
+\(c) A symbol other than `t' is equivalent to (1 symbol).
 
 \(d) The value of mew-summary-form-header (mark) is appended to
 summary-form when used. See also `mew-summary-form-header'.
@@ -1255,7 +1255,7 @@ You can also set this value in `mew-summary-form-list'."
   "*A list of (KEY VALUE) to define `mew-summary-form' for each
 folder. Each component is (key summary-form).
 
-If KEY is t, all folders matches it. The corresponding SUMMARY-FORM is
+If KEY is t, all folders match it. The corresponding SUMMARY-FORM is
 returned always.
 
 If KEY is a string, match-function is applied according to
@@ -1263,7 +1263,7 @@ If KEY is a string, match-function is applied according to
 SUMMARY-FORM is returned.
 
 If KEY is a list of strings, match-function is applied according to
-`mew-summary-form-list-list-type'. If a match found out of the strings,
+`mew-summary-form-list-list-type'. If a match is found among the strings,
 the corresponding SUMMARY-FORM is returned.
 
 Candidate values for `mew-summary-form-list-string-type' and
@@ -1271,8 +1271,8 @@ Candidate values for `mew-summary-form-list-string-type' and
 
 	\\='regex		Regular expression.
 	\\='recursive	Initial substring match. That is,
-			not only a folder specified but all so
-			all sub-folders are matched.
+			not only the specified folder but also
+			all its sub-folders are matched.
 	\\='string		String comparison.
 
 SUMMARY-FORM is a list. See `mew-summary-form' for more information.
@@ -1307,14 +1307,14 @@ An example is as follows:
   :type '(choice (const regex) (const recursive) (const string)))
 
 (defcustom mew-summary-form-from-me-prefix "To:"
-  "*The prefix to be prepend to an destination address
-if the message is originated by me."
+  "*The prefix to be prepended to a destination address
+if the message was sent by me."
   :group 'mew-summary
   :type 'string)
 
 (defcustom mew-summary-form-extract-rule '(nickname)
   "*A list to specify what part to extract from the From: field. Each
-element must be `name', `comment', `address', `nickname', or appropriate
+element must be `name', `comment', `address', `nickname', or an appropriate
 \"regex\".
 
 Consider the following examples:
@@ -1341,21 +1341,21 @@ Each element returns the following value:
 	\\='nickname       One element of personal information in
                         Addrbook according to `mew-addrbook-for-summary'.
                         The default value of `mew-addrbook-for-summary'
-                        is `nickname'. So, From: is converted a nickname
+                        is `nickname'. So, From: is converted to a nickname
                         by default. For more information, see
                         `mew-addrbook-switch'.
 
 	(regex)		The substring first matched
 
-If a element does not match, the next element is applied. If no
-element matches to the From: field, or this value is nil, the whole
+If an element does not match, the next element is applied. If no
+element matches the From: field, or this value is nil, the whole
 of the From: field is used."
   :group 'mew-summary
   :type '(repeat (choice regexp (const name) (const comment)
                          (const address) (const nickname))))
 
 (defcustom mew-summary-form-mark-delete nil
-  "*If non-nil, the `D' mark automatically is put onto
+  "*If non-nil, the `D' mark is automatically put on
 duplicated messages. If a character, use it as a mark
 instead of the `D' mark."
   :group 'mew-summary
@@ -1364,7 +1364,7 @@ instead of the `D' mark."
 		 (character :tag "Use another character")))
 
 (defcustom mew-summary-form-mark-spam nil
-  "*If non-nil, the `D' mark automatically is put onto
+  "*If non-nil, the `D' mark is automatically put on
 SPAM messages. A message is considered a SPAM message
 if the MD5 checksum of its body is duplicated in a scan.
 If a character, use it as a mark instead of the `D' mark."
@@ -1374,8 +1374,8 @@ If a character, use it as a mark instead of the `D' mark."
 		 (character :tag "Use another character")))
 
 (defcustom mew-summary-form-mark-review nil
-  "*If non-nil, the `*' mark automatically is put onto
-messages destined to me. If a character, use it as a mark
+  "*If non-nil, the `*' mark is automatically put on
+messages addressed to me. If a character, use it as a mark
 instead of the `*' mark."
   :group 'mew-summary
   :type '(choice (const :tag "Use mew-mark-review" t)
@@ -1383,13 +1383,13 @@ instead of the `*' mark."
 		 (character :tag "Use another character")))
 
 (defcustom mew-summary-form-size-0k nil
-  "*If non-nil, the size of message is displayed as `0k'
+  "*If non-nil, the size of a message is displayed as `0k'
 if the size is less than 1k byte."
   :group 'mew-summary
   :type 'boolean)
 
 (defcustom mew-summary-form-size-huge t
-  "*If non-nil, the size of message is displayed as `HUGE'
+  "*If non-nil, the size of a message is displayed as `HUGE'
 when the size is greater than or equal to 1000 after maximum
 quantization by `mew-summary-form-size-unit'."
   :group 'mew-summary
@@ -1407,7 +1407,7 @@ E.g.
   "*A list which specifies mewl's output.
 The first element MUST be \"Folder:\".
 The second element MUST be \"Filename:\".
-Both \"In-Reply-To:\" and \"References:\" MUST be included for thread.
+Both \"In-Reply-To:\" and \"References:\" MUST be included for threading.
 The last MUST be \"Body\"."
   :group 'mew-summary
   :type '(cons (const "Folder:")
@@ -1419,7 +1419,7 @@ The last MUST be \"Body\"."
 Functions called MEW-FOO will be defined according to this variable.")
 
 (defvar mew-summary-form-func-prefix "mew-summary-form-"
-  "The prefix for symbol used in `mew-summary-form'.")
+  "The prefix for symbols used in `mew-summary-form'.")
 
 (defvar mew-scan-decode-fields (list mew-subj: mew-from: mew-to:))
 
@@ -1431,8 +1431,8 @@ Functions called MEW-FOO will be defined according to this variable.")
 
 (defcustom mew-thread-column 28
   "A position where thread indentation is inserted
-for indentation of thread. This valuable is for backward compatibility
-only. Use `t' in `mew-summary-form instead'."
+for indentation of thread. This variable is for backward compatibility
+only. Use `t' in `mew-summary-form' instead."
   :group 'mew-summary
   :type 'integer)
 
@@ -1448,14 +1448,14 @@ than mew-file-max-size, Mew skips MIME analysis."
   :type 'integer)
 
 (defcustom mew-header-reasonable-size 10000
-  "*The max size of header to be inserted to a temporary buffer to
+  "*The max size of header to be inserted into a temporary buffer to
 obtain any fields."
   :group 'mew-message
   :type 'integer)
 
 (defcustom mew-header-max-length 400
   "*If the length of a header exceeds this value,
-it is not arranged nor MIME decoded.
+it is neither arranged nor MIME-decoded.
 See also `mew-header-max-depth'."
   :group 'mew-message
   :type 'integer)
@@ -1468,15 +1468,15 @@ See also `mew-header-max-length'."
   :type 'integer)
 
 (defcustom mew-references-max-count 3
-  "*A value for the max number of message IDs in References: when reply.
+  "*A value for the max number of message IDs in References: when replying.
 Non-integer means no limit."
   :group 'mew-reply
   :type '(choice (integer :tag "Max count")
 		 (const :tag "No limit" nil)))
 
 (defcustom mew-lisp-max-length 2000
-  "*Mew saves an internal lisp structure to a file truncating
-to this file."
+  "*Mew saves an internal lisp structure to a file, truncating it
+to this length."
   :group 'mew-env
   :type 'integer)
 
@@ -1491,7 +1491,7 @@ to this file."
   :type 'integer)
 
 (defcustom mew-highlight-body-max-size 10000
-  "A limit for highlighting a body. '0' means No-Limitation"
+  "A limit for highlighting a body. 0 means no limit"
   :group 'mew-highlight
   :type 'integer)
 
@@ -1507,14 +1507,14 @@ to this file."
 
 (defcustom mew-scan-body-length 10
   "*Body length which Mew treats.
-Increase this value if `mew-summary-form-mark-spam' put
+Increase this value if `mew-summary-form-mark-spam' puts
 the `D' mark onto different messages."
   :group 'mew-env
   :type 'integer)
 
 (defcustom mew-flowed-fold-threshold 78
   "*A threshold length of lines in a draft body.
-if `mew-use-format-flowed' is `t' and any lines are over this
+If `mew-use-format-flowed' is `t' and any lines are over this
 threshold, the format=flowed encoding is used."
   :group 'mew-draft
   :type 'integer)
@@ -1525,7 +1525,7 @@ threshold, the format=flowed encoding is used."
   :type 'integer)
 
 (defcustom mew-flowed-delsp-threshold 8
-  "*A threshold percent to decide to DelSp.
+  "*A threshold percent to decide whether to use DelSp.
 If the percent of SPC is less than this threshold, DelSp is used."
   :group 'mew-draft
   :type 'integer)
@@ -1558,13 +1558,13 @@ any query."
   :type 'boolean)
 
 (defcustom mew-ask-range nil
-  "*If *non-nil*, Mew asks range if the cache in Summary mode seems
-invalid. Otherwise, `update' is used for range in the case."
+  "*If *non-nil*, Mew asks for the range if the cache in Summary mode seems
+invalid. Otherwise, `update' is used for range in that case."
   :group 'mew-summary
   :type 'boolean)
 
 (defcustom mew-ask-cite-prefix nil
-  "*If *non-nil*, ask citation prefix when cite a message."
+  "*If *non-nil*, ask for the citation prefix when citing a message."
   :group 'mew-cite
   :type 'boolean)
 
@@ -1584,26 +1584,26 @@ invalid. Otherwise, `update' is used for range in the case."
   :type 'boolean)
 
 (defcustom mew-ask-flush-queue nil
-  "*If *non-nil*, ask whether or not you really want to flush queue."
+  "*If *non-nil*, ask whether or not you really want to flush the queue."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-ask-flush-case nil
-  "*If *non-nil*, ask case when flushing queue."
+  "*If *non-nil*, ask for the case when flushing the queue."
   :group 'mew-summary
   :type 'boolean)
 
 (defcustom mew-ask-charset nil
-  "*Mew asks a user whether or not the charset chosen on composing
+  "*Mew asks a user whether or not the charset chosen when composing
 is appropriate.
-	nil:               not ask
-	A list of charset: ask if the charset is not a member of the list
+	nil:               do not ask
+	A list of charsets: ask if the charset is not a member of the list
 	t:                 ask if `mew-charset-m17n' is used."
   :group 'mew-draft
   :type '(choice (const nil) (const t) (repeat string)))
 
 (defcustom mew-ask-folder-after-join nil
-  "*If *non-nil*, Mew asks to move to the folder where the join
+  "*If *non-nil*, Mew asks to move to the folder where the joined
 message is stored."
   :group 'mew-summary
   :type 'boolean)
@@ -1699,7 +1699,7 @@ Otherwise, the browser in `mew-prog-text/html-ext' is used."
   "*A list of (KEY VALUE) to define whether or not HTML should be parsed
 for each folder.
 
-If KEY is t, all folders matches it. The corresponding boolean is
+If KEY is t, all folders match it. The corresponding boolean is
 returned always.
 
 If KEY is a string, match-function is applied according to
@@ -1707,7 +1707,7 @@ If KEY is a string, match-function is applied according to
 boolean is returned.
 
 If KEY is a list of strings, match-function is applied according
-to `mew-use-text/html-list-type'. If a match found out of the
+to `mew-use-text/html-list-type'. If a match is found among the
 strings, the corresponding boolean is returned.
 
 Candidate values for `mew-use-text/html-string-type' and
@@ -1715,8 +1715,8 @@ Candidate values for `mew-use-text/html-string-type' and
 
 	\\='regex		Regular expression.
 	\\='recursive	Initial substring match. That is,
-			not only a folder specified but all so
-			all sub-folders are matched.
+			not only the specified folder but also
+			all its sub-folders are matched.
 	\\='string		String comparison.
 "
   :group 'mew-summary
@@ -1747,19 +1747,19 @@ Candidate values for `mew-use-text/html-string-type' and
   :type 'boolean)
 
 (defcustom mew-use-symbolic-link-for-forwarding nil
-  "*If nil, messages to be forwarded is copied to +draft when
+  "*If nil, messages to be forwarded are copied to +draft when
 `\\<mew-summary-mode-map>\\[mew-summary-forward]' and `\\[mew-summary-multi-forward]' are used. Otherwise, symbolic links are
 created (if the feature is provided)."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-use-cached-passwd nil
-  "*if non-nil, passwords are cached."
+  "*If non-nil, passwords are cached."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-use-master-passwd nil
-  "*if non-nil, a master password is used."
+  "*If non-nil, a master password is used."
   :group 'mew-privacy
   :type 'boolean)
 
@@ -1774,7 +1774,7 @@ created (if the feature is provided)."
   "*If non-nil, the 8bit-clean charset mechanism is used for 8bit
 charsets, such as ISO-8859-1, in Draft mode. If nil, an appropriate
 MIME encoding such as quoted-printable is applied. This also enables
-to attach 8bit messages as it is. If nil, 8bit messages are converted
+attaching 8bit messages as they are. If nil, 8bit messages are converted
 into the 7bit form."
   :group 'mew-draft
   :type 'boolean)
@@ -1818,7 +1818,7 @@ your POP server becomes non-zero. To use this feature,
 (defcustom mew-use-sender nil
   "*If From: contains multiple addresses, Mew adds Sender: anyway.
 If From: contains one address and SMTP MAIL FROM
-\(`mew-smtp-mail-from') is different from it, this variable effects.
+\(`mew-smtp-mail-from') is different from it, this variable takes effect.
 If non-nil, Mew adds Sender: and specifies SMTP MAIL FROM to its value.
 Otherwise, Mew does not add Sender:."
   :group 'mew-draft
@@ -1836,8 +1836,8 @@ according to `mew-mime-multipart-alternative-list'."
   :type 'boolean)
 
 (defcustom mew-disable-alternative-regex-list nil
-  "*A list of regular expression to match the value of X-Mailer:.
-If one of them matches, Multiprat/Alternative is treated as
+  "*A list of regular expressions to match the value of X-Mailer:.
+If one of them matches, Multipart/Alternative is treated as
 Multipart/Mixed.
 
 An example:
@@ -1852,7 +1852,7 @@ multipart is displayed with its header."
   :type 'boolean)
 
 (defcustom mew-use-nfs-hack nil
-  "*If non-nil, Mew takes some workarounds for NFS."
+  "*If non-nil, Mew uses some workarounds for NFS."
   :group 'mew-env
   :type 'boolean)
 
@@ -1862,7 +1862,7 @@ multipart is displayed with its header."
   :type 'boolean)
 
 (defcustom mew-use-net-status t
-  "*If non-nil, Mew displays network status to the mode line."
+  "*If non-nil, Mew displays network status in the mode line."
   :group 'mew-net
   :type 'boolean)
 
@@ -1871,29 +1871,29 @@ multipart is displayed with its header."
 folders. Since it is a built-in function, it makes marking for refile
 much faster especially when the alist is long. But the fast method
 is not case-sensitive. So, you should set this variable to `t' only when
-you does not use capital letters for your folders. If nil, the old
+you do not use capital letters for your folders. If nil, the old
 slow method, which is case-sensitive, is used."
   :group 'mew-refile
   :type 'boolean)
 
 (defcustom mew-use-node-folder t
   "*If non-nil, candidate folders chosen by `mew-refile-guess-by-folder'
-includes node folders as well as leaf folders. Otherwise, candidates
+include node folders as well as leaf folders. Otherwise, candidates
 are selected out of leaf folders only."
   :group 'mew-refile
   :type 'boolean)
 
 (defcustom mew-use-case-completion t
   "*If non-nil, `mew-case' is automatically completed when you
-input a folder.  For example, consider that you input a folder in a
-local folder after typing `\\<mew-summary-mode-map>\\[mew-summary-goto-folder]'.
+input a folder.  For example, suppose that you input a local
+folder after typing `\\<mew-summary-mode-map>\\[mew-summary-goto-folder]'.
 Typing `%' automatically inserts `mew-case' before `%'."
   :group 'mew-summary
   :type 'boolean)
 
 (defcustom mew-use-spc-padding t
-  "*If non-nil, SPCs are padded from the end of lines of Summary mode
-to the right side."
+  "*If non-nil, lines of Summary mode are padded with SPCs
+to the right edge."
   :group 'mew-summary
   :type 'boolean)
 
@@ -1903,15 +1903,15 @@ to the right side."
   :type 'boolean)
 
 (defcustom mew-use-old-pgp nil
-  "*If non-nil, the old fashioned PGP message are used when signing/encrypting.
+  "*If non-nil, old-fashioned PGP messages are used when signing/encrypting.
 Otherwise PGP/MIME is used."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-use-full-alias nil
-  "*If non-nil, the entire addresses of learned address are used
-as a key of address completion. Otherwise, the user parts of the
-learned address are used."
+  "*If non-nil, the entire learned addresses are used
+as keys of address completion. Otherwise, the user parts of the
+learned addresses are used."
   :group 'mew-summary
   :type 'boolean)
 
@@ -1929,7 +1929,7 @@ the unread mark is deleted."
   :type 'boolean)
 
 (defcustom mew-use-smtp-auth t
-  "*If nil, SMTP AUTH is ignored even an SMTP server
+  "*If nil, SMTP AUTH is ignored even if an SMTP server
 returns the AUTH capability."
   :group 'mew-smtp
   :type 'boolean)
@@ -1949,9 +1949,9 @@ in `mew-config-alist' as (auth-cleartext-allowed t)."
   :type 'boolean)
 
 (defcustom mew-smtp-auth-plain-authorize-id nil
-  "*If nil, SMTP AUTH PLAIN is created as follow:
+  "*If nil, SMTP AUTH PLAIN is created as follows:
 	NUL authenticate-id NUL password
-If non-nil, it is created as follow:
+If non-nil, it is created as follows:
 	authorize-id NUL authenticate-id NUL password
 For more information, see RFC 2595."
   :group 'mew-smtp
@@ -2021,7 +2021,7 @@ If you cite a message, the citation style of format=flowed is used. "
 (defcustom mew-summary-show-direction 'next
   "*Direction for SPC at end of message.
 `up' `down' `next'(current direction) `stop'.
-Other values are considered as `stop'.
+Other values are treated as `stop'.
 See also `mew-summary-mark-direction'."
   :group 'mew-summary
   :type '(choice (const next) (const up) (const down) (const stop)))
@@ -2029,13 +2029,13 @@ See also `mew-summary-mark-direction'."
 (defcustom mew-summary-mark-direction 'next
   "*Direction after marking a message
 `up' `down' `next'(current direction) `stop'.
-Other values are considered as `stop'.
+Other values are treated as `stop'.
 See also `mew-summary-show-direction'."
   :group 'mew-summary
   :type '(choice (const next) (const up) (const down) (const stop)))
 
 (defcustom mew-summary-show-pause nil
-  "*Pause on going to next message if *non-nil*.
+  "*Pause on going to the next message if *non-nil*.
 See also `mew-summary-show-direction' and `mew-summary-mark-direction'."
   :group 'mew-summary
   :type 'boolean)
@@ -2045,9 +2045,9 @@ See also `mew-summary-show-direction' and `mew-summary-mark-direction'."
 marked with `mew-mark-duplicated' when `mew-summary-mark-duplicated'
 is executed.
 
-Possible value is `first', `last', or nil.
+Possible values are `first', `last', or nil.
 nil means to mark all duplicated messages.
-Other values are considered as `first'."
+Other values are treated as `first'."
   :group 'mew-summary
   :type '(choice (const first) (const last) (const nil)))
 
@@ -2064,7 +2064,7 @@ displayed."
 
 (defcustom mew-summary-goto-line-then-display t
   "*If non-nil `mew-summary-goto-line' displays the message
-where the cursor jumped."
+where the cursor jumped to."
   :group 'mew-summary
   :type 'boolean)
 
@@ -2082,7 +2082,7 @@ where the cursor jumped to the bottom."
 
 (defcustom mew-summary-region-include-cursor-line nil
   "*This value decides whether or not the cursor line is included
-to a region."
+in a region."
   :group 'mew-summary
   :type '(choice (const :tag "Include if the cursor is not on the beginning of the line" nil)
 		 (const :tag "Include if the cursor is on the end of the line" end)
@@ -2102,12 +2102,13 @@ to a region."
 ;;;
 
 (defcustom mew-end-of-message-string "[End of message]"
-  "*A value inserted on the end of message buffer if *non-nil*."
+  "*A value inserted at the end of a message buffer if *non-nil*."
   :group 'mew-message
   :type '(choice string (const nil)))
 
 (defcustom mew-end-of-part-string "[Message is continued]"
-  "*A value inserted on the end of message buffer if *non-nil*."
+  "*A value inserted at the end of a message buffer if *non-nil*
+and the message is continued."
   :group 'mew-message
   :type '(choice string (const nil)))
 
@@ -2152,22 +2153,22 @@ over `mew-header-veil-count' are covered with invisible veils."
 
 (defcustom mew-draft-mode-auto-save t
   "*If t, a draft is repeatedly saved to `buffer-auto-save-file-name'
-by `do-auto-save'. If automatic saving is enabled and Emacs is crashed,
+by `do-auto-save'. If automatic saving is enabled and Emacs crashes,
 the `.save-' file remains. If this value is nil, automatic saving does
-not work resulting that no garbage file remains."
+not work so that no garbage file remains."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-header-alist nil
-  "*List of (key value) for header field to be inserted on draft.
+  "*List of (key value) for header field to be inserted into a draft.
 \\='((\"X-fingerprint:\" \"6B 63 38 88 67 5E 96 8E  CE A4 62 73 3F 11 64 94\")
   (\"X-URL:\" \"http://www.example.org/\"))"
   :group 'mew-draft
   :type '(list (list string string)))
 
 (defcustom mew-require-final-newline t
-  "*If non-nil, Mew adds a new line to the draft if ended without a new
-line."
+  "*If non-nil, Mew adds a new line to the draft if it does not end with
+a new line."
   :group 'mew-draft
   :type 'boolean)
 
@@ -2187,31 +2188,31 @@ line."
 ;;;
 
 (defcustom mew-reply-to nil
-  "*A value inserted into Reply-To: field in Draft mode if *non-nil*.
+  "*A value inserted into the Reply-To: field in Draft mode if *non-nil*.
 See also `mew-config-alist'."
   :group 'mew-draft
   :type '(choice string (const nil)))
 
 (defcustom mew-fcc "+backup"
-  "*A value inserted into Fcc: field in Draft mode if *non-nil*.
+  "*A value inserted into the Fcc: field in Draft mode if *non-nil*.
 See also `mew-config-alist'."
   :group 'mew-draft
   :type '(choice string (const nil)))
 
 (defcustom mew-cc nil
-  "*A value inserted into Cc: field in Draft mode if *non-nil*.
+  "*A value inserted into the Cc: field in Draft mode if *non-nil*.
 See also `mew-config-alist'."
   :group 'mew-draft
   :type '(choice string (const nil)))
 
 (defcustom mew-bcc nil
-  "*A value inserted into Bcc: field in Draft mode if *non-nil*.
+  "*A value inserted into the Bcc: field in Draft mode if *non-nil*.
 See also `mew-config-alist'."
   :group 'mew-draft
   :type '(choice string (const nil)))
 
 (defcustom mew-dcc nil
-  "*A value inserted into Dcc: field in Draft mode if *non-nil*.
+  "*A value inserted into the Dcc: field in Draft mode if *non-nil*.
 If the value is `me', your address is automatically inserted
 according to the case.
 See also `mew-config-alist'."
@@ -2219,14 +2220,14 @@ See also `mew-config-alist'."
   :type '(choice string (const nil)))
 
 (defcustom mew-from nil
-  "*A value inserted into From: field in Draft mode if *non-nil*.
+  "*A value inserted into the From: field in Draft mode if *non-nil*.
 For backward-compatibility. See also `mew-name', `mew-user', and
 `mew-mail-domain'."
   :group 'mew-draft
   :type '(choice string (const nil)))
 
 (defcustom mew-organization nil
-  "*A value inserted into Organization: field in Draft mode if *non-nil*.
+  "*A value inserted into the Organization: field in Draft mode if *non-nil*.
 See also `mew-config-alist'."
   :group 'mew-draft
   :type '(choice string (const nil)))
@@ -2248,7 +2249,7 @@ super-cite, (setq mew-cite-hook \\='sc-cite-original)."
   :type 'hook)
 
 (defcustom mew-cite-strings-function 'mew-cite-strings
-  "*Function called from mew-cite-original which to create cite labels
+  "*Function called from mew-cite-original to create citation labels
 according to `mew-cite-format' and `mew-cite-fields'."
   :group 'mew-cite
   :type '(choice function (const nil)))
@@ -2266,13 +2267,13 @@ according to `mew-cite-format' and `mew-cite-fields'."
 
 (defcustom mew-cite-prefix-confirmp nil
   "*If *non-nil*, citation prefix (such as `kazu> ') is
-confirmed to be used."
+confirmed before use."
   :group 'mew-cite
   :type 'boolean)
 
 (defcustom mew-cite-fields (list mew-from: mew-subj: mew-date:)
-  "*The fields that you want to extract as citation label.
-If you change this valuable, you must change mew-cite-format.
+  "*The fields that you want to extract as the citation label.
+If you change this variable, you must change mew-cite-format.
 The value of the first field becomes the first argument for mew-cite-format.
 \(e.g. The default first argument is a value of From: field.)
 The value of the second field becomes the second argument for mew-cite-format.
@@ -2296,7 +2297,7 @@ If `truncate', cut over fill-column and insert `mew-draft-cite-ellipses'."
                  (symbol :tag "Asis" nil)))
 
 (defcustom mew-draft-cite-ellipses " .."
-  "String that is inserted a truncated line when
+  "String that is inserted at the end of a truncated line when
 `mew-draft-cite-fill-mode' is `truncate'."
   :group 'mew-cite
   :type 'string)
@@ -2308,14 +2309,14 @@ instead of `fill-column'."
   :type '(choice integer (const nil)))
 
 (defcustom mew-summary-reply-position 'body
-  "If `body', the cursor locates in the beginning of the body.
+  "If `body', the cursor is located at the beginning of the body.
 Otherwise, the cursor is after To:."
   :group 'mew-cite
   :type 'symbol)
 
 (defcustom mew-summary-reply-with-citation-position 'end
-  "If `body', the cursor locates in the beginning of the body.
-If `end', the cursor locates after the citation.
+  "If `body', the cursor is located at the beginning of the body.
+If `end', the cursor is located after the citation.
 Otherwise, the cursor is after To:."
   :group 'mew-cite
   :type 'symbol)
@@ -2331,12 +2332,12 @@ Otherwise, the cursor is after To:."
   :type 'boolean)
 
 (defcustom mew-visit-queue-after-sending nil
-  "*If *non-nil*, visit to +queue after `\\<mew-draft-mode-map>\\[mew-draft-make-message]' in Draft mode."
+  "*If *non-nil*, visit +queue after `\\<mew-draft-mode-map>\\[mew-draft-make-message]' in Draft mode."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-visit-inbox-after-setting-case nil
-  "*If *non-nil*, visit to an appropriate inbox after setting a case with `\\<mew-summary-mode-map>\\[mew-summary-set-case]'."
+  "*If *non-nil*, visit an appropriate inbox after setting a case with `\\<mew-summary-mode-map>\\[mew-summary-set-case]'."
   :group 'mew-summary
   :type 'boolean)
 
@@ -2347,7 +2348,7 @@ Otherwise, the cursor is after To:."
 
 (defcustom mew-charset-input-method-alist nil
   "*Alist of charset and input-method. When a message is cited
-into Draft mode the charset of the message is found in this
+into Draft mode and the charset of the message is found in this
 variable, the corresponding input-method is automatically
 selected. An example configuration is as follows:
 
@@ -2365,7 +2366,7 @@ selected. An example configuration is as follows:
 	charset mew-charset-input-method-alist 0))))
 
 (defcustom mew-charset-m17n "utf-8"
-  "*A charset to be used if multiple character set are found and
+  "*A charset to be used if multiple character sets are found and
 an appropriate charset cannot be chosen. Possible candidates are
 \"utf-8\" and \"iso-2022-jp-2\"."
   :group 'mew-draft
@@ -2373,8 +2374,8 @@ an appropriate charset cannot be chosen. Possible candidates are
 
 (defcustom mew-charset-latin "iso-8859-15"
   "*This variable is used for selection of charset when composing.
-If characters of both Latin 1 and Lain 9 exist in a draft, Mew takes
-the following step to decide a charset.
+If characters of both Latin 1 and Latin 9 exist in a draft, Mew takes
+the following steps to decide a charset.
 
 1. If `unify-8859-on-decoding-mode' is used:
 	1.1. Use \"iso-8859-1\" if no loss.
@@ -2385,7 +2386,7 @@ the following step to decide a charset.
              loss, `mew-charset-latin' is used.
 	2.2. Use \"iso-8859-1\" if no loss.
 	2.3. Use \"iso-8859-15\" if no loss.
-	2.3. Otherwise, use \"utf-8\".
+	2.4. Otherwise, use \"utf-8\".
 "
   :group 'mew-draft
   :type '(choice (const "iso-8859-1") (const "iso-8859-15")))
@@ -2402,15 +2403,16 @@ signature files, use `c-sig.el'."
   :type 'file)
 
 (defcustom mew-signature-insert-last nil
-  "*If *non-nil*, the signature file is inserted in the last of body.
-Otherwise, it is inserted at the current point. If you created multipart
-and mew-signature-as-lastpart is *non-nil*, this variable is ignored."
+  "*If *non-nil*, the signature file is inserted at the end of the body.
+Otherwise, it is inserted at the current point. If you create a
+multipart message and mew-signature-as-lastpart is *non-nil*, this
+variable is ignored."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-signature-as-lastpart nil
   "*If *non-nil*, the signature file is appended as the final part
-when you create multipart."
+when you create a multipart message."
   :group 'mew-draft
   :type 'boolean)
 
@@ -2451,7 +2453,7 @@ as the final part."
   :type 'boolean)
 
 (defcustom mew-attach-move-next-after-copy nil
-  "If non-nil, the cursor moves the next position after copying/linking
+  "If non-nil, the cursor moves to the next position after copying/linking
 in Attachments."
   :group 'mew-draft
   :type 'boolean)
@@ -2471,25 +2473,25 @@ in Attachments."
   :type '(repeat string))
 
 (defcustom mew-complete-case-ignore-case nil
-  "*Non-nil means Mew does not consider case is significant in case
+  "*Non-nil means Mew does not consider case significant in case
 completion."
   :group 'mew-complete
   :type 'boolean)
 
 (defcustom mew-complete-folder-ignore-case nil
-  "*Non-nil means Mew does not consider case is significant in folder
+  "*Non-nil means Mew does not consider case significant in folder
 completion."
   :group 'mew-complete
   :type 'boolean)
 
 (defcustom mew-complete-address-ignore-case t
-  "*Non-nil means Mew does not consider case is significant in address
+  "*Non-nil means Mew does not consider case significant in address
 completion."
   :group 'mew-complete
   :type 'boolean)
 
 (defcustom mew-circular-complete-domain-ignore-case t
-  "*Non-nil means Mew does not consider case is significant in
+  "*Non-nil means Mew does not consider case significant in
 circular domain completion."
   :group 'mew-complete
   :type 'boolean)
@@ -2545,7 +2547,7 @@ circular domain completion."
 	    "Lines:" "Status:" "Posted:" "Forwarded:" "Replied:" "X-UIDL:"
 	    "DomainKey-Signature:" "DKIM-Signature:"
 	    "Authentication-Results:" "List-.*:" "Errors-To:" "Sender:"))
-  "*A field list to be deleted when edit again."
+  "*A field list to be deleted when editing again."
   :group 'mew-draft
   :type '(choice (const nil)
 		 (repeat :tag "Field list" (string :tag "Field"))))
@@ -2557,7 +2559,7 @@ circular domain completion."
 	mew-bcc: mew-dcc: mew-fcc:
 	"Lines:" "Status:" "Posted:" "Forwarded:" "Replied:" "X-UIDL:"
 	"DomainKey-Signature:" "DKIM-Signature:")
-  "*A field list to be deleted when send with different To: and Cc:."
+  "*A field list to be deleted when sending with different To: and Cc:."
   :group 'mew-draft
   :type '(choice (const nil)
 		 (repeat :tag "Field list" (string :tag "Field"))))
@@ -2603,7 +2605,7 @@ circular domain completion."
 
 (defcustom mew-summary-trace-directory t
   "*If non-nil, change to the folder directory when
-mew-summary-goto-folder."
+`mew-summary-goto-folder' is executed."
   :group 'mew-summary
   :type 'boolean)
 
@@ -2615,7 +2617,7 @@ See also `mew-copy-dir'."
 
 (defcustom mew-summary-preserve-dir nil
   "*If non-nil, the previous directory is used as the default
-directory for save, etc. See also `mew-draft-preserve-dir'."
+directory for saving, etc. See also `mew-draft-preserve-dir'."
   :group 'mew-summary
   :type 'boolean)
 
@@ -2627,13 +2629,14 @@ See also `mew-save-dir'."
 
 (defcustom mew-draft-preserve-dir nil
   "*If non-nil, the previous directory is used as the default
-directory for copy, etc. See also `mew-summary-preserve-dir'."
+directory for copying, etc. See also `mew-summary-preserve-dir'."
   :group 'mew-draft
   :type 'boolean)
 
 (defcustom mew-file-append-p nil
   "*If *non-nil*, a message or a part is appended to the existing file
-on `\\<mew-summary-mode-map>\\[mew-summary-save]'. Otherwise overwrote."
+on `\\<mew-summary-mode-map>\\[mew-summary-save]'. Otherwise, the file
+is overwritten."
   :group 'mew-summary
   :type 'boolean)
 
@@ -2644,9 +2647,10 @@ on `\\<mew-summary-mode-map>\\[mew-summary-save]'. Otherwise overwrote."
 
 (defcustom mew-regex-folder-candidate "^[^.#0-9]\\|^[0-9].*[^0-9]"
   "*Regular expression used in `mew-dir-list-with-link-count'
-and `mew-dir-list-without-link-count' to list up folder
-candidates. The default value \"^[^.#0-9]\\\\|^[0-9].*[^0-9]\" lists up
-folders whose name is alphabet only."
+and `mew-dir-list-without-link-count' to list folder
+candidates. The default value \"^[^.#0-9]\\\\|^[0-9].*[^0-9]\" lists
+folders whose names do not start with \".\" or \"#\" and are not
+all digits."
   :group 'mew-env
   :type 'regexp)
 
@@ -2659,7 +2663,7 @@ folders whose name is alphabet only."
   '(list (list string (list string string))))
 
 (defcustom mew-refile-guess-alist nil
-  "*If non-nil, mew guesses destination folder by using this hint.
+  "*If non-nil, Mew guesses the destination folder by using this hint.
 The format is like this:
 
     (setq mew-refile-guess-alist
@@ -2678,13 +2682,13 @@ The format is like this:
 
 
 (defcustom mew-refile-ctrl-multi t
-  "*If *non-nil*, guess functions guess multi folders."
+  "*If *non-nil*, guess functions guess multiple folders."
   :group 'mew-refile
   :type 'boolean)
 
 (defcustom mew-refile-guess-key-list
   (append mew-resent-dest:-list mew-destination:-list)
-  "*A list of field key used by mew-refile-guess-by-folder."
+  "*A list of field keys used by mew-refile-guess-by-folder."
   :group 'mew-refile
   :type '(repeat string))
 
@@ -2716,12 +2720,13 @@ confirmation before refiling."
   :type 'boolean)
 
 (defcustom mew-refile-guess-strip-domainpart t
-  "*If *non-nil*, `mew-refile-guess-by-default' strips domainpart of from"
+  "*If *non-nil*, `mew-refile-guess-by-default' strips the
+domain part of From:."
   :group 'mew-refile
   :type 'boolean)
 
 (defcustom mew-refile-guess-from-me-is-special nil
-  "*If *non-nil*, `mew-refile-guess-by-from-*' think the messages from
+  "*If *non-nil*, `mew-refile-guess-by-from-*' treat messages from
 yourself as special. They use To: or Cc: instead of From:"
   :group 'mew-refile
   :type 'boolean)
@@ -2733,13 +2738,13 @@ yourself as special. They use To: or Cc: instead of From:"
 
 (defcustom mew-case-guess-alist nil
   "*If *non-nil*, this value is used to guess cases when
-prepared or composed.
+a draft is prepared or composed.
 The syntax is exactly the same as `mew-refile-guess-alist'."
   :group 'mew-draft
   :type mew-custom-type-of-guess-alist)
 
 (defcustom mew-case-guess-when-replied-alist nil
-  "*If *non-nil*, this value is used to guess cases when replied.
+  "*If *non-nil*, this value is used to guess cases when replying.
 The syntax is exactly the same as `mew-refile-guess-alist'."
   :group 'mew-draft
   :type mew-custom-type-of-guess-alist)
@@ -2788,16 +2793,16 @@ the draft is sent.  A From: changed by hand wins over
 
 (defcustom mew-temp-file-initial
   (expand-file-name (user-login-name) temporary-file-directory)
-  "*Hint to make a secure directory on the local file system. On
-setup phase Mew make a secure directory from this variable and set
-mew-temp-file a file name prefix contained the directory name. The
-directory must be unreadable from others, otherwise it might become a
-big security hole. And this directory must not be gained access
-through network to prevent tire-tapping. Mew never uses
-`call-process-region' rather does use `call-process' creating a
-temporary file with mew-temp-file by itself. If `call-process-region'
-is used, Emacs creates a temporary file (probably in /tmp). So bad
-guys can wiretap the temporary file."
+  "*Hint to make a secure directory on the local file system. In
+the setup phase, Mew makes a secure directory from this variable and
+sets mew-temp-file to a file name prefix containing the directory
+name. The directory must be unreadable by others, otherwise it might
+become a big security hole. And this directory must not be accessible
+through the network to prevent wiretapping. Mew never uses
+`call-process-region'; instead, it uses `call-process' after creating
+a temporary file with mew-temp-file by itself. If
+`call-process-region' is used, Emacs creates a temporary file
+\(probably in /tmp). So bad guys can wiretap the temporary file."
   :group 'mew-privacy
   :type 'directory)
 
@@ -2813,16 +2818,16 @@ guys can wiretap the temporary file."
 
 (defcustom mew-auto-get t
   "If *non-nil*, Mew gets messages from your mailbox automatically.
-`\\[universal-argument] \\[mew]' equals to `\\[mew]' with `mew-auto-get'
-reversed."
+`\\[universal-argument] \\[mew]' is equivalent to `\\[mew]' with
+`mew-auto-get' reversed."
   :group 'mew-summary
   :type 'boolean)
 
 (defcustom mew-auto-flush-queue t
   "If *non-nil* and if there are queued messages in +queue,
 they are flushed after getting
-message (i.e. `\\<mew-summary-mode-map>\\[mew-summary-retrieve]'). This
-idea saves money in dial up environment."
+messages (i.e. `\\<mew-summary-mode-map>\\[mew-summary-retrieve]'). This
+idea saves money in a dial-up environment."
   :group 'mew-draft
   :type 'boolean)
 
@@ -2832,7 +2837,8 @@ idea saves money in dial up environment."
 ;;;
 
 (defcustom mew-pick-pattern-list nil
-  "*A list of pick pattern which can be circular completed with `\\<mew-input-map>\\[mew-circular-complete-switch]'
+  "*A list of pick patterns which can be completed circularly
+with `\\<mew-input-map>\\[mew-circular-complete-switch]'.
 The first member is displayed as a default value."
   :group 'mew-summary
   :type '(choice (const nil) (repeat string)))
@@ -2840,19 +2846,19 @@ The first member is displayed as a default value."
 (defcustom mew-pick-field-list
   '("head=" "to=" "cc=" "subject=" "dcc=" "fcc=" "bcc=" "date="
     "reply-to=" "followup-to=" "from=" "newsgroups=")
-  "*A list of key for pick pattern."
+  "*A list of keys for pick patterns."
   :group 'mew-summary
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-sort-default-key "date"
   "*Default sort key when inputting a sort key.
-Its format is key:mode where more is found in `mew-sort-mode'."
+Its format is key:mode where mode is found in `mew-sort-mode'."
   :group 'mew-summary
   :type 'string)
 
 (defcustom mew-sort-default-key-alist nil
   "*List of (folder sort-key) to decide a default sort-key
-of a specific folder. An example is follows:
+of a specific folder. An example is as follows:
 \(setq mew-sort-default-key-alist
       \\='((\"+tmp/beginners\" \"x-sequence\")
         (\"+tmp/elisp\" \"x-mail-count\")))"
@@ -2867,7 +2873,7 @@ of a specific folder. An example is follows:
 Each element is (FIELD-NAME) or (FIELD-NAME . MODE).
 MODE is one of \"date\" (by chronological order) or
                \"num\"  (by numerical order) or
-               \"postnum\" (by numerical order of postfix numeric) or
+               \"postnum\" (by numerical order of a numeric suffix) or
                \"text\" (by alphabetical order) or
                \"ml\"   (by alphabetical order with ml prefix removed) or
                \"mlnum\" (by numerical order of ml number).
@@ -2929,7 +2935,7 @@ MODE is one of \"date\" (by chronological order) or
   :type 'boolean)
 
 (defcustom mew-use-cursor-mark nil
-  "*If *non-nil*, show `mew-cursor-mark' in the beginning of the
+  "*If *non-nil*, show `mew-cursor-mark' at the beginning of the
 cursor line. This is convenient if `mew-use-highlight-cursor-line' is
 not available."
   :group 'mew-highlight
@@ -2958,7 +2964,7 @@ in Summary/Virtual mode."
   :type 'boolean)
 
 (defcustom mew-use-highlight-bimi mew-icon-p
-  "*If non-nil, display BIMI logo in Message mode."
+  "*If non-nil, display the BIMI logo in Message mode."
   :group 'mew-highlight
   :type 'boolean)
 
@@ -2977,7 +2983,7 @@ none."
   :type '(repeat string))
 
 (defcustom mew-bimi-logo-size 24
-  "*Number of BIMI logo size."
+  "*Size of the BIMI logo."
   :group 'mew-highlight
   :type 'integer)
 
@@ -2986,7 +2992,7 @@ none."
 ;;;
 
 (defcustom mew-cursor-mark ">"
-  "*The mark in the beginning of the cursor line if
+  "*The mark at the beginning of the cursor line if
 `mew-use-cursor-mark' is *non-nil*."
   :group 'mew-highlight
   :type '(choice string (const nil)))
@@ -2997,7 +3003,7 @@ none."
   :type 'face)
 
 (defcustom mew-highlight-mouse-line-face 'highlight
-  "*Mouse face to highlight URL in Message/Draft mode"
+  "*Mouse face to highlight the line under the mouse in Summary/Virtual mode"
   :group 'mew-highlight
   :type 'face)
 
@@ -3010,12 +3016,12 @@ none."
    "\\)"
    "[^ \t\n>)\"]*"
    "[^] \t\n>,:)\"]")
-  "*Regular expression to find URL."
+  "*Regular expression to find URLs."
   :group 'mew-highlight
   :type 'regexp)
 
 (defcustom mew-highlight-url-mouse-face 'highlight
-  "*Mouse face to highlight URL in Message/Draft mode"
+  "*Mouse face to highlight URLs in Message/Draft mode"
   :group 'mew-highlight
   :type 'face)
 
@@ -3025,8 +3031,8 @@ none."
 ;;;
 
 (defcustom mew-use-auto-alias t
-  "*If non-nil, addresses on the To: and Cc: field in Draft mode
-will be automatically leaned as alias."
+  "*If non-nil, addresses in the To: and Cc: fields in Draft mode
+will be automatically learned as aliases."
   :group 'mew-addrbook
   :type 'boolean)
 
@@ -3036,16 +3042,16 @@ will be automatically leaned as alias."
   :type 'regexp)
 
 (defcustom mew-addrbook-append-domain-p t
-  "If non-nil, addresses, which do not have domain part in a header,
-will be appended (mew-mail-domain) when composing."
+  "If non-nil, addresses that do not have a domain part in a header
+will have (mew-mail-domain) appended when composing."
   :group 'mew-addrbook
   :type 'boolean)
 
 (defcustom mew-addrbook-override-by-newone t
   "If non-nil, the `user' entry in `mew-alias-auto-alist'
-is override by a new entry of (user different-address).
+is overridden by a new entry of (user different-address).
 This means that addresses in To: and Cc: in Draft mode are
-always learned with an exception `user' is defined in Addrbook.
+always learned unless `user' is defined in Addrbook.
 If nil,  the old `user' entry remains."
   :group 'mew-addrbook
   :type 'boolean)
@@ -3076,13 +3082,14 @@ See `mew-addrbook-switch' and `mew-summary-form-extract-rule'."
 
 (defcustom mew-addrbook-strip-domainpart t
   "*If *non-nil*, a shortname is created by stripping its domain part
-when `\\<mew-summary-mode-map>\\[mew-summary-addrbook-add]' in Summary mode."
+when `\\<mew-summary-mode-map>\\[mew-summary-addrbook-add]' is executed in
+Summary mode."
   :group 'mew-addrbook
   :type 'boolean)
 
 (defcustom mew-addrbook-alias-not-learn-list nil
-  "*A list of a part of address. If an address matches to one out of the
-list. the address is not registered to Addrbook."
+  "*A list of address parts. If an address matches one in the list,
+the address is not registered in Addrbook."
   :group 'mew-addrbook
   :type '(choice (const nil) (repeat string)))
 
@@ -3092,7 +3099,7 @@ list. the address is not registered to Addrbook."
 ;;;
 
 (defcustom mew-cache-size 10
-  "*Number of buffer for message cache."
+  "*Number of buffers for the message cache."
   :group 'mew-cache
   :type 'integer)
 
@@ -3117,7 +3124,7 @@ You should choose `pgp' or `smime'."
   "*A type of privacy protection for all drafts.
 Currently, `pgp-signature', `pgp-encryption', `pgp-signature-encryption',
 `pgp-encryption-signature', and nil are available. Since signature
-does not require receiver\\='s public key, signature service may be
+does not require the receiver\\='s public key, signature service may be
 appropriate for this value."
   :group 'mew-privacy
   :type '(choice (const pgp-signature)
@@ -3131,13 +3138,13 @@ appropriate for this value."
                  (other :tag "nil" nil)))
 
 (defcustom mew-protect-privacy-encrypted nil
-  "*If non-nil, a draft replying a encrypted message is to be protected
+  "*If non-nil, a draft replying to an encrypted message is to be protected
 according to `mew-protect-privacy-encrypted-type'."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-protect-privacy-encrypted-type 'pgp-encryption
-  "*A type of privacy protection for drafts replying encrypted
+  "*A type of privacy protection for drafts replying to encrypted
 messages. Currently, `pgp-signature', `pgp-encryption',
 `pgp-signature-encryption', `pgp-encryption-signature',
 and nil are available."
@@ -3154,12 +3161,12 @@ and nil are available."
 
 (defcustom mew-protect-privacy-with-old-pgp-signature nil
   "*If non-nil and `mew-use-old-pgp' is non-nil,
-the old fashioned PGP message are used when composing."
+old-fashioned PGP messages are used when composing."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-passwd-timer-unit 10
-  "*Minutes of timer unit to cancel the cached passwords."
+  "*Timer unit, in minutes, to cancel the cached passwords."
   :group 'mew-privacy
   :type 'integer)
 
@@ -3169,24 +3176,24 @@ the old fashioned PGP message are used when composing."
   :type 'integer)
 
 (defcustom mew-passwd-reset-timer t
-  "*If non-nil, put the lifetime of a cached password longer when
+  "*If non-nil, extend the lifetime of a cached password when
 the password is used."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-encrypt-to-myself t
-  "*if non-nil, any message/part to be encrypted is encrypted with
-your public key as well as receivers\\=' one."
+  "*If non-nil, any message/part to be encrypted is encrypted with
+your public key as well as the receivers\\=' keys."
   :group 'mew-privacy
   :type 'boolean)
 
 (defcustom mew-pgp-signer nil
-  "*ID of a PGP key to use for sign"
+  "*ID of a PGP key to use for signing"
   :group 'mew-privacy
   :type 'string)
 
 (defcustom mew-smime-signer nil
-  "*ID of a S/MIME key to use for sign"
+  "*ID of an S/MIME key to use for signing"
   :group 'mew-privacy
   :type 'string)
 
@@ -3273,7 +3280,7 @@ your public key as well as receivers\\=' one."
 ;;;
 
 (defcustom mew-x-face-file "~/.xface"
-  "*If *non-nil* and the file exists, X-Face: fields is inserted."
+  "*If *non-nil* and the file exists, X-Face: field is inserted."
   :group 'mew-summary
   :type '(choice file (const nil)))
 
@@ -3283,22 +3290,22 @@ your public key as well as receivers\\=' one."
 ;;;
 
 (defcustom mew-spam-prog "bogofilter"
-  "*A command which learns spams."
+  "*A command which learns spam."
   :group 'mew-summary
   :type 'string)
 
 (defcustom mew-spam-prog-args '("-s" "-N" "-v")
-  "*A list of command arguments which learns spams."
+  "*A list of arguments for the command which learns spam."
   :group 'mew-summary
   :type '(choice (const nil) (repeat string)))
 
 (defcustom mew-ham-prog "bogofilter"
-  "*A command which learns hams."
+  "*A command which learns ham."
   :group 'mew-summary
   :type 'string)
 
 (defcustom mew-ham-prog-args '("-n" "-S" "-v")
-  "*A list of command arguments which learns hams."
+  "*A list of arguments for the command which learns ham."
   :group 'mew-summary
   :type '(choice (const nil) (repeat string)))
 
@@ -3327,9 +3334,9 @@ your public key as well as receivers\\=' one."
 ;;;
 
 (defcustom mew-decode-broken t
-  "If non-nil, Mew decode broken messages.
+  "If non-nil, Mew decodes broken messages.
 
-\(1) Decode quoted encoded-words, which violates RFC 2047.
+\(1) Decode quoted encoded-words, which violate RFC 2047.
 
 Good example:
 	From: Kazu Yamamoto (=?ISO-2022-JP?B?GyRCOzNLXE9CSScbKEI=?=)
@@ -3339,14 +3346,14 @@ Bad example:
 		<kazu@example.org>
 
 \(2) Decode raw non-ASCII text, which violates RFC 822.
-This is typically found in Subject: field.
+This is typically found in the Subject: field.
 
 Good example:
 	Subject: =?iso-2022-jp?B?GyRCJEYkOSRIGyhC?=
 Bad example:
 	Subject: Raw non-ASCII text.
 
-\(3) Decode invalid MIME parameters, which violates RFC 2231.
+\(3) Decode invalid MIME parameters, which violate RFC 2231.
 \(i)  Raw text.
 \(ii) Encoded-word defined in RFC 2047.
 
@@ -3358,7 +3365,7 @@ Bad example
 	Content-Disposition: attachment;
 	 filename=\"=?iso-2022-jp?B?GyRCJEYkOSRIGyhC?=\"
 
-=(4) Decode invalid non-ASCII MIME body, whose charset is US-ASCII or
+\(4) Decode invalid non-ASCII MIME body, whose charset is US-ASCII or
 not present.
 
 Good example:
@@ -3394,7 +3401,7 @@ Content-Disposition:."
   :type 'boolean)
 
 (defcustom mew-broken-parameter-list '("name" "filename")
-  "*A list of parameter names whose value contains non-ASCII strings
+  "*A list of parameter names whose values contain non-ASCII strings
 produced by broken MUAs."
   :group 'mew-message
   :type '(repeat string))
@@ -3408,7 +3415,7 @@ produced by broken MUAs."
 (defcustom mew-warning-field-level 1
   "*If warning level of a field is greater than or equal to this value,
 the warning is displayed on X-Mew:.
-Level 1: syntax is correct, but not recommenced.
+Level 1: syntax is correct, but not recommended.
 Level 2: syntax error."
   :group 'mew-message
   :type 'integer)

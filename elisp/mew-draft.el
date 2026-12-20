@@ -175,7 +175,7 @@
   (mew-expand-folder (mew-draft-to-attach (or draft (buffer-name)))))
 
 (defun mew-draft-header-insert-alist (halist)
-  "Insert field-body: and field-value. Return the value of
+  "Insert field-name: and field-body. Return the value of
 the Body: field."
   (let ((case-fold-search t)
 	key val ret)
@@ -315,12 +315,13 @@ the Body: field."
 	  (message "Set input method to %s" method)))))
 
 (defun mew-draft-yank (&optional arg force)
-  "Copy and paste a part of message from Message mode WITHOUT
+  "Copy and paste a part of a message from Message mode WITHOUT
 citation prefix and label.
 1. Roughly speaking, it copies the body in Message mode. For example,
    if text/plain is displayed, the entire Message mode is copied.
    If message/rfc822 is displayed, the body without the header is copied.
-2. If called with '\\[universal-argument]', the header is also copied if exists.
+2. If called with '\\[universal-argument]', the header is also copied
+   if it exists.
 3. If an Emacs mark exists, the target is the region between the mark and
    the cursor."
   ;; MUST take care of C-x C-x
@@ -360,18 +361,19 @@ citation prefix and label.
       (mew-draft-auto-set-input-method))))
 
 (defvar mew-message-citation-buffer nil
-  "This value is used by mew-gnus.el to specify a buffer from where
+  "This value is used by mew-gnus.el to specify a buffer from which
 you can cite.")
 
 (defvar mew-message-citation-frame-id nil)
 
 (defun mew-draft-cite (&optional arg force)
-  "Copy and paste a part of message from Message mode with
+  "Copy and paste a part of a message from Message mode with
 citation prefix and label.
 1. Roughly speaking, it copies the body in Message mode. For example,
    if text/plain is displayed, the entire Message mode is copied.
    If message/rfc822 is displayed, the body without the header is copied.
-2. If called with '\\[universal-argument]', the header is also copied if exists.
+2. If called with '\\[universal-argument]', the header is also copied
+   if it exists.
 3. If an Emacs mark exists, the target is the region between the mark and
    the cursor."
   ;; MUST take care of C-x C-x
@@ -582,7 +584,7 @@ The citation style is `from_address> ', e.g. `kazu> '"
 (defun mew-draft-encode-flowed (&optional arg)
   "Manually encode the body with format=flowed.
 If called with '\\[universal-argument]', toggle whether or not
-format=flowed is used on composing."
+format=flowed is used when composing."
   (interactive "P")
   (if arg
       (progn
@@ -699,8 +701,8 @@ for as long as the buffer lives.  See #128."
 If attachments exist and mew-signature-as-lastpart is *non-nil*,
 the file is attached to the last part. Otherwise, the file is
 inserted into the body. If mew-signature-insert-last is *non-nil*,
-the file is inserted to the end of the body. Otherwise, inserted
-the cursor position. If executed with '\\[universal-argument]',
+the file is inserted at the end of the body. Otherwise, it is
+inserted at the cursor position. If executed with '\\[universal-argument]',
 you can set the case."
   (interactive "P")
   (let (case sigfile)
@@ -777,7 +779,8 @@ protected."
 
 (defun mew-draft-set-privacy-type ()
   "\\<mew-draft-mode-map>
-Set privacy service which will be effective when \\[mew-draft-make-message]."
+Set the privacy service, which takes effect when
+\\[mew-draft-make-message] is executed."
   (interactive)
   (let* ((services (mew-pcdb-services))
 	 (alist (mapcar (lambda (x) (cons (symbol-name x) x)) services))

@@ -34,7 +34,7 @@
   (list mew-date: mew-from: mew-sender: mew-reply-to: mew-to: mew-cc: mew-bcc: mew-message-id: mew-references: mew-subj:))
 
 (defun mew-header-get-value (field &optional as-list)
-  "currently, when no match, it returns nil."
+  "Currently, when there is no match, it returns nil."
   ;; maybe called in narrowed region.
   ;; we cannot widen for citation.
   (let ((case-fold-search t)

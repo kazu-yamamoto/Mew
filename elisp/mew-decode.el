@@ -122,7 +122,7 @@
 (defun mew-summary-toggle-header-veil ()
   "If `mew-use-header-veil' is non-nil, field lines of To: and Cc:
 over `mew-header-veil-count' are covered with invisible veils.
-This commands toggles visibility of these lines."
+This command toggles visibility of these lines."
   (interactive)
   (when (and mew-use-header-veil (get-buffer (mew-buffer-message)))
     (mew-summary-msg-or-part
@@ -241,12 +241,12 @@ This commands toggles visibility of these lines."
 
 (defun mew-decode-rfc822-header (&optional cnt)
   "A function to handle RFC822 header.
-Called on the beginning of the header in the narrowed region.
+Called at the beginning of the header in the narrowed region.
  - Decode and highlight RFC822 fields excluding MIME fields.
  - Delete X-Mew: fields.
  - Arrange decoded-RFC822-fields, mew-mv:, MIME fields in order.
 The cursor moves between mew-mv: and MIME fields.
-Return the existence MIME-Version: and the value of Subject:."
+Return the existence of MIME-Version: and the value of Subject:."
   (let* ((case-fold-search t)
 	 (visibles (make-list (length mew-field-spec) nil))
 	 (prop mew-use-highlight-header)
@@ -374,8 +374,8 @@ Return the existence MIME-Version: and the value of Subject:."
 
 (defun mew-decode-mime-header (&optional dct)
   "A function to handle content header.
-Called on the beginning of the content header in the narrowed region
-Return a part syntax after moving the beginning of the content body."
+Called at the beginning of the content header in the narrowed region.
+Return a part syntax after moving to the beginning of the content body."
   (let ((case-fold-search t)
 	(vec (make-vector (length mew-mime-fields) nil))
 	(n nil) (act nil)

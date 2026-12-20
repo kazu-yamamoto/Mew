@@ -50,7 +50,7 @@
 ;;;
 
 (defun mew-scan-setup ()
-  "Define functions (MEW-FOO) according `mew-scan-fields-alias'."
+  "Define functions (MEW-FOO) according to `mew-scan-fields-alias'."
   (dotimes (i (length mew-scan-fields-alias))
     (fset (intern (concat "MEW-" (nth i mew-scan-fields-alias)))
 	  `(lambda () (aref mew-vec ,i)))))
@@ -63,7 +63,7 @@
 (defun mew-summary-form-mark ()
   "A function to return a mark.
 `mew-summary-form-mark-delete' and `mew-summary-form-mark-review'
-effect to this function."
+affect this function."
   (let ((mark-delete mew-mark-delete)
 	(mark-review mew-mark-review)
 	(mark-spam   mew-mark-delete)
@@ -241,8 +241,8 @@ with -4. See also `mew-summary-form-size-0k' and `mew-summary-form-size-huge'."
 
 (defun mew-summary-form-from ()
   "A function to return an address.
-If the message is destined to me AND `mew-summary-form-from-me-prefix'
-is a string, an address on To:, is returned. In this
+If the message is addressed to me AND `mew-summary-form-from-me-prefix'
+is a string, an address on To: is returned. In this
 case, `mew-summary-form-from-me-prefix' is prepended to the address.
 
 Otherwise, an address on From: is returned.
@@ -289,7 +289,7 @@ Address is converted by `mew-summary-form-extract-addr'. See also
 
 (defun mew-get-summary-form (folder)
   "Get summary-form from `mew-summary-form-list',
-`mew-summary-form-list-string-type, and `mew-summary-form-list-list-type'.
+`mew-summary-form-list-string-type', and `mew-summary-form-list-list-type'.
 `mew-summary-form-header' is prepended. "
   (let* ((form-col (mew-decide-summary-form folder))
 	 (form (or (nth 0 form-col) mew-summary-form)))

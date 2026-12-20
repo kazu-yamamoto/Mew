@@ -28,13 +28,13 @@ A file name of a certificate should be `cert-hash.0'.
 (defvar mew-ssl-verify-level 1
   "Verification level of server's certificate.
 0 - no verification.
-1 - verify server's certificate if present. If verification failed, an
+1 - verify server's certificate if present. If verification fails, an
     SSL/TLS connection is not created. If not present, an SSL/TLS connection
     is created.
-2 - verify server's certificate. If verification failed, an SSL/TLS
+2 - verify server's certificate. If verification fails, an SSL/TLS
     connection is not created. If not present, an SSL/TLS connection is
     not created.
-3 - verify server's certificate which locally installed (not one from
+3 - verify server's certificate which is locally installed (not one from
     the server).
 With GnuTLS (\='native), 0 skips the verification by NSM, and the
 other values all leave it to `network-security-level'.")
@@ -46,13 +46,13 @@ other values all leave it to `network-security-level'.")
 ;;
 
 (defvar mew-ssl-libwrap nil
-  "Set to t when stunnel supports \"LIBWRAP\" feature.")
+  "Set to t when stunnel supports the \"LIBWRAP\" feature.")
 (defvar mew-ssl-foreground nil
-  "Set to t when stunnel supports \"foreground\" option.")
+  "Set to t when stunnel supports the \"foreground\" option.")
 (defvar mew-ssl-pid nil
-  "Set to t when stunnel supports \"pid\" option.")
+  "Set to t when stunnel supports the \"pid\" option.")
 (defvar mew-ssl-syslog nil
-  "Set to t when stunnel supports \"syslog\" option.")
+  "Set to t when stunnel supports the \"syslog\" option.")
 
 ;;
 
@@ -155,7 +155,7 @@ This function returns a process when an SSL/TLS connection is created
 successfully.
 If TLS is nil, an SSL connection is created.
 If TLS is a magic word for `stunnel', a TLS connection is created.
-A local port number can be obtained the process name after `:'. "
+A local port number can be obtained from the process name after `:'. "
   (cond
    ((or (null mew-stunnel-ver) (not (mew-which-exec mew-prog-ssl)))
     (message "'%s' is not found" mew-prog-ssl)

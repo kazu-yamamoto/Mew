@@ -54,7 +54,7 @@
 	(insert (or (cdr (assoc (downcase str) mew-fib-item-alist)) str))))))
 
 (defun mew-fib-delete-frame ()
-  "Delete all quotations, '|>' and '<|'. This is the finishing stroke."
+  "Delete all quotations, '|>' and '<|'. This is the finishing touch."
   (interactive)
   (save-excursion
     (goto-char (point-min))
@@ -62,7 +62,7 @@
       (replace-match "" nil t))))
 
 (defun mew-fib-flush-input ()
-  "Flush the fib item on the current point."
+  "Flush the fib item at point."
   (interactive)
   (save-excursion
     (let ((ptr (point)))
