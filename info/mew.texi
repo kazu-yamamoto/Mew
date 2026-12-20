@@ -20,7 +20,7 @@
 @end ifset
 
 @set version 7.1
-@set modified 2026/12/18
+@set modified 2026/12/21
 @set X-Mailer Mew version 7.1 on Emacs 31.1
 
 @titlepage
