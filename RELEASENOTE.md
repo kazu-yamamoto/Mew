@@ -40,8 +40,9 @@ security, and all Lisp files now use lexical binding.
   [#331](https://github.com/kazu-yamamoto/Mew/pull/331)
 * The code for Meadow and for printing on Windows is removed.  To print
   with Notepad, set `lpr-command` to "notepad.exe" and `lpr-switches`
-  to ("/p").
+  to ("/p").  mew-win32.el is byte-compiled again.
   [#327](https://github.com/kazu-yamamoto/Mew/pull/327)
+  [#400](https://github.com/kazu-yamamoto/Mew/pull/400)
 * Unused code is removed, including options which had no effect:
   `mew-ask-newsgroups`, `mew-multipart-icon-position`,
   `mew-use-sorted-thread`, `mew-ssh-number-of-password-prompts`,
