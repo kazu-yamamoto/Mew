@@ -3,7 +3,7 @@
 ###
 ### Author:  Kazu Yamamoto <Kazu@Mew.org>
 ### Created: Aug 22, 1999
-### Revised: Sep 17, 2025
+### Revised: Dec 20, 2026
 
 ###
 ### (1) make EMACS=xemacs
@@ -64,7 +64,7 @@ tmp.texi: mew.texi
 mew.info: tmp.texi
 	$(EMACS) -batch -q -no-site-file \
 		--eval "(set-default-coding-systems 'utf-8-unix)" \
-		-l texinfmt -f batch-texinfo-format $?
+		-l ./texinfmt-fix.el -l texinfmt -f batch-texinfo-format $?
 
 tmpj.texi: mew.texi
 	sed -e 's/@setfilename mew.info/@setfilename mew.ja.info/' \
@@ -74,7 +74,7 @@ tmpj.texi: mew.texi
 mew.ja.info: tmpj.texi
 	$(EMACS) -batch -q -no-site-file \
 		--eval "(set-default-coding-systems 'utf-8-unix)" \
-		-l texinfmt -f batch-texinfo-format $?
+		-l ./texinfmt-fix.el -l texinfmt -f batch-texinfo-format $?
 
 .PHONY: install install-info
 install: install-info
