@@ -83,26 +83,33 @@ Mew の特長
 
 Mew バージョン 7.1 の特長を以下に示します。
 
- - 複雑な構造を持つメッセージを簡単に表示できます。メッセージを表示する作業は、`SPC' を押すだけです。 - コピー程度のファイルの
-     操作を知っている人ならだれでも簡単に複雑なメッセージを作成できま
-     す。 - メッセージの一覧表示が終了するまで待たなくても、メッセー
-     ジを読み始められます。 - Summary モードのメッセージの一覧を保存
-     しているので、フォルダを移動した場合は、更新された部分だけを一覧
-     表示します。 - メッセージの整頓先を賢く推測します。たくさんメッ
-     セージを受け取る人は、これがないと生きていけません。 - Draft モー
-     ドでは、フィールド名、メールアドレス、氏名、ドメイン名、フォルダ
-     名を補完できます。 - キーワードなどによって、探したいメッセージ
-     を簡単に検索できます。 - PGP や S/MIME で暗号化されたメッセージ
-     を自動的に復号化します。また、電子署名を自動的に検証します。 -
-     MIME の構造を解析したり、PGP や S/MIME の署名を検証したりするのに
+   - 複雑な構造を持つメッセージを簡単に表示できます。メッセージを表示
+     する作業は、`SPC' を押すだけです。
+   - コピー程度のファイルの操作を知っている人ならだれでも簡単に複雑な
+     メッセージを作成できます。
+   - メッセージの一覧表示が終了するまで待たなくても、メッセージを読み
+     始められます。
+   - Summary モードのメッセージの一覧を保存しているので、フォルダを移
+     動した場合は、更新された部分だけを一覧表示します。
+   - メッセージの整頓先を賢く推測します。たくさんメッセージを受け取る
+     人は、これがないと生きていけません。
+   - Draft モードでは、フィールド名、メールアドレス、氏名、ドメイン名、
+     フォルダ名を補完できます。
+   - キーワードなどによって、探したいメッセージを簡単に検索できます。
+   - PGP や S/MIME で暗号化されたメッセージを自動的に復号化します。ま
+     た、電子署名を自動的に検証します。
+   - MIME の構造を解析したり、PGP や S/MIME の署名を検証したりするのに
      は少し時間がかかります。そこで、ユーザがあるメッセージを読んでい
      る間に、次のメッセージをあらかじめ処理しておくことで高速性を実現
      しています。解析されたメッセージは、しばらくの間保存されます。
- - PGP や S/MIME を使って、メッセージを簡単に暗号化したり、署名したりできます。 - 複数のフォルダを 1 つのフォルダに見せかけら
-     れます。 - メッセージのやり取りの流れを可視化するセレクションや
-     スレッドの機能を備えています。特定のキーワードに合致したメッセー
-     ジでセレクションを作り、さらにそのスレッドを作成できます。 - フォ
-     ルダ名を入力する場合、フォルダ名の一部をキーとして検索できます。
+   - PGP や S/MIME を使って、メッセージを簡単に暗号化したり、署名した
+     りできます。
+   - 複数のフォルダを 1 つのフォルダに見せかけられます。
+   - メッセージのやり取りの流れを可視化するセレクションやスレッドの機
+     能を備えています。特定のキーワードに合致したメッセージでセレクショ
+     ンを作り、さらにそのスレッドを作成できます。
+   - フォルダ名を入力する場合、フォルダ名の一部をキーとして検索できま
+     す。
 
 
 
@@ -315,8 +322,9 @@ File: mew.ja.info, Node: password, Next: start, Prev: configuration, Up: Overvie
 ドを訊かれることがあります。パスワードを入力する前に以下の条件のどちら
 かが満たされていることを確認しましょう。
 
- - Emacs が目の前のコンピュータで動いている - Emacs が遠隔のコンピュータで動いているが、なんらかの暗号手段を使って通信してい
-     る。
+   - Emacs が目の前のコンピュータで動いている
+   - Emacs が遠隔のコンピュータで動いているが、なんらかの暗号手段を使っ
+     て通信している。
 
 どちらの条件も満たされない場合は、パスワードを入力しないで下さい。入力
 すると盗聴される恐れがあります。
@@ -324,8 +332,9 @@ File: mew.ja.info, Node: password, Next: start, Prev: configuration, Up: Overvie
 パスワードを何回も入力するのが面倒な人は、パスワードを保存する機能を利
 用して下さい。2 つの方法があります。
 
- 1. パスワードをメモリに一時的に蓄える。ファイルには書き出さない。 2. パスワードをメモリに Mew が起動している間中蓄える。
-     Mew/Emacs の終了時に、パスワードを暗号化しファイルに書き出す。
+  1. パスワードをメモリに一時的に蓄える。ファイルには書き出さない。
+  2. パスワードをメモリに Mew が起動している間中蓄える。Mew/Emacs の終
+     了時に、パスワードを暗号化しファイルに書き出す。
 
 1. の機能を利用するには、以下のように設定します。
 
@@ -556,8 +565,11 @@ MIME を表示する
 
 マルチパートの各行は
 
- - マーク (Content-Transfer-Encoding:)  - パート番号 - データ型 (Content-Type:)  - 説明 (Content-Description:)  - ファイ
-     ル名 (Content-Disposition:)
+   - マーク (Content-Transfer-Encoding:)
+   - パート番号
+   - データ型 (Content-Type:)
+   - 説明 (Content-Description:)
+   - ファイル名 (Content-Disposition:)
 
 から構成されています。Content-Description: はパートに対する Subject:
 と考えていいでしょう。この表示は Draft モードの添付領域とほとんど同じ
@@ -1008,9 +1020,10 @@ File: mew.ja.info, Node: sum-write, Next: features, Prev: moving, Up: Viewing
      メッセージの再編集。または、MIME 形式でカプセル化されて戻ってきた
      メッセージの再編集。
 
-      1.  +draft では、メッセージが単に編集される。 2.+queue と +postq では、メッセージが +draft に移動されて、編
-          集される。 3. それ以外では、メッセージが +draft にコピーさ
-          れて、編集される。
+       1. +draft では、メッセージが単に編集される。
+       2. +queue と +postq では、メッセージが +draft に移動されて、編
+          集される。
+       3. それ以外では、メッセージが +draft にコピーされて、編集される。
 
      +draft、+queue、+postq では、ケースが復活する。
 
@@ -1195,8 +1208,9 @@ File: mew.ja.info, Node: Composing, Next: header, Prev: invalid, Up: Top
 新しいメッセージを書くために、Draft モードに移行するには、次の手段があ
 ります。
 
- 1.  `M-x mew-send' と入力する。 2.  `mail-user-agent' が設定されている場合、`C-xm' と入力する。 3.  Summary モードで `w' を
-     押す。
+  1. `M-x mew-send' と入力する。
+  2. `mail-user-agent' が設定されている場合、`C-xm' と入力する。
+  3. Summary モードで `w' を押す。
 
 すると、以下のようなバッファが用意されます。
 
@@ -1367,7 +1381,9 @@ To: や Cc: では、アドレスを補完できます。補完には `TAB' を�
 
 アドレスの補完に利用されるアドレスの種類には、以下の 3 つがあります。
 
- 1. アドレス帳の展開規則 2. アドレス帳の個人情報 3. 送信時に学習されたアドレス
+  1. アドレス帳の展開規則
+  2. アドレス帳の個人情報
+  3. 送信時に学習されたアドレス
 
 アドレスの補完には 2 つの方法が提供されています。
 `mew-use-full-alias' によって選択します(初期値は `nil')。
@@ -1769,13 +1785,14 @@ Summary モード、中が Message モード、下が Draft モードです。
 Message モードのテキストを引用するコマンドを以下に示します。
 
 `C-cC-y'
-     Message モードからメッセージの一部をコピーし、引用ラベルと引
-     用記号付で貼り付ける。 1. おおまかにいえば、Message モード
-          の本文がコピーされる。たとえば、Text/Plain が表示されている
-          と、Message モード全体がコピーされる。Message/Rfc822 が表示
-          されている場合は、ヘッダを除いた本文がコピーされる。 2.
-          `C-uC-cC-y' では、ヘッダがあればヘッダをコピーする。 3.
-          Emacs のマークがあると、そのマークとカーソルの間が対象となる。
+     Message モードからメッセージの一部をコピーし、引用ラベルと引用記
+     号付で貼り付ける。
+       1. おおまかにいえば、Message モードの本文がコピーされる。たとえ
+          ば、Text/Plain が表示されていると、Message モード全体がコピー
+          される。Message/Rfc822 が表示されている場合は、ヘッダを除い
+          た本文がコピーされる。
+       2. `C-uC-cC-y' では、ヘッダがあればヘッダをコピーする。
+       3. Emacs のマークがあると、そのマークとカーソルの間が対象となる。
 `C-cC-t'
      Message モードからメッセージの一部をコピーし、引用ラベルと引用記
      号なしで貼り付ける。
@@ -1837,7 +1854,9 @@ File: mew.ja.info, Node: mime-comp, Next: charset-guess, Prev: cite, Up: Composi
 
 3 つの領域を以下のように呼ぶことにします。
 
- * "----" より上を 「ヘッダ」 * "----" から "attachments" までを「本文」 * "attachments" より下を「添付領域」
+   * "----" より上を 「ヘッダ」
+   * "----" から "attachments" までを「本文」
+   * "attachments" より下を「添付領域」
 
 Draft モードでは、リージョンによってキー割当が違います。
 
@@ -1965,8 +1984,11 @@ Text/Plain(テキスト)です。
 
 各行は、
 
- - マーク (Content-Transfer-Encoding:)  - パート番号 - データ型 (Content-Type:)  - 説明 (Content-Description:)  - ファイ
-     ル名 (Content-Disposition:)
+   - マーク (Content-Transfer-Encoding:)
+   - パート番号
+   - データ型 (Content-Type:)
+   - 説明 (Content-Description:)
+   - ファイル名 (Content-Disposition:)
 
 から構成されています。
 
@@ -2142,9 +2164,11 @@ Summary モードで `a' や `A' を使うと、新しい草稿が Draft modeに
 れます。To:、Cc:、Newsgroups: の値は、以下の三つの alist に従って用意
 されます。
 
- 1. もし `C-u' 付きで呼び出された場合、送信者/投稿者のみに返答する。この場合、`mew-reply-sender-alist' が利用される。 2. もし
-     対象が自分自身で送ったメッセージなら、そのヘッダを加工せずに返答
-     したいのであろう。この場合、`mew-reply-fromme-alist' が利用される。
+  1. もし `C-u' 付きで呼び出された場合、送信者/投稿者のみに返答する。
+     この場合、`mew-reply-sender-alist' が利用される。
+  2. もし対象が自分自身で送ったメッセージなら、そのヘッダを加工せずに
+     返答したいのであろう。この場合、`mew-reply-fromme-alist' が利用さ
+     れる。
   3. そうでなければ、すべての人に返答する。この場合、
      `mew-reply-all-alist' が利用される。
 
@@ -2157,8 +2181,9 @@ Summary モードで `a' や `A' を使うと、新しい草稿が Draft modeに
 
 これは、次のように解釈します。
 
- 1.  Reply-To: が存在すれば、Reply-To: と From: の値を新しいTo: へコピーする。 2. そうでなければ、From: の値を新しい To: へ
-     コピーする。
+  1. Reply-To: が存在すれば、Reply-To: と From: の値を新しい To: へコ
+     ピーする。
+  2. そうでなければ、From: の値を新しい To: へコピーする。
 
 もし、Reply-To: で指定されたアドレスのみに返答したい場合は、
 `mew-reply-sender-alist' を以下のように設定するとよいでしょう。
@@ -2178,7 +2203,8 @@ Summary モードで `a' や `A' を使うと、新しい草稿が Draft modeに
 
 これは、次のように解釈します。
 
- 1.  To: の値を新しい To: へ、Cc: の値を新しい Cc: へ、Newsgroups: の値を新しい Newsgroups: へコピーする。
+  1. To: の値を新しい To: へ、Cc: の値を新しい Cc: へ、Newsgroups: の
+     値を新しい Newsgroups: へコピーする。
 
 `mew-reply-all-alist' の初期値は以下の通りです。
 
@@ -2197,14 +2223,17 @@ Summary モードで `a' や `A' を使うと、新しい草稿が Draft modeに
 
 これは、次のように解釈します。
 
- 1.  Followup-To: の値が "poster" であれば、From: の値を新しいTo: へコピーする。 2.  Followup-To: が存在すれば、Followup-To:
-     と Newsgroups: の値を新しいNewsgroups: へコピーする。 3.
-     Newsgroups: が存在すれば、Newsgroups: の値を新しい Newsgroups: へ
-     コピーする。 4.  Reply-To: が存在すれば、Reply-To: と From: の
-     値を新しい To: へコピーする。また、To:、Cc:、Apparently-To: の値
-     を新しい Cc: へコピーする。 5. そうでなければ、From: の値を新し
-     い To: へコピーする。また、To:、Cc:、Apparently-To: の値を新しい
-     Cc: へコピーする。
+  1. Followup-To: の値が "poster" であれば、From: の値を新しい To: へ
+     コピーする。
+  2. Followup-To: が存在すれば、Followup-To: と Newsgroups: の値を新し
+     いNewsgroups: へコピーする。
+  3. Newsgroups: が存在すれば、Newsgroups: の値を新しい Newsgroups: へ
+     コピーする。
+  4. Reply-To: が存在すれば、Reply-To: と From: の値を新しい To: へコ
+     ピーする。また、To:、Cc:、Apparently-To: の値を新しい Cc: へコピー
+     する。
+  5. そうでなければ、From: の値を新しい To: へコピーする。また、To:、
+     Cc:、Apparently-To: の値を新しい Cc: へコピーする。
 
 `mew-reply-all-alist' を以下のように設定したいと思う人もいるかもしれま
 せん。
@@ -2706,16 +2735,19 @@ File: mew.ja.info, Node: delete mark, Next: refile mark, Prev: unread mark, Up: 
 ゴミ箱の中のメッセージを実際に消去するには、以下の 2 つの方法がありま
 す。
 
- 1.  Summary モードで `D' を実行する。 2. ゴミ箱で `D' マークを付けて、`x' を押す。
+  1. Summary モードで `D' を実行する。
+  2. ゴミ箱で `D' マークを付けて、`x' を押す。
 
 もう少し正確に言うと、ローカル・フォルダでは以下のルールが適用されます。
 (`mew-trash-folder' の初期値は +trash。
 `mew-trash-folder-list' の初期値は `nil'。)
 
- - `mew-trash-folder' が `nil' なら、`D' マークの付いたメッセージは消去される。 - `mew-trash-folder-list' が定義されていたら、
-     それらのフォルダで `D' マークを付けたメッセージは消去される。それ
-     以外のフォルダからは`mew-trash-folder' へ。 -
-     `mew-trash-folder-list' が `nil' なら、 `mew-trash-folder' で `D'
+   - `mew-trash-folder' が `nil' なら、`D' マークの付いたメッセージは
+     消去される。
+   - `mew-trash-folder-list' が定義されていたら、それらのフォルダ
+     で `D' マークを付けたメッセージは消去される。それ以外のフォルダからは
+     `mew-trash-folder' へ。
+   - `mew-trash-folder-list' が `nil' なら、 `mew-trash-folder' で `D'
      マークを付けたメッセージは消去される。それ以外のフォルダからは
      `mew-trash-folder' へ。(これが初期値。)
 
@@ -3028,8 +3060,10 @@ Mew では、メッセージ処理を後から IMAP サーバへ反映するこ�
 を処理するには、`lx' を使用して下さい。`lx' を実行すると、以下の処理が
 なされます。
 
- 1.  `o' マークや `D' マークのついたメッセージがフォルダ A からなくなる。 2. この処理はメッセージ形式で、%queue に溜る。 3.
-     `o' マークのついたメッセージは、ローカルでフォルダ B へ移動され、
+  1. `o' マークや `D' マークのついたメッセージがフォルダ A からなくな
+     る。
+  2. この処理はメッセージ形式で、%queue に溜る。
+  3. `o' マークのついたメッセージは、ローカルでフォルダ B へ移動され、
      無効なメッセージとして扱われる。
 
 無効なメッセージとは、読むことはできるが、`o' マークや `D' マークをつ
@@ -3654,9 +3688,11 @@ Mew では、あるメッセージに関係するメッセージをさまざま�
 ど説明するスレッド(*Note thread::)とは、以下の点で異なります。
 
 
- - スレッドは、1つのフォルダ/仮想フォルダに対してのみ作成できる。対話は、関連するメッセージが複数のフォルダに散らばっていてもよい。
+   - スレッドは、1つのフォルダ/仮想フォルダに対してのみ作成できる。対
+     話は、関連するメッセージが複数のフォルダに散らばっていてもよい。
 
- - スレッドは、行頭揃えによって木構造を可視化する。対話は、日付順に一覧表示する。
+   - スレッドは、行頭揃えによって木構造を可視化する。対話は、日付順に
+     一覧表示する。
 
 対話の機能を使うには、まず `kI' を実行し、データベースを作る必要が
 あります。新しく届くメッセージはデータベースに入らないので、`kI'
@@ -4043,10 +4079,12 @@ Summary モードの書式は、`mew-summary-form' で指定できます。以�
 このように、`mew-summary-form' は、リスト、シンボル、文字列のリストで
 す。
 
- 1. 文字列はそのまま出力される 2. リストは、整数とシンボルから構成される。シンボルは、呼び出す関数を意味する。関数名は、
-     "mew-summary-form-" とシンボル名を連結することで作られる。(例：
-     'date というシンボルは、`mew-summary-form-date' という関数名にな
-     る) あらかじめ定義されているシンボルに
+  1. 文字列はそのまま出力される
+  2. リストは、整数とシンボルから構成される。シンボルは、呼び出す関数
+     を意味する。関数名は、"mew-summary-form-" とシンボル名を連結する
+     ことで作られる。(例： 'date というシンボルは、
+     `mew-summary-form-date' という関数名になる) あらかじめ定義されて
+     いるシンボルに
      は、'type、'time、'date、'year、'size、'from、'subj、'body がある。
      詳細は、`mew-summary-form-<symbol>' という名を持つ関数の説明を参
      照のこと。整数は、関数が返す文字列が埋めるフィールドの幅を指定す
@@ -4079,13 +4117,23 @@ Summary モードの書式は、`mew-summary-form' で指定できます。以�
 
 それぞれの要素は、以下のような意味を持ちます。
 
- 1.  'name:: 名前の部分A. Kazu Yamamoto B. (No match)C. Kazuhiko Yamamoto (Kazu)  2.  'comment:: コメントの部分A:
-     (No match) B: Kazu Yamamoto C: (Kazu)  3.  'address:: アドレス
-     の部分A: kazu@example.org B: kazu@example.org C: kazu@example.org
- 4.  'nickname:: `mew-addrbook-for-summary' の値に応じたアドレス帳の個人情報のある要素。`mew-addrbook-for-summary' の初期値は
+  1. 'name:: 名前の部分
+          A. Kazu Yamamoto
+          B. (No match)
+          C. Kazuhiko Yamamoto (Kazu)
+  2. 'comment:: コメントの部分
+          A: (No match)
+          B: Kazu Yamamoto
+          C: (Kazu)
+  3. 'address:: アドレスの部分
+          A: kazu@example.org
+          B: kazu@example.org
+          C: kazu@example.org
+  4. 'nickname:: `mew-addrbook-for-summary' の値に応じたアドレス帳の個
+     人情報のある要素。`mew-addrbook-for-summary' の初期値は
      `'nickname' なので、通常はニックネームに変換される。何が指定でき
-     るかは、*Note draft-mode:: を参照のこと。 5.  (regex):: 最初に
-     合致した文字列
+     るかは、*Note draft-mode:: を参照のこと。
+  5. (regex):: 最初に合致した文字列
 
 ある要素が合致しない場合、次の要素が評価されます。どの要素も From: フィー
 ルドに合致しない場合か、この値が `nil' の場合、From: フィールド全体が
@@ -4391,12 +4439,14 @@ File: mew.ja.info, Node: charset, Next: highlight, Prev: draft-mode, Up: Customi
 文字と Latin 9 の文字が混在していると、以下の手順によって、文字コード
 が決定されます。
 
- 1.  `unify-8859-on-decoding-mode' を利用している場合：1.  ISO-8859-1 に収まるなら "iso-8859-1" を利用 2. そうで
-     ないなら "utf-8" を利用 2.  `unify-8859-on-decoding-mode'
-     を利用していない場合： 1.  ISO-8859-1 と ISO-8859-15 のど
-          ちらにも収まる場合、"ISO-8859-1" を利用 2.  ISO-8859-1 に
-          収まるなら "iso-8859-1" を利用 3.  ISO-8859-15 に収まるな
-          ら "iso-8859-15" を利用 4. そうでないなら、"utf-8" を利用
+  1. `unify-8859-on-decoding-mode' を利用している場合：
+       1. ISO-8859-1 に収まるなら "iso-8859-1" を利用
+       2. そうでないなら "utf-8" を利用
+  2. `unify-8859-on-decoding-mode' を利用していない場合：
+       1. ISO-8859-1 と ISO-8859-15 のどちらにも収まる場合、"ISO-8859-1" を利用
+       2. ISO-8859-1 に収まるなら "iso-8859-1" を利用
+       3. ISO-8859-15 に収まるなら "iso-8859-15" を利用
+       4. そうでないなら、"utf-8" を利用
 
 `mew-charset-latin' の初期値は、"iso-8859-15" です。"iso-8859-1" にし
 たい場合は、以下のように設定します。
@@ -4981,13 +5031,14 @@ File: mew.ja.info, Node: config2, Next: custom-misc, Prev: config, Up: Customize
 Mew 6.1 から ".mew.el" の設定方法が改善されました。古い書式も有効です
 が、より簡単な新しい書式も利用できます。
 
- - 古い書式ではリストの中に "." が現れる場合がありました。新しい書式では、"." はまったく使われません。たとえば、("foo" . "bar")
-     と書いていたところは、("foo" "bar") と書けます。 - 古い書式では、
-     ポート番号は文字列で書いていました。たとえば、"25" です。新しい書
-     式では、数値で書いてもよくなりました。たとえば、25 です。文字列も
-     有効です。たとえば、"smtp" です。 - 古い書式では、
-     `mew-config-alist' のケースやキーを文字列で書いていました。新しい
-     書式では、シンボルで書けます。
+   - 古い書式ではリストの中に "." が現れる場合がありました。新しい書式
+     では、"." はまったく使われません。たとえば、("foo" . "bar") と書
+     いていたところは、("foo" "bar") と書けます。
+   - 古い書式では、ポート番号は文字列で書いていました。たとえば、"25"
+     です。新しい書式では、数値で書いてもよくなりました。たとえば、25
+     です。文字列も有効です。たとえば、"smtp" です。
+   - 古い書式では、`mew-config-alist' のケースやキーを文字列で書いてい
+     ました。新しい書式では、シンボルで書けます。
 
 以下に mew-config-alist を新しい書式で書いた例を示します。
 
@@ -5435,11 +5486,13 @@ File: mew.ja.info, Node: addr-warn, Next: biff, Prev: spam2, Up: Tips
 どのアドレスを警告するのかを決定する変数は 4 つあり、すべて文字列のリ
 ストになります。Mew は以下のルールに従って、警告するアドレスを決めます。
 
- 1. アドレスが `mew-safe-addresses' で指定されていれば警告しない。 2. アドレスが `mew-warn-addresses' で指定されていれば警告
-     する。 3. ドメインが `mew-safe-domains' で指定されていれば警告
-     しない。 4. ドメインが `mew-warn-domains' で指定されていれば警
-     告する。 5.  `mew-warn-addresses' か `mew-safe-domains' が定義
-     されていれば警告する。 6. 警告しない。
+  1. アドレスが `mew-safe-addresses' で指定されていれば警告しない。
+  2. アドレスが `mew-warn-addresses' で指定されていれば警告する。
+  3. ドメインが `mew-safe-domains' で指定されていれば警告しない。
+  4. ドメインが `mew-warn-domains' で指定されていれば警告する。
+  5. `mew-warn-addresses' か `mew-safe-domains' が定義されていれば警告
+     する。
+  6. 警告しない。
 
 以下に "@example.org" 以外のドメインを持つアドレスを警告する例を示しま
 す。
@@ -5489,7 +5542,9 @@ Edit モード
 Edit モードは、既存のメッセージを編集し、新しいメッセージを作成するた
 めのモードです。用途の典型例を以下に示します。
 
- - 大きな添付ファイルを削除して保存する - PGP/MIME や S/MIMEで暗号化されたメッセージを復号化した状態で保存する
+   - 大きな添付ファイルを削除して保存する
+   - PGP/MIME や S/MIME で暗号化されたメッセージを復号化した状態で保存
+     する
 
 現在のメッセージを Edit モードで編集するには、`M-e'を押します。すると、
 Draft モードに似た形で草稿が用意されます。Edit モードでは、Draftモード
@@ -5699,12 +5754,14 @@ All rights reserved.
 変更の有無にかかわらず、ソースおよびバイナリ形式の再配布および利用は、
 以下の条件を満たしていれば、これを許可する。
 
- 1. ソース・コードの再配布は、上記の著作権表示、この条件項目、および、以下の免責事項を保存しなければならない。 2. バイナリ形
-     式の再配布は、上記の著作権表示、この条件項目、および、以下の免責
-     事項を、その配布に付随する説明書、あるいはその他の資料のいずれか
-     に明記しなければならない。 3. 前もって特別に許諾を得ない限り、
-     このソフトウェアから派生した製品の推奨や販売促進のために、このチー
-     ム名と貢献者達の名前を利用してはならない。
+  1. ソース・コードの再配布は、上記の著作権表示、この条件項目、および、
+     以下の免責事項を保存しなければならない。
+  2. バイナリ形式の再配布は、上記の著作権表示、この条件項目、および、
+     以下の免責事項を、その配布に付随する説明書、あるいはその他の資料
+     のいずれかに明記しなければならない。
+  3. 前もって特別に許諾を得ない限り、このソフトウェアから派生した製品
+     の推奨や販売促進のために、このチーム名と貢献者達の名前を利用して
+     はならない。
 
 このソフトウェアは「このままの形で」提供され、明示的あるいは言外の保証
 は、商用利用および特定目的への適合に対する言外の保証も含み、またこれら
@@ -6312,112 +6369,112 @@ Tag table:
 Node: Top283
 Node: Overview1362
 Node: characteristic2005
-Node: Emacsen3014
-Node: modes3192
-Node: folder convention3702
-Node: configuration5577
-Node: password7906
-Node: start10568
-Node: Viewing11334
-Node: singlepart12313
-Node: multipart13217
-Node: analysis15483
-Node: cipher-viewing17744
-Node: retrieving20626
-Node: moving23192
-Node: sum-write24757
-Node: features26219
-Node: status-update27793
-Node: invalid28494
-Node: Composing29788
-Node: header31302
-Node: cheader31977
-Node: addr-comp33182
-Node: addrbook34174
-Node: auto-alias36313
-Node: addr-comp137323
-Node: addr-comp239018
-Node: send40379
-Node: cite42489
-Node: mime-comp43892
-Node: charset-guess49464
-Node: longline51683
-Node: reply52821
-Node: forward55814
-Node: resend56406
-Node: shortcut57587
-Node: mark-b-comp61617
-Node: pgp-key64031
-Node: anonymous64606
-Node: Marks65583
-Node: unread mark66726
-Node: delete mark67598
-Node: refile mark69175
-Node: target mark70168
-Node: escape mark71288
-Node: unmark71803
-Node: mark change72420
-Node: sync73285
-Node: off-line73978
-Node: mew-mark75242
-Node: Refile75770
-Node: by-folder76918
-Node: by-alist78100
-Node: by-thread79754
-Node: by-from-folder80370
-Node: by-from81324
-Node: by-newsgroups82535
-Node: by-default82770
-Node: guess-rule83127
-Node: auto-refile84655
-Node: copy-msg86356
-Node: Virtual87225
-Node: selection88343
-Node: sorting88849
-Node: dialog90119
-Node: search90769
-Node: condition91952
-Node: dbsearch94073
-Node: keyword94955
-Node: thread95454
-Node: thread-op96260
-Node: Quit97576
-Node: Customize97999
-Node: summary-mode98687
-Node: message-mode101387
-Node: draft-mode105446
-Node: charset107541
-Node: highlight109182
-Node: hooks111234
-Node: pop114637
-Node: imap115815
-Node: nntp116912
-Node: smtp118107
-Node: config120012
-Node: config2125531
-Node: custom-misc126688
-Node: Tips127405
-Node: region128097
-Node: visiting128606
-Node: SSH128968
-Node: TLS/SSL129556
-Node: Stunnel130297
-Node: GnuTLS131635
-Node: TLS/SSL2133483
-Node: spam134646
-Node: spam2136402
-Node: addr-warn137518
-Node: biff138304
-Node: edit138786
-Node: xauth2139530
-Node: Convention140514
-Node: Implementation141556
-Node: Avail143015
-Node: obtain143264
-Node: ml143488
-Node: Copyright143667
-Node: Privacy Policy144672
-Node: Variable Index144877
-Node: Key Index161628
+Node: Emacsen3017
+Node: modes3195
+Node: folder convention3705
+Node: configuration5580
+Node: password7909
+Node: start10577
+Node: Viewing11343
+Node: singlepart12322
+Node: multipart13226
+Node: analysis15493
+Node: cipher-viewing17754
+Node: retrieving20636
+Node: moving23202
+Node: sum-write24767
+Node: features26231
+Node: status-update27805
+Node: invalid28506
+Node: Composing29800
+Node: header31308
+Node: cheader31983
+Node: addr-comp33188
+Node: addrbook34183
+Node: auto-alias36322
+Node: addr-comp137332
+Node: addr-comp239027
+Node: send40388
+Node: cite42498
+Node: mime-comp43899
+Node: charset-guess49478
+Node: longline51697
+Node: reply52835
+Node: forward55844
+Node: resend56436
+Node: shortcut57617
+Node: mark-b-comp61647
+Node: pgp-key64061
+Node: anonymous64636
+Node: Marks65613
+Node: unread mark66756
+Node: delete mark67628
+Node: refile mark69213
+Node: target mark70206
+Node: escape mark71326
+Node: unmark71841
+Node: mark change72458
+Node: sync73323
+Node: off-line74016
+Node: mew-mark75283
+Node: Refile75811
+Node: by-folder76959
+Node: by-alist78141
+Node: by-thread79795
+Node: by-from-folder80411
+Node: by-from81365
+Node: by-newsgroups82576
+Node: by-default82811
+Node: guess-rule83168
+Node: auto-refile84696
+Node: copy-msg86397
+Node: Virtual87266
+Node: selection88384
+Node: sorting88890
+Node: dialog90160
+Node: search90826
+Node: condition92009
+Node: dbsearch94130
+Node: keyword95012
+Node: thread95511
+Node: thread-op96317
+Node: Quit97633
+Node: Customize98056
+Node: summary-mode98744
+Node: message-mode101534
+Node: draft-mode105593
+Node: charset107688
+Node: highlight109318
+Node: hooks111370
+Node: pop114773
+Node: imap115951
+Node: nntp117048
+Node: smtp118243
+Node: config120148
+Node: config2125667
+Node: custom-misc126823
+Node: Tips127540
+Node: region128232
+Node: visiting128741
+Node: SSH129103
+Node: TLS/SSL129691
+Node: Stunnel130432
+Node: GnuTLS131770
+Node: TLS/SSL2133618
+Node: spam134781
+Node: spam2136537
+Node: addr-warn137653
+Node: biff138426
+Node: edit138908
+Node: xauth2139663
+Node: Convention140647
+Node: Implementation141689
+Node: Avail143148
+Node: obtain143397
+Node: ml143621
+Node: Copyright143800
+Node: Privacy Policy144808
+Node: Variable Index145013
+Node: Key Index161764
 
 End tag table
