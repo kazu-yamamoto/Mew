@@ -3335,12 +3335,18 @@ field as follows:
 
 @ifset ja
 アドレスを書くべきフィールドでは、@samp{C-cTAB} でドメインを補完します。
-補完の候補は @samp{mew-mail-domain-list} から選ばれます。
+補完の候補は @samp{mew-mail-domain-list} から選ばれます。ここでは、次
+のように設定されているとします。
 @end ifset
 @ifset en
 On a field where addresses are written, use @samp{C-cTAB} for domain
 completion. Candidates are selected from @samp{mew-mail-domain-list}.
+Suppose that it is set as follows:
 @end ifset
+
+@lisp
+(setq mew-mail-domain-list '("example.org" "example.jp" "mew.org"))
+@end lisp
 
 @example
 To: kazu@@@samp{C-cTAB}
@@ -3351,7 +3357,7 @@ To: kazu@@@samp{C-cTAB}
 @samp{mew-mail-domain-list} の最初のドメイン名が挿入されます。
 @end ifset
 @ifset en
-If you try to complete just after "@@" as up above, the first domain of
+If you try to complete just after "@@" as above, the first domain of
 @samp{mew-mail-domain-list} is inserted.
 @end ifset
 
@@ -3380,7 +3386,7 @@ If a single candidate can be determined, it is inserted.
 @end ifset
 
 @example
-To: kazu@@example.j@samp{C-cTAB}
+To: kazu@@m@samp{C-cTAB}
 @end example
 
 @ifset ja
@@ -3391,7 +3397,7 @@ The above example gives:
 @end ifset
 
 @example
-To: kazu@@example.jp
+To: kazu@@mew.org
 @end example
 
 @ifset ja
