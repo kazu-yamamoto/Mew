@@ -234,7 +234,7 @@ File: mew.info, Node: configuration, Next: password, Prev: folder convention, Up
 Configuration
 =============
 
-To execute Mew, the following are necessary either in the site
+To execute Mew, the following is necessary either in the site
 configuration file or in your "~/.emacs".
 
      (autoload 'mew "mew" nil t)
@@ -271,7 +271,7 @@ incorrectly.
 When booting, Mew reads the file "~/.mew.el". All Mew configurations
 should be written in this file.
 
-To configure your e-mail address, the following are necessary.
+To configure your e-mail address, the following is necessary.
 
      ;; (setq mew-name "your name") ;; (user-full-name)
      ;; (setq mew-user "user name of e-mail address") ;; (user-login-name)
@@ -281,14 +281,14 @@ To send e-mail messages by SMTP, the following is necessary.
 
      (setq mew-smtp-server "your SMTP server")  ;; if not localhost
 
-If you want to use POP to receive e-mail messages, the following are
+If you want to use POP to receive e-mail messages, the following is
 necessary.
 
      ;; (setq mew-pop-user "your POP account")  ;; (user-login-name)
      (setq mew-pop-server "your POP server")    ;; if not localhost
 
 If you want to use a local mailbox to receive e-mail messages, the
-following are necessary.
+following is necessary.
 
      ;; To use local mailbox "mbox" or "maildir" instead of POP
      (setq mew-mailbox-type 'mbox)
@@ -297,14 +297,14 @@ following are necessary.
      ;; If /path/to/mbox is a file, it means "mbox".
      ;; If /path/to/mbox is a directory, it means "maildir".
 
-If you want to use IMAP to receive e-mail messages, the following are
+If you want to use IMAP to receive e-mail messages, the following is
 necessary.
 
      (setq mew-proto "%")
      ;; (setq mew-imap-user "your IMAP account")  ;; (user-login-name)
      (setq mew-imap-server "your IMAP server")    ;; if not localhost
 
-To read and/or write articles of NetNews, the following are necessary.
+To read and/or write articles of NetNews, the following is necessary.
 
      ;; (setq mew-nntp-user "your NNTP account")
      (setq mew-nntp-server "your NNTP server")
@@ -743,27 +743,27 @@ signed after encrypting the body.  It is likely that some part of the
 latter message was first signed then the body was encrypted.
 
 If some parts or the entire body is encrypted, Mew asks you to input
-your pass-phrase to get plain text. Please refer to *Note password::
-to know what you should pay attention when inputting pass-phrase. The
-pass-phrase is used to decrypt your secret key. The secret key is then
+your passphrase to get plain text. Please refer to *Note password:: to
+know what you should pay attention when inputting passphrase. The
+passphrase is used to decrypt your secret key. The secret key is then
 used to decrypt cipher text.
 
-To visualize a cipher message, you need to input your pass-phrase
-every time you encounter cipher text. This is because Mew does not
-cache pass-phrases anywhere for security reasons. If you feel this is
-inconvenient, you can configure Mew to cache your pass-phrase. Please
+To visualize a cipher message, you need to input your passphrase every
+time you encounter cipher text. This is because Mew does not cache
+passphrases anywhere for security reasons. If you feel this is
+inconvenient, you can configure Mew to cache your passphrase. Please
 refer to *Note password:: for more information.
 
 Since decrypted messages are cached for a while, you may not be asked
-for your pass-phrase at the next time you display the message, even if
-you are not using the pass-phrase cache.
+for your passphrase at the next time you display the message, even if
+you are not using the passphrase cache.
 
 To verify signatures, senders' public keys are used. Hence you are not
-asked to type your pass-phrase.
+asked to type your passphrase.
 
 Since Mew automatically verifies signatures and/or decrypts cipher
-text with a pass-phrase, it is likely that users do not notice that
-the original message has signatures and/or which parts were encrypted.
+text with a passphrase, it is likely that users do not notice that the
+original message has signatures and/or which parts were encrypted.
 
 To inform users the results of verification of signatures or which
 parts were decrypted, Mew inserts the X-Mew: field in the header as
@@ -818,7 +818,7 @@ typing `C-cC-v' in Summary mode. If you want to use those PGPs, you
 should set the command name of PGPv2, PGPv5, and GNUPG to
 `mew-prog-pgp2', `mew-prog-pgp5', and `mew-prog-gpg',
 respectively. Also, set the default PGP name to `mew-prog-pgp'. Note
-that pass-phrases are cached independently for each PGP.
+that passphrases are cached independently for each PGP.
 
 Old fashioned PGP messages cannot be processed automatically. You can
 decrypt and/or verify this kind messages with `C-cC-z'.
@@ -2435,20 +2435,20 @@ This section explains the method for signing or encrypting "text only"
 messages with PGP or S/MIME. The following commands are explained.
 
 `C-cC-s'
-     Sign the entire draft. Input your pass-phrase.
+     Sign the entire draft. Input your passphrase.
 `C-cC-e'
      Encrypt the entire draft.
 `C-cC-b'
-     Sign, and then encrypt the entire draft. Input your pass-phrase.
+     Sign, and then encrypt the entire draft. Input your passphrase.
 `C-cC-r'
-     Encrypt, and then sign the entire draft. Input your pass-phrase.
+     Encrypt, and then sign the entire draft. Input your passphrase.
 
 To encrypt a message, receivers' public keys are used. On the other
 hand, your secret key is used to sign a message, and so you need to
-input your pass-phrase when applying the signature. Note that if you
-are using the pass-phrase cache or the master password mechanism and
-there are pass-phrases presently cached, you do not have to type your
-pass-phrase (*Note password::).
+input your passphrase when applying the signature. Note that if you
+are using the passphrase cache or the master password mechanism and
+there are passphrases presently cached, you do not have to type your
+passphrase (*Note password::).
 
 These commands create a PGP/MIME message by default. If you want to
 use S/MIME, configure as follows:
@@ -2461,8 +2461,8 @@ We can consider that these four commands above are shortcut methods of
 mark based composing described in the next section.
 
 To sign a message, type `C-cC-s'. When signing, because your secret
-key is needed to be decrypted, you may be asked for your pass-phrase
-if it is not cached. Created messages are stored in +queue or +postq.
+key is needed to be decrypted, you may be asked for your passphrase if
+it is not cached. Created messages are stored in +queue or +postq.
 
 Your secret key is identified in From: address. If From: does not
 exist, your default secret key is selected. When you want to specify a
@@ -2472,7 +2472,7 @@ secret key that is not identified the address of From:, type
 
 To encrypt a message, type `C-cC-e'. A message is encrypted with
 public keys identified with the addresses on To: and Cc:. Since this
-is encryption only, you are not asked for your pass-phrase. Created
+is encryption only, you are not asked for your passphrase. Created
 cipher messages are stored in +queue.
 
 This message is encrypted with your public key in addition to those of
@@ -3912,11 +3912,11 @@ Here is a list of expression elements. (In the strong order)
 `<pattern1> | <pattern2>'
      Match if <pattern1> OR <pattern2>.
 
-If `mewl' is built with utf8proc, it compares by the Unicode rules.
-`=' and `!=' apply Unicode case folding, so "Straße" matches "STRASSE"
-and "Ä" matches "ä"; `!=' excludes accordingly more.  With every
-operator, precomposed and decomposed characters (NFC and NFD) are
-taken to be the same. If configure is given
+If `mewl' is built with utf8proc, it performs comparisons using
+Unicode rules.  `=' and `!=' apply Unicode case folding, so "Straße"
+matches "STRASSE" and "Ä" matches "ä"; `!=' excludes accordingly more.
+With every operator, precomposed and decomposed characters (NFC and
+NFD) are taken to be the same. If configure is given
 `--enable-utf8proc-char-fold', `=' and `!=' also ignore differences
 such as width. Without utf8proc, or when a value is not valid UTF-8,
 the comparison is byte by byte, and only ASCII letters match
@@ -6545,108 +6545,108 @@ Node: Emacsen4159
 Node: modes4376
 Node: folder convention5143
 Node: configuration8195
-Node: password10962
-Node: start15264
-Node: Viewing16432
-Node: singlepart17728
-Node: multipart19217
-Node: analysis22448
-Node: cipher-viewing26391
-Node: retrieving31420
-Node: moving35429
-Node: sum-write38077
-Node: features40454
-Node: status-update42934
-Node: invalid43959
-Node: Composing46157
-Node: header48205
-Node: cheader49205
-Node: addr-comp51007
-Node: addrbook52885
-Node: auto-alias56078
-Node: addr-comp157799
-Node: addr-comp260221
-Node: send62438
-Node: cite65530
-Node: mime-comp67776
-Node: charset-guess75123
-Node: longline78810
-Node: reply80640
-Node: forward84458
-Node: resend85331
-Node: shortcut87404
-Node: mark-b-comp93543
-Node: pgp-key96508
-Node: anonymous97389
-Node: Marks98956
-Node: unread mark100600
-Node: delete mark102105
-Node: refile mark104349
-Node: target mark105960
-Node: escape mark107716
-Node: unmark108571
-Node: mark change109550
-Node: sync110993
-Node: off-line112170
-Node: mew-mark114020
-Node: Refile114742
-Node: by-folder116602
-Node: by-alist118499
-Node: by-thread120579
-Node: by-from-folder121431
-Node: by-from122788
-Node: by-newsgroups124366
-Node: by-default124701
-Node: guess-rule125155
-Node: auto-refile126941
-Node: copy-msg129153
-Node: Virtual130421
-Node: selection132080
-Node: sorting132775
-Node: dialog134610
-Node: search135739
-Node: condition137820
-Node: dbsearch140649
-Node: keyword141863
-Node: thread142720
-Node: thread-op143980
-Node: Quit146150
-Node: Customize146699
-Node: summary-mode147514
-Node: message-mode151674
-Node: draft-mode157268
-Node: charset160235
-Node: highlight162441
-Node: hooks165417
-Node: pop169882
-Node: imap171707
-Node: nntp173403
-Node: smtp174903
-Node: config177634
-Node: config2184756
-Node: custom-misc186274
-Node: Tips187295
-Node: region188058
-Node: visiting188748
-Node: SSH189278
-Node: TLS/SSL190244
-Node: Stunnel191270
-Node: GnuTLS193308
-Node: TLS/SSL2196653
-Node: spam198257
-Node: spam2200553
-Node: addr-warn201884
-Node: biff203012
-Node: edit203770
-Node: xauth2205039
-Node: Convention206481
-Node: Implementation208551
-Node: Avail210911
-Node: obtain211218
-Node: ml211510
-Node: Copyright211786
-Node: Privacy Policy213735
-Node: Variable Index213997
-Node: Key Index230761
+Node: password10956
+Node: start15258
+Node: Viewing16426
+Node: singlepart17722
+Node: multipart19211
+Node: analysis22442
+Node: cipher-viewing26385
+Node: retrieving31403
+Node: moving35412
+Node: sum-write38060
+Node: features40437
+Node: status-update42917
+Node: invalid43942
+Node: Composing46140
+Node: header48188
+Node: cheader49188
+Node: addr-comp50990
+Node: addrbook52868
+Node: auto-alias56061
+Node: addr-comp157782
+Node: addr-comp260204
+Node: send62421
+Node: cite65513
+Node: mime-comp67759
+Node: charset-guess75106
+Node: longline78793
+Node: reply80623
+Node: forward84441
+Node: resend85314
+Node: shortcut87387
+Node: mark-b-comp93517
+Node: pgp-key96482
+Node: anonymous97363
+Node: Marks98930
+Node: unread mark100574
+Node: delete mark102079
+Node: refile mark104323
+Node: target mark105934
+Node: escape mark107690
+Node: unmark108545
+Node: mark change109524
+Node: sync110967
+Node: off-line112144
+Node: mew-mark113994
+Node: Refile114716
+Node: by-folder116576
+Node: by-alist118473
+Node: by-thread120553
+Node: by-from-folder121405
+Node: by-from122762
+Node: by-newsgroups124340
+Node: by-default124675
+Node: guess-rule125129
+Node: auto-refile126915
+Node: copy-msg129127
+Node: Virtual130395
+Node: selection132054
+Node: sorting132749
+Node: dialog134584
+Node: search135713
+Node: condition137794
+Node: dbsearch140634
+Node: keyword141848
+Node: thread142705
+Node: thread-op143965
+Node: Quit146135
+Node: Customize146684
+Node: summary-mode147499
+Node: message-mode151659
+Node: draft-mode157253
+Node: charset160220
+Node: highlight162426
+Node: hooks165402
+Node: pop169867
+Node: imap171692
+Node: nntp173388
+Node: smtp174888
+Node: config177619
+Node: config2184741
+Node: custom-misc186259
+Node: Tips187280
+Node: region188043
+Node: visiting188733
+Node: SSH189263
+Node: TLS/SSL190229
+Node: Stunnel191255
+Node: GnuTLS193293
+Node: TLS/SSL2196638
+Node: spam198242
+Node: spam2200538
+Node: addr-warn201869
+Node: biff202997
+Node: edit203755
+Node: xauth2205024
+Node: Convention206466
+Node: Implementation208536
+Node: Avail210896
+Node: obtain211203
+Node: ml211495
+Node: Copyright211771
+Node: Privacy Policy213720
+Node: Variable Index213982
+Node: Key Index230746
 
 End tag table

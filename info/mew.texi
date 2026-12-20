@@ -579,7 +579,7 @@ Mew を起動するには、組織の設定ファイルか自分の "~/.emacs" �
 が必要です。
 @end ifset
 @ifset en
-To execute Mew, the following are necessary either in the site
+To execute Mew, the following is necessary either in the site
 configuration file or in your "~/.emacs".
 @end ifset
 
@@ -647,7 +647,7 @@ should be written in this file.
 メールアドレスを指定するために、以下の設定が必要です。
 @end ifset
 @ifset en
-To configure your e-mail address, the following are necessary.
+To configure your e-mail address, the following is necessary.
 @end ifset
 
 @lisp
@@ -671,7 +671,7 @@ To send e-mail messages by SMTP, the following is necessary.
 POP を使ってメッセージを受信する場合は、以下の設定が必要です。
 @end ifset
 @ifset en
-If you want to use POP to receive e-mail messages, the following are
+If you want to use POP to receive e-mail messages, the following is
 necessary.
 @end ifset
 
@@ -686,7 +686,7 @@ necessary.
 @end ifset
 @ifset en
 If you want to use a local mailbox to receive e-mail messages, the
-following are necessary.
+following is necessary.
 @end ifset
 
 @lisp
@@ -702,7 +702,7 @@ following are necessary.
 IMAP を使ってメッセージを受信する場合は、以下の設定が必要です。
 @end ifset
 @ifset en
-If you want to use IMAP to receive e-mail messages, the following are
+If you want to use IMAP to receive e-mail messages, the following is
 necessary.
 @end ifset
 
@@ -716,7 +716,7 @@ necessary.
 ニュースを読み書きする場合は、以下の設定が必要です。
 @end ifset
 @ifset en
-To read and/or write articles of NetNews, the following are necessary.
+To read and/or write articles of NetNews, the following is necessary.
 @end ifset
 
 @lisp
@@ -1817,8 +1817,8 @@ latter message was first signed then the body was encrypted.
 @end ifset
 @ifset en
 If some parts or the entire body is encrypted, Mew asks you to input
-your pass-phrase to get plain text. Please refer to @ref{password} to know
-what you should pay attention when inputting pass-phrase. The pass-phrase
+your passphrase to get plain text. Please refer to @ref{password} to know
+what you should pay attention when inputting passphrase. The passphrase
 is used to decrypt your secret key. The secret key is then used to
 decrypt cipher text.
 @end ifset
@@ -1830,10 +1830,10 @@ decrypt cipher text.
 とも可能です。詳しくは、@xref{password} を参照して下さい。
 @end ifset
 @ifset en
-To visualize a cipher message, you need to input your pass-phrase
+To visualize a cipher message, you need to input your passphrase
 every time you encounter cipher text. This is because Mew does not
-cache pass-phrases anywhere for security reasons. If you feel this is
-inconvenient, you can configure Mew to cache your pass-phrase. Please
+cache passphrases anywhere for security reasons. If you feel this is
+inconvenient, you can configure Mew to cache your passphrase. Please
 refer to @ref{password} for more information.
 @end ifset
 
@@ -1844,8 +1844,8 @@ refer to @ref{password} for more information.
 @end ifset
 @ifset en
 Since decrypted messages are cached for a while, you may not be asked
-for your pass-phrase at the next time you display the message, even if
-you are not using the pass-phrase cache.
+for your passphrase at the next time you display the message, even if
+you are not using the passphrase cache.
 @end ifset
 
 @ifset ja
@@ -1854,7 +1854,7 @@ you are not using the pass-phrase cache.
 @end ifset
 @ifset en
 To verify signatures, senders' public keys are used. Hence you are not
-asked to type your pass-phrase.
+asked to type your passphrase.
 @end ifset
 
 @ifset ja
@@ -1865,7 +1865,7 @@ Mew は自動的に電子署名を検証したり、入力されたパスフレ�
 @end ifset
 @ifset en
 Since Mew automatically verifies signatures and/or decrypts cipher
-text with a pass-phrase, it is likely that users do not notice that
+text with a passphrase, it is likely that users do not notice that
 the original message has signatures and/or which parts were encrypted.
 @end ifset
 
@@ -1991,7 +1991,7 @@ typing @samp{C-cC-v} in Summary mode. If you want to use those PGPs, you
 should set the command name of PGPv2, PGPv5, and GNUPG to
 @samp{mew-prog-pgp2}, @samp{mew-prog-pgp5}, and @samp{mew-prog-gpg},
 respectively. Also, set the default PGP name to
-@samp{mew-prog-pgp}. Note that pass-phrases are cached independently for
+@samp{mew-prog-pgp}. Note that passphrases are cached independently for
 each PGP.
 @end ifset
 
@@ -5966,13 +5966,13 @@ messages with PGP or S/MIME. The following commands are explained.
 @end ifset
 @ifset en
 @item C-cC-s
-Sign the entire draft. Input your pass-phrase.
+Sign the entire draft. Input your passphrase.
 @item C-cC-e
 Encrypt the entire draft.
 @item C-cC-b
-Sign, and then encrypt the entire draft. Input your pass-phrase.
+Sign, and then encrypt the entire draft. Input your passphrase.
 @item C-cC-r
-Encrypt, and then sign the entire draft. Input your pass-phrase.
+Encrypt, and then sign the entire draft. Input your passphrase.
 @end ifset
 @end table
 
@@ -5986,10 +5986,10 @@ Encrypt, and then sign the entire draft. Input your pass-phrase.
 @ifset en
 To encrypt a message, receivers' public keys are used. On the other
 hand, your secret key is used to sign a message, and so you need to
-input your pass-phrase when applying the signature. Note that if you
-are using the pass-phrase cache or the master password mechanism and
-there are pass-phrases presently cached, you do not have to type your
-pass-phrase (@pxref{password}).
+input your passphrase when applying the signature. Note that if you
+are using the passphrase cache or the master password mechanism and
+there are passphrases presently cached, you do not have to type your
+passphrase (@pxref{password}).
 @end ifset
 
 @ifset ja
@@ -6029,7 +6029,7 @@ mark based composing described in the next section.
 @end ifset
 @ifset en
 To sign a message, type @samp{C-cC-s}. When signing, because your secret
-key is needed to be decrypted, you may be asked for your pass-phrase if
+key is needed to be decrypted, you may be asked for your passphrase if
 it is not cached. Created messages are stored in +queue or +postq.
 @end ifset
 
@@ -6055,7 +6055,7 @@ secret key that is not identified the address of From:, type
 @ifset en
 To encrypt a message, type @samp{C-cC-e}. A message is encrypted with
 public keys identified with the addresses on To: and Cc:. Since this is
-encryption only, you are not asked for your pass-phrase. Created cipher
+encryption only, you are not asked for your passphrase. Created cipher
 messages are stored in +queue.
 @end ifset
 
@@ -9515,7 +9515,8 @@ Match if <pattern1> OR <pattern2>.
 ASCII の英字だけです。@samp{head} は、いずれの場合もそのまま比較します。
 @end ifset
 @ifset en
-If @samp{mewl} is built with utf8proc, it compares by the Unicode rules.
+If @samp{mewl} is built with utf8proc, it performs comparisons using
+Unicode rules.
 @samp{=} and @samp{!=} apply Unicode case folding, so "Straße" matches
 "STRASSE" and "Ä" matches "ä"; @samp{!=} excludes accordingly more.
 With every operator, precomposed and decomposed characters (NFC and
