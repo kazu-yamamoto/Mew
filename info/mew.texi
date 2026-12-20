@@ -293,8 +293,8 @@ the name.
 @end ifset
 
 @ifset ja
-Emacs 27.1 以降を使って下さい。これらより前のバージョンや XEmacs は、サ
-ポートしていません。
+Emacs 27.1 以降を使って下さい。これより前のバージョンや XEmacs は、サポ
+ートしていません。
 @end ifset
 @ifset en
 Please use Emacs 27.1 or later. Mew doesn't support earlier versions
@@ -904,7 +904,7 @@ check your configuration, your passwords could be stolen.
 @ifset ja
 Mew のマスターパスワード機能は Mew 独自のものですが、Emacs には
 auth-source と呼ばれるパスワードマネージャが含まれています。
-auth-source は .netrc 形式のテキストファイル、GNOME Keyring, macOS
+auth-source は .netrc 形式のテキストファイル、GNOME Keyring、macOS
 Keychain といった、プラットフォームが提供するパスワード保存機能にも対
 応しています。
 @end ifset
@@ -1552,10 +1552,10 @@ Multipart/Alternative の取り扱い。Multipart/Alternative であるメッセ
 トを表示する。@samp{nil} なら、通常のマルチパートとして表示する。初期値
 は @samp{t}。
 @item mew-use-text/html
-Text/Html の取扱い。@samp{nil} の場合は HTML を解析せずに表示。それ以外
+Text/Html の取り扱い。@samp{nil} の場合は HTML を解析せずに表示。それ以外
 なら HTML を解析して表示。初期値は @samp{nil}。
 @item mew-use-text/xml
-Text/Xml の取扱い。@samp{nil} の場合は XML を解析せずに表示。それ以外
+Text/Xml の取り扱い。@samp{nil} の場合は XML を解析せずに表示。それ以外
 なら XML を解析して表示。初期値は @samp{nil}。
 @end ifset
 @ifset en
@@ -1978,10 +1978,10 @@ tries to fetch them.
 @end ifset
 
 @ifset ja
-Mew では PGPv2、PGPv5、GNUPG に対応しています。これらは Summary モードに
+Mew では PGPv2、PGPv5、GnuPG に対応しています。これらは Summary モードに
 おいて、@samp{C-cC-v} で切替え可能です。これら複数の PGP を使いたい人は
 @samp{mew-prog-pgp2}、@samp{mew-prog-pgp5}、@samp{mew-prog-gpg} に対し、
-それぞれ PGPv2、PGPv5、GNUPG のコマンド名を設定して下さい。また、Mew の
+それぞれ PGPv2、PGPv5、GnuPG のコマンド名を設定して下さい。また、Mew の
 起動直後に利用する PGP のコマンド名を @samp{mew-prog-pgp} に設定して下さ
 い。なおパスフレーズは、それぞれの PGP に対し独立に保存されます。
 @end ifset
@@ -2316,7 +2316,7 @@ automatically displays the differences.
 @end ifset
 
 @ifset ja
-"()" 内がデフォルトのフォルダです。単に @samp{RET} を押し "+" を入力する
+"()" 内がデフォルトのフォルダです。"+" だけの状態で単に @samp{RET} を押す
 と、デフォルトのフォルダを入力したものとして扱われます。
 @end ifset
 @ifset en
@@ -2404,7 +2404,7 @@ Folder name (+inbox): ()
 @end example
 
 @ifset ja
-編集領域に現れた "()" が、検索モードに移行したことを表わしています。ここ
+編集可能領域に現れた "()" が、検索モードに移行したことを表わしています。ここ
 で文字を入力していくと、マッチした候補が "()" の中に表示されます。以下は 
 "mew" で検索したときの例です。
 @end ifset
@@ -2420,7 +2420,7 @@ Folder name (+inbox): (+work/mew-release) mew
 
 @ifset ja
 候補を確定する際には、@samp{RET} を入力して下さい。そうすると検索モード
-を抜けて、編集領域にこの候補が表示されます。
+を抜けて、編集可能領域にこの候補が表示されます。
 @end ifset
 @ifset en
 To select the matched candidate, type @samp{RET}. Then the search mode
@@ -2440,8 +2440,8 @@ Typing @samp{RET} again means that you decide the folder.
 
 @ifset ja
 検索対象となるフォルダの一覧は、ケースと修飾子の組で決定されます。
-@samp{C-s} や @samp{C-r} で検索モードに移るときに編集領域にある文字列か
-ら、ケースと修飾子が切り出され、フォルダの一覧が決定される訳です。
+@samp{C-s} や @samp{C-r} で検索モードに移るときに編集可能領域にある文字列
+から、ケースと修飾子が切り出され、フォルダの一覧が決定される訳です。
 @end ifset
 @ifset en
 A list of folders to be searched is decided by a combination of "case"
@@ -2502,7 +2502,7 @@ Header モードに入る。@xref{resend} を参照のこと。
 @item F
 @samp{*} マークの付いたメッセージを第 3 者に転送する。Draft モードに草稿
 が用意され、@samp{*} マークの付いたメッセージが自動的に添付される。詳し
-くは @xref{target mark} を参照のこと。@xref{forward} を参照のこと。
+くは @xref{target mark} と @xref{forward} を参照のこと。
 @end ifset
 @ifset en
 @item w
@@ -2972,8 +2972,8 @@ If you want to decode messages strictly, set @samp{mew-decode-broken} to
 @end ifset
 
 @ifset ja
-次のようなメッセージは、charset で指示されている文字コードと実際の文字が異
-なるため、文字化けを起こします。
+次のようなメッセージは、charset で指示されている文字コードと実際の文字コー
+ドが異なるため、文字化けを起こします。
 @end ifset
 @ifset en
 The following message is displayed as a mess since the character set
@@ -3380,7 +3380,7 @@ If a single candidate can be determined, it is inserted.
 @end ifset
 
 @example
-To: kazu@@w@samp{C-cTAB}
+To: kazu@@example.j@samp{C-cTAB}
 @end example
 
 @ifset ja
@@ -3958,7 +3958,7 @@ To: piglet@@example.org,
 @end example
 
 @ifset ja
-"@@" で終わる文字列は強制的に展開します。たとえば、以下のように似たような 
+"@@" で終わる文字列は強制的に展開します。たとえば、以下のように似たような
 短縮名があった場合を考えて下さい。
 @end ifset
 @ifset en
@@ -4336,7 +4336,7 @@ Would you like to play with me next Sunday?
 
 @ifset ja
 たとえば、@samp{C-cC-m} でこのメッセージを +queue あるいは +postq に入れ
-ると、メッセージは以下のように加工されています。
+ると、メッセージは以下のように加工されます。
 @end ifset
 @ifset en
 This message is modified as follows, for example, if it is put into
@@ -4617,7 +4617,7 @@ Date: Wed, 23 Jul 1997 11:40:50 +0900
 @ifset ja
 Draft モードでは Message モードに表示されているものならなんでも引用でき
 ます。つまり、複数のメッセージを簡単に引用できるのです。引用したいメッセー
-ジを表示させて、本文を引用する手順を、引用したいメッセージの回数だけ繰り
+ジを表示させて、本文を引用する手順を、引用したいメッセージの数だけ繰り
 返して下さい。そのための 3 分割です。
 @end ifset
 @ifset en
@@ -4760,7 +4760,7 @@ the region below "attachments" @samp{attachments}
 @end itemize
 
 @ifset ja
-Draft モードでは、リージョンによってキー割当が違います。
+Draft モードでは、領域によってキー割当が違います。
 @end ifset
 @ifset en
 In Draft mode, the key bindings differ according to the region.
@@ -5079,8 +5079,8 @@ overwritten when encrypted as described in @ref{mark-b-comp}.
 Content-Disposition:、つまり、受信者がそのパートを保存する際のファイル
 名です。Content-Disposition: の値があれば、それが表示されます。なけれ
 ば、コピーしたファイル名に @samp{*} を付加して表示します。ファイルをコ
-ピーした際の Content-Disposition: の値は、コピーしたファイル名が指定さ
-れています。ただし、Message/* と Multipart/* には Content-Disposition: 
+ピーした際の Content-Disposition: の値には、コピーしたファイル名が設定
+されます。ただし、Message/* と Multipart/* には Content-Disposition:
 は設定されません。Message/* の Content-Disposition: を指定するには、
 @samp{P} を利用して下さい。
 @end ifset
@@ -5239,7 +5239,7 @@ is @samp{C-x RET l}.
 たとえば、日本語の環境では、国際化 Emacs は ISO-2022-JP、EUC-JP、そして、
 Shift_JIS を見事に推測し、日本語用の内部表現に変換してバッファに格納しま
 す。Mew はこの内部表現から、配送時の文字コードとして ISO-2022-JP を選択
-します。つまり、ファイルの文字コードが EUC-JP や Shift-JIS であっても、
+します。つまり、ファイルの文字コードが EUC-JP や Shift_JIS であっても、
 配送用の ISO-2022-JP に自動的に変換されます。そこでユーザは、添付するファ
 イルの文字コードを気にすることなしに、ファイルを添付可能です。
 @end ifset
@@ -5364,7 +5364,7 @@ Text/Plain and defined "flowed" as a value of the "format" parameter.
 @end ifset
 
 @ifset ja
-このおかげで、送り側で長い行を目印を付けて折り返し、受け取り側で長い行
+このおかげで、送り側で長い行に目印を付けて折り返し、受け取り側で長い行
 に戻せるようになりました。ユーザの目から見れば、メッセージに長い行を気
 軽に書いてもよくなったということです。
 @end ifset
@@ -5501,8 +5501,8 @@ reply message addresses are automatically generated.
 @end ifset
 
 @ifset ja
-Summary モードで @samp{a} や @samp{A} を使うと、新しい草稿が Draft mode
-に用意されます。To:、Cc:、Newsgroups: の値は、以下の三つの alist に従っ
+Summary モードで @samp{a} や @samp{A} を使うと、新しい草稿が Draft モー
+ドに用意されます。To:、Cc:、Newsgroups: の値は、以下の三つの alist に従っ
 て用意されます。
 @end ifset
 @ifset en
@@ -7482,8 +7482,8 @@ the targets of the operation.
 
 @ifset ja
 このため @samp{U*} で消去した @samp{*} マークを復活させるコマンドがあり
-ます。それは、@samp{M*} です。この方法は、復活できるマークは目に見えな
-いので分りにくいかもしれません。しかしながら、マークが消えているので、
+ます。それは、@samp{M*} です。この方法では、復活できるマークが目に見え
+ないので分りにくいかもしれません。しかしながら、マークが消えているので、
 そのメッセージは確実に目的の操作の対象になります。
 @end ifset
 @ifset en
@@ -8045,8 +8045,8 @@ To: pooh-lovers@@example.org
 @end example
 
 @ifset ja
-このように、To: や Cc: のアドレスが、フォルダ名の一番右側にマッチするも
-のがないか探すわけです。フォルダを階層化していない人が多いようですが、
+このように、To: や Cc: のアドレスに、一番右側の部分がマッチするフォル
+ダ名がないか探すわけです。フォルダを階層化していない人が多いようですが、
 Mew を使う限り、階層化しない手はありません。
 @end ifset
 @ifset en
@@ -8850,12 +8850,12 @@ copy messages to another world.
 @end ifset
 
 @ifset ja
-あるフォルダのメッセージをローカルフォルダへコピーしたくなることがあり
-ます。この場合 @samp{lc} を利用して下さい。@samp{lc} は、リモート・フォ
+あるフォルダのメッセージをローカル・フォルダへコピーしたくなることが
+あります。この場合 @samp{lc} を利用して下さい。@samp{lc} は、リモート・フォ
 ルダで実行された場合、キャッシュされたメッセージから、そのリモート・フォ
 ルダに特有の情報をヘッダから取り除き、ローカル・フォルダへコピーします。
-(@samp{lc} は、ローカルフォルダでも実行できます。この場合、同じ世界内で
-のコピーになります。)
+(@samp{lc} は、ローカル・フォルダでも実行できます。この場合、同じ世界
+内でのコピーになります。)
 @end ifset
 @ifset en
 You may want to copy a message to a local folder. For this, type
@@ -8895,7 +8895,7 @@ another.
 @table @samp
 @ifset ja
 @item lc
-あるフォルダのメッセージをローカルフォルダへコピーする。
+あるフォルダのメッセージをローカル・フォルダへコピーする。
 @item mlc
 @samp{*} の付いた複数のメッセージをローカル・フォルダへコピーする。
 @item li
@@ -8928,8 +8928,8 @@ Copy messages marked with @samp{*} to the server side of IMAP.
 @end ifset
 
 @ifset ja
-Virtual モードは、必要なメッセージを表示するための仮想的なフォルダであ
-り、「セレクション」と「スレッド」の2種類に分類できます。
+Virtual モードは、必要なメッセージを集めた仮想フォルダを表示するモー
+ドであり、「セレクション」と「スレッド」の2種類に分類できます。
 @end ifset
 @ifset en
 Virtual mode is a virtual folder and it consists of "selection" and
@@ -9393,8 +9393,9 @@ utf8proc も使
 列だけを入力して @samp{grep} が呼ばれた場合は、メールのファイルをそのままの
 形で検索するので、ASCII しか見つかりません。
 
-検索エンジンを使う @samp{k?} と @samp{k/} は、符号化を解いた後の内容に対
-して索引を作ります。よって、本文の非 ASCII の文字列はこちらで探して下さい。
+@samp{k?} と @samp{k/} が使う検索エンジンは、符号化を解いた後の内容に
+対して索引を作ります(索引は @samp{km} や @samp{kM} で作ります)。よって、
+本文の非 ASCII の文字列はこちらで探して下さい。
 @end ifset
 @ifset en
 With an expression such as @samp{subject=...}, @samp{?} and @samp{/}
@@ -9547,7 +9548,7 @@ from=kazu
 @end example
 
 @ifset ja
-(b) To: が mew、または、Cc: が mew であるメッセージ
+(b) To: に mew が含まれる、または、Cc: に mew が含まれるメッセージ
 @end ifset
 @ifset en
 (b) Messages whose To: contains "mew" OR Cc: contains "mew".
@@ -9558,7 +9559,7 @@ to=mew | cc=mew
 @end example
 
 @ifset ja
-(c) To: が mew、または、Cc: が mew で、かつ、from が kazu である
+(c) To: または Cc: に mew が含まれ、かつ、From: に kazu が含まれる
 メッセージ
 @end ifset
 @ifset en
@@ -9680,7 +9681,7 @@ The following explains each search engine.
 "mewest" を実行しても構いません。あるフォルダのインデックスを急いで更新
 したいなら @samp{km} でもよいでしょう。@samp{k?} と@samp{k/} の両方が利
 用できます。@samp{C-uk/}でフォルダを指定すると、サブディレクトリも検索
-になります。
+対象になります。
 @item Spotlight
 一度だけ @samp{kM} を実行する必要があります。@samp{km} は必要ありません。
 @samp{k?} と @samp{k/} の両方が利用できます。
@@ -9711,7 +9712,7 @@ is available.
 @ifset ja
 検索エンジンの初期値は、最初に見つかった利用できるものに自動的に設定さ
 れます。明示的に指定したい場合は、@samp{mew-search-method}
-に'est、'spotlight、'wds, 'google のどれかを指定して下さい。以下は、
+に'est、'spotlight、'wds、'google のどれかを指定して下さい。以下は、
 Hyper Estraier に設定する例です。
 @end ifset
 @ifset en
@@ -10607,7 +10608,7 @@ of displaying it in the Message buffer. For this, type @samp{C-cC-e}.
 @ifset ja
 Message バッファに画像を表示することもできます。
 Message バッファに表示している画像の拡大や縮小は @samp{C-xo} や @samp{h}等でカーソルを
-画像が表示されているウィンドウに移動し、@samp{i+} や @samp{i-} (emacs 28 までは @samp{+} や @samp{-}) を使います。
+画像が表示されているウィンドウに移動し、@samp{i+} や @samp{i-} (Emacs 28 までは @samp{+} や @samp{-}) を使います。
 また @samp{C-cC-e} を使い、外部のプログラムに表示させることも可能です。
 @end ifset
 @ifset en
@@ -10760,7 +10761,7 @@ If you want to set it to "xdg-open", for instance, do like this:
 @end lisp
 
 @ifset ja
-また Office 関連のアプリケーションに対し、@samp{SPC} などでは内容を表示
+また Office 関連のファイルに対し、@samp{SPC} などでは内容を表示
 せず、@samp{C-cC-e} では "wvHtml" などを使って Message バッファに表示す
 るには、以下のように設定します。
 @end ifset
@@ -11167,7 +11168,7 @@ ISO-8859-1 に収まるなら "iso-8859-1" を利用
 @samp{unify-8859-on-decoding-mode} を利用していない場合：
 @enumerate
 @item
-ISO-8859-1 と ISO-8859-15 のどちらにも収まる場合、@w{"}ISO-8859-1" を利用
+ISO-8859-1 と ISO-8859-15 のどちらにも収まる場合、@samp{mew-charset-latin} を利用
 @item
 ISO-8859-1 に収まるなら "iso-8859-1" を利用
 @item
@@ -11190,7 +11191,7 @@ If @samp{unify-8859-on-decoding-mode} is not used:
 @enumerate
 @item
 If both ISO-8859-1 and ISO-8859-15 can be used with no loss,
-@w{"}ISO-8859-1" is used.
+@samp{mew-charset-latin} is used.
 @item
 Use "iso-8859-1" if no loss.
 @item
@@ -11325,7 +11326,7 @@ button of the mouse. The default value is @samp{nil}.
 @end ifset
 
 @ifset ja
-@samp{mew-use-highlight-x-face} が @samp{t} で、ヘッダ中の X-Face: が
+@samp{mew-use-highlight-x-face} が @samp{t} の場合、ヘッダ中の X-Face: が
 Message モードでアイコン化されます。初期値は @samp{t} です。この機能を
 利用するには、@w{"}netpbm" と "compface" パッケージをインストールして下
 さい。
@@ -11741,7 +11742,7 @@ POP サーバから取得するメッセージの大きさの上限。初期値�
 引っ掛かったメッセージの全体を取得する方法については、@xref{retrieving} 
 を参照のこと。
 @item mew-pop-body-lines
-大きさの上限にひっかかったメッセージの本文を何行取得するかという値。初
+大きさの上限に引っ掛かったメッセージの本文を何行取得するかという値。初
 期値は 40。
 @item mew-pop-header-only
 POP でメッセージを取得する際に、ヘッダのみにするか、本文も取得するか。
@@ -12733,8 +12734,8 @@ Here is a summary of such commands.
 
 @ifset ja
 @samp{*}, @samp{$}, @samp{d}, @samp{u} は、直前に数字を入力することで、
-繰り返しの回数を指定することもできます。たとえば、@samp{3*} は 3 つのメー
-ルに @samp{*} マークを付けます。数字の前に @samp{C-u} は不要です。
+繰り返しの回数を指定することもできます。たとえば、@samp{3*} は 3 つのメッ
+セージに @samp{*} マークを付けます。数字の前に @samp{C-u} は不要です。
 @end ifset
 @ifset en
 Also you can specify a repeat count before you call @samp{*},
@@ -12929,7 +12930,7 @@ certificate authorities (CA).
 @end ifset
 
 @ifset ja
-信用する証明書を保存しておくディレクトリを "~/.certs" だとしましょう。
+信用する証明書を保存しておくディレクトリを "~/.certs" としましょう。
 ここに "openssl" の "certs" ディレクトリに付いてくる PEM 形式の証明書を
 "<ハッシュ>.0" という名前でコピーします。
 @end ifset
@@ -12941,7 +12942,7 @@ in the source of "openssl" to this directory. Each name should be
 @end ifset
 
 @ifset ja
-ここでは、PEM 形式の証明書のファイル名を "ca.pem" だとしましょう。「<ハッ
+ここでは、PEM 形式の証明書のファイル名を "ca.pem" としましょう。「<ハッ
 シュ>」は以下のように計算できます。
 @end ifset
 @ifset en
@@ -13099,7 +13100,7 @@ GnuTLS を使う場合は前述のとおり @samp{network-security-level} を設
 @samp{mew-ssl-verify-level} という変数を用いて証明書の検証レベルを設定
 していました。この変数で設定した場合との後方互換性を保つため、Mew は
 @samp{mew-ssl-verify-level} が @samp{0} の場合のみ、NSM による検証を
-行いません。これは、その case の Mew による接続のみに影響します。
+行いません。これは、そのケースの Mew による接続のみに影響します。
 @samp{mew-ssl-verify-level} のデフォルト値は @samp{1} となっています。
 @samp{0} 以外の値は、どれも同じ意味で、NSM が
 @samp{network-security-level} に従って検証します。ローカルにインストー
@@ -13252,7 +13253,7 @@ you have to configure variables according to @ref{TLS/SSL}.
 
 @ifset ja
 STARTTLS は、プロトコルの通常のポート番号と TLS 用のポート番号とを
-一致するように設定することで有効になります。たとえば、POP では以下のよ
+一致させるように設定することで有効になります。たとえば、POP では以下のよ
 うにします。
 @end ifset
 @ifset en
@@ -13419,7 +13420,7 @@ bogofilter -v -T -B $* | grep S
 @end example
 
 @ifset ja
-このスクリプト名を "bogo" だとしましょう。Summary モードで @samp{?} を
+このスクリプト名を "bogo" としましょう。Summary モードで @samp{?} を
 実行し、@samp{RET} を入力し、コマンド名に "bogo" を指定すれば、スパムに
 @samp{*} マークが付きます。あとは、@samp{md} + @samp{x} などで処理する
 といいでしょう。
@@ -13464,7 +13465,7 @@ policy. See a document in the bsfilter package.
 @vindex mew-ham-prog-args
 
 @ifset ja
-Summary モードで読んでいる現在のメッセージを、フィルターにスパムとして
+Summary モードで読んでいる現在のメッセージを、フィルタにスパムとして
 学習させるには @samp{ls} を使います。同様に、ハム(スパムでないメッセー
 ジ)として学習させるには @samp{lh} を利用して下さい。
 @end ifset
@@ -13476,7 +13477,7 @@ learn it as a ham (non-spam).
 
 @ifset ja
 両者のコマンドを使用するためには、4 つの変数を設定しておく必要があります。
-ここでは bogofilter を例題にとり、3 つの場合について説明します。
+ここでは bogofilter を例にとり、3 つの場合について説明します。
 @end ifset
 @ifset en
 To use these commands, you need to configure four variables in advance.
@@ -13484,7 +13485,7 @@ We consider bogofilter as an example and see three cases.
 @end ifset
 
 @ifset ja
-(1) ローカルのフィルターに学習させる場合：
+(1) ローカルのフィルタに学習させる場合：
 @end ifset
 @ifset en
 (1) To let your local filter learn:
@@ -13498,7 +13499,7 @@ We consider bogofilter as an example and see three cases.
 @end lisp
 
 @ifset ja
-(2) サーバ(<server>)側のフィルターに SSH 経由で学習させる場合：
+(2) サーバ(<server>)側のフィルタに SSH 経由で学習させる場合：
 @end ifset
 @ifset en
 (2) To let your filter on your <server> learn via SSH:
@@ -13512,7 +13513,7 @@ We consider bogofilter as an example and see three cases.
 @end lisp
 
 @ifset ja
-(3) ファイアウォール(<firewall>)の先のサーバ(<server>)のフィルターに
+(3) ファイアウォール(<firewall>)の先のサーバ(<server>)のフィルタに
 多段の SSH 経由で学習させる場合：
 @end ifset
 @ifset en
@@ -13673,7 +13674,7 @@ to @samp{mew-proto} and the "case" (@samp{mew-case}) on boot time.
 @end ifset
 
 @ifset ja
-以下の設定をすると、新規メッセージがない状態からある状態に変った際に、
+以下の設定をすると、新規メッセージがない状態からある状態に変わった際に、
 ビープ音が鳴ります。
 @end ifset
 @ifset en
@@ -13798,7 +13799,7 @@ The following is a summary of commands in Edit mode.
 @table @samp
 @ifset ja
 @item C-cC-c
-編集したメッセージを新しいメッセージに保存。
+編集したメッセージを新しいメッセージとして保存。
 @item C-cC-m
 @samp{C-cC-c}に同じ。
 @item その他
@@ -14014,12 +14015,12 @@ refer to RFC1855.
 @table @asis
 @ifset ja
 @item "mewl" と "mewencode" が必要なのはなぜ？
-Mew では、Summary mode でメッセージを取得している間や、一覧を再表示して
+Mew では、Summary モードでメッセージを取得している間や、一覧を再表示して
 いる間に、メッセージを読み進めることができます。これは、プログラムの制御
 の流れが複数必要であることを意味しています。Emacs で制御の流れを複数にす
 るには、サブプロセスを作るか、TCP コネクションを張るしか方法がありません
 (Emacs Lisp には light weight process がありません)。POP や SMTP には、
-TCP コネクションを使うので問題ありません。しかし、Summary mode の一覧を
+TCP コネクションを使うので問題ありません。しかし、Summary モードの一覧を
 再表示するためには、何かコマンドを起動しないといけません。これが、
 "mewl" が存在する理由です。"mewencode" が存在する理由は、単に速度のため
 です。MIME の符号化を Emacs Lisp で実装したところ、使い物にならないぐら
@@ -14027,15 +14028,15 @@ TCP コネクションを使うので問題ありません。しかし、Summary
 で実装されていれば、そちらを使います。)
 
 @item 文字列検索(@samp{C-s}、@samp{C-r})すると、行末にカーソルが飛ぶのはなぜ？
-Summary mode において、スレッド情報は表示されません。これは、Summary
-mode で表示されている行に関しては、表示する瞬間にスレッド情報に非表示
+Summary モードにおいて、スレッド情報は表示されません。これは、Summary
+モードで表示されている行に関しては、表示する瞬間にスレッド情報に非表示
 の属性を付けるからです。非表示の属性がついている部分は文字列検索の対象
-にはなりません。しかし、Summary mode に表示されていない行のスレッド情
+にはなりません。しかし、Summary モードに表示されていない行のスレッド情
 報は、非表示の属性がついていないため、検索の対象となります。そして、合
 致した行が表示される際に非表示の属性がついて、あたかも行末に合致したか
-のような錯覚を受けます。Summary mode 全体の行のスレッド情報には、キー
+のような錯覚に陥ります。Summary モード全体の行のスレッド情報には、キー
 の入力がない時間に非表示の属性が付きます。全体に非表示の属性が付くと、
-Summary mode のモードラインの右端にある @samp{*} マークが消えます。こ
+Summary モードのモードラインの右端にある @samp{*} マークが消えます。こ
 の状態では、文字列検索が直感通りに働きます。
 
 @item Mew 4.3 でファイルを添付すると MS のメールリーダでファイル名が認識できるようになりました

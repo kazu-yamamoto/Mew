@@ -119,8 +119,8 @@ File: mew.ja.info, Node: Emacsen, Next: modes, Prev: characteristic, Up: Overvie
 Emacs のバージョン
 ==================
 
-Emacs 27.1 以降を使って下さい。これらより前のバージョンや XEmacs は、
-サポートしていません。
+Emacs 27.1 以降を使って下さい。これより前のバージョンや XEmacs は、サ
+ポートしていません。
 
 
 
@@ -380,7 +380,7 @@ File: mew.ja.info, Node: password, Next: start, Prev: configuration, Up: Overvie
 
 Mew のマスターパスワード機能は Mew 独自のものですが、Emacs には
 auth-source と呼ばれるパスワードマネージャが含まれています。
-auth-source は .netrc 形式のテキストファイル、GNOME Keyring, macOS
+auth-source は .netrc 形式のテキストファイル、GNOME Keyring、macOS
 Keychain といった、プラットフォームが提供するパスワード保存機能にも対
 応しています。
 
@@ -645,11 +645,11 @@ MIME の解析を制御する
      パートを表示する。`nil' なら、通常のマルチパートとして表示する。
      初期値は `t'。
 `mew-use-text/html'
-     Text/Html の取扱い。`nil' の場合は HTML を解析せずに表示。それ以
-     外なら HTML を解析して表示。初期値は `nil'。
+     Text/Html の取り扱い。`nil' の場合は HTML を解析せずに表示。それ
+     以外なら HTML を解析して表示。初期値は `nil'。
 `mew-use-text/xml'
-     Text/Xml の取扱い。`nil' の場合は XML を解析せずに表示。それ以外
-     なら XML を解析して表示。初期値は `nil'。
+     Text/Xml の取り扱い。`nil' の場合は XML を解析せずに表示。それ以
+     外なら XML を解析して表示。初期値は `nil'。
 
 これらの変数に関する基本的なコマンドは、`.' です。このコマンドは、以下
 のように動きます。
@@ -792,10 +792,10 @@ X-Mew: フィールドは他にもさまざまな結果を伝えてくれます�
 ルドに加えて `mew-x-pgp-key-list' に指定されたフィールドも鍵 ID を切り
 出す対象とし、公開鍵の入手を試みます。
 
-Mew では PGPv2、PGPv5、GNUPG に対応しています。これらは Summary モード
+Mew では PGPv2、PGPv5、GnuPG に対応しています。これらは Summary モード
 において、`C-cC-v' で切替え可能です。これら複数の PGP を使いたい人は
 `mew-prog-pgp2'、`mew-prog-pgp5'、`mew-prog-gpg' に対し、それぞれ
-PGPv2、PGPv5、GNUPG のコマンド名を設定して下さい。また、Mew の起動直後
+PGPv2、PGPv5、GnuPG のコマンド名を設定して下さい。また、Mew の起動直後
 に利用する PGP のコマンド名を `mew-prog-pgp' に設定して下さい。なおパ
 スフレーズは、それぞれの PGP に対し独立に保存されます。
 
@@ -925,7 +925,7 @@ File: mew.ja.info, Node: moving, Next: sum-write, Prev: retrieving, Up: Viewing
 フォルダを移動した際に Summary モードの一覧が古いと判断した場合は、自
 動的に差分が追加表示されます。
 
-"()" 内がデフォルトのフォルダです。単に `RET' を押し "+" を入力すると、
+"()" 内がデフォルトのフォルダです。"+" だけの状態で単に `RET' を押すと、
 デフォルトのフォルダを入力したものとして扱われます。
 
 補完を利用するには、`TAB' や `SPC' を押して下さい。
@@ -958,22 +958,22 @@ File: mew.ja.info, Node: moving, Next: sum-write, Prev: retrieving, Up: Viewing
 
      Folder name (+inbox): ()
 
-編集領域に現れた "()" が、検索モードに移行したことを表わしています。こ
-こで文字を入力していくと、マッチした候補が "()" の中に表示されます。以
-下は "mew" で検索したときの例です。
+編集可能領域に現れた "()" が、検索モードに移行したことを表わしています。
+ここで文字を入力していくと、マッチした候補が "()" の中に表示されます。
+以下は "mew" で検索したときの例です。
 
      Folder name (+inbox): (+work/mew-release) mew
 
 候補を確定する際には、`RET' を入力して下さい。そうすると検索モードを抜
-けて、編集領域にこの候補が表示されます。
+けて、編集可能領域にこの候補が表示されます。
 
      Folder name (+inbox): +work/mew-release
 
 さらに `RET' を押せば、このフォルダが入力されたことになります。
 
 検索対象となるフォルダの一覧は、ケースと修飾子の組で決定されます。
-`C-s' や `C-r' で検索モードに移るときに編集領域にある文字列から、ケー
-スと修飾子が切り出され、フォルダの一覧が決定される訳です。
+`C-s' や `C-r' で検索モードに移るときに編集可能領域にある文字列から、
+ケースと修飾子が切り出され、フォルダの一覧が決定される訳です。
 
 
 
@@ -1011,8 +1011,7 @@ File: mew.ja.info, Node: sum-write, Next: features, Prev: moving, Up: Viewing
 `F'
      `*' マークの付いたメッセージを第 3 者に転送する。Draft モードに草
      稿が用意され、`*' マークの付いたメッセージが自動的に添付される。
-     詳しくは *Note target mark:: を参照のこと。*Note forward:: を参照
-     のこと。
+     詳しくは *Note target mark:: と *Note forward:: を参照のこと。
 
 エラーメッセージが返ってきたら、以下のコマンドで修正し再挑戦しましょう。
 
@@ -1184,7 +1183,7 @@ Mew ではできる限り復号化するよう試みます。そして、以下�
 analysis:: を参照)。
 
 次のようなメッセージは、charset で指示されている文字コードと実際の文字
-が異なるため、文字化けを起こします。
+コードが異なるため、文字化けを起こします。
 
      Content-Type: Text/Plain; charset=ISO-2022-JP
 
@@ -1337,7 +1336,7 @@ File: mew.ja.info, Node: cheader, Next: addr-comp, Prev: header, Up: Composing
 
 また、以下の補完が一意に定まれば、その候補を挿入します。
 
-     To: kazu@w`C-cTAB'
+     To: kazu@example.j`C-cTAB'
 
 上記の例は次のようになります。
 
@@ -1565,7 +1564,7 @@ Draft モードのヘッダ内で、かつ、アドレスを書くべきフィ�
              winnie-the-pooh@example.net
 
 "@" で終わる文字列は強制的に展開します。たとえば、以下のように似たよう
-な 短縮名があった場合を考えて下さい。
+な短縮名があった場合を考えて下さい。
 
      pooh:           winnie-the-pooh@example.net
      pooh-pooh:      pooh-pooh@example.org
@@ -1707,7 +1706,7 @@ File: mew.ja.info, Node: send, Next: cite, Prev: addr-comp2, Up: Composing
      // ピグレット
 
 たとえば、`C-cC-m' でこのメッセージを +queue あるいは +postq に入れる
-と、メッセージは以下のように加工されています。
+と、メッセージは以下のように加工されます。
 
      Date: Mon, 13 Mar 2000 19:49:50 +0900 (JST)
      Message-Id: <20000313.194950.59499544.piglet@example.org>
@@ -1810,8 +1809,8 @@ Message モードのテキストを引用するコマンドを以下に示しま
 
 Draft モードでは Message モードに表示されているものならなんでも引用で
 きます。つまり、複数のメッセージを簡単に引用できるのです。引用したいメッ
-セージを表示させて、本文を引用する手順を、引用したいメッセージの回数だ
-け繰り返して下さい。そのための 3 分割です。
+セージを表示させて、本文を引用する手順を、引用したいメッセージの数だけ
+繰り返して下さい。そのための 3 分割です。
 
 
 本文やヘッダの色付けがおかしくなった場合、`C-cC-l' を実行することで、
@@ -1858,7 +1857,7 @@ File: mew.ja.info, Node: mime-comp, Next: charset-guess, Prev: cite, Up: Composi
    * "----" から "attachments" までを「本文」
    * "attachments" より下を「添付領域」
 
-Draft モードでは、リージョンによってキー割当が違います。
+Draft モードでは、領域によってキー割当が違います。
 
 たとえば、`TAB' は以下のようになります。
 
@@ -2005,8 +2004,8 @@ mark-b-comp:: を参照して下さい。説明(Content-Description:)は `D' で
 Content-Disposition:、つまり、受信者がそのパートを保存する際のファイル
 名です。Content-Disposition: の値があれば、それが表示されます。なけれ
 ば、コピーしたファイル名に `*' を付加して表示します。ファイルをコ
-ピーした際の Content-Disposition: の値は、コピーしたファイル名が指定さ
-れています。ただし、Message/* と Multipart/* には Content-Disposition:
+ピーした際の Content-Disposition: の値には、コピーしたファイル名が設定
+されます。ただし、Message/* と Multipart/* には Content-Disposition:
 は設定されません。Message/* の Content-Disposition: を指定するには、
 `P' を利用して下さい。
 
@@ -2065,7 +2064,7 @@ ISO-8859-1 が選ばれます。
 たとえば、日本語の環境では、国際化 Emacs は ISO-2022-JP、EUC-JP、そし
 て、Shift_JIS を見事に推測し、日本語用の内部表現に変換してバッファに格
 納します。Mew はこの内部表現から、配送時の文字コードとして ISO-2022-JP
-を選択します。つまり、ファイルの文字コードが EUC-JP や Shift-JIS であっ
+を選択します。つまり、ファイルの文字コードが EUC-JP や Shift_JIS であっ
 ても、配送用の ISO-2022-JP に自動的に変換されます。そこでユーザは、添
 付するファイルの文字コードを気にすることなしに、ファイルを添付可能です。
 
@@ -2112,7 +2111,7 @@ File: mew.ja.info, Node: longline, Next: reply, Prev: charset-guess, Up: Composi
 折り返すべきだとされてきました。RFC 3676 で Text/Plain が拡張され、
 format パラメータに flowed という値が定義されました。
 
-このおかげで、送り側で長い行を目印を付けて折り返し、受け取り側で長い行
+このおかげで、送り側で長い行に目印を付けて折り返し、受け取り側で長い行
 に戻せるようになりました。ユーザの目から見れば、メッセージに長い行を気
 軽に書いてもよくなったということです。
 
@@ -2160,9 +2159,9 @@ File: mew.ja.info, Node: reply, Next: forward, Prev: longline, Up: Composing
 セージに返答しようとすると、To:、Cc:、Newsgroups: は自動的に用意されま
 す。
 
-Summary モードで `a' や `A' を使うと、新しい草稿が Draft modeに用意さ
-れます。To:、Cc:、Newsgroups: の値は、以下の三つの alist に従って用意
-されます。
+Summary モードで `a' や `A' を使うと、新しい草稿が Draft モードに用意
+されます。To:、Cc:、Newsgroups: の値は、以下の三つの alist に従って用
+意されます。
 
   1. もし `C-u' 付きで呼び出された場合、送信者/投稿者のみに返答する。
      この場合、`mew-reply-sender-alist' が利用される。
@@ -2939,8 +2938,8 @@ File: mew.ja.info, Node: unmark, Next: mark change, Prev: escape mark, Up: Marks
 ません。
 
 このため `U*' で消去した `*' マークを復活させるコマンドがあります。そ
-れは、`M*' です。この方法は、復活できるマークは目に見えないので分りに
-くいかもしれません。しかしながら、マークが消えているので、そのメッセー
+れは、`M*' です。この方法では、復活できるマークが目に見えないので分り
+にくいかもしれません。しかしながら、マークが消えているので、そのメッセー
 ジは確実に目的の操作の対象になります。
 
 `M*'
@@ -3164,8 +3163,8 @@ File: mew.ja.info, Node: by-folder, Next: by-alist, Prev: Refile, Up: Refile
 
      To: pooh-lovers@example.org
 
-このように、To: や Cc: のアドレスが、フォルダ名の一番右側にマッチする
-ものがないか探すわけです。フォルダを階層化していない人が多いようですが、
+このように、To: や Cc: のアドレスに、一番右側の部分がマッチするフォル
+ダ名がないか探すわけです。フォルダを階層化していない人が多いようですが、
 Mew を使う限り、階層化しない手はありません。
 
 さて、鋭い人は次のように個人のアドレスが To: や Cc: にある場合、困るの
@@ -3521,12 +3520,12 @@ File: mew.ja.info, Node: copy-msg, Next: Virtual, Prev: auto-refile, Up: Refile
 元のメッセージを削除することで実現できます。ここでは、ある世界から他の
 世界へメッセージをコピーする方法について説明します。
 
-あるフォルダのメッセージをローカルフォルダへコピーしたくなることがあり
-ます。この場合 `lc' を利用して下さい。`lc' は、リモート・フォルダで実
-行された場合、キャッシュされたメッセージから、そのリモート・フォルダに
-特有の情報をヘッダから取り除き、ローカル・フォルダへコピーします。
-(`lc' は、ローカルフォルダでも実行できます。この場合、同じ世界内でのコ
-ピーになります。)
+あるフォルダのメッセージをローカル・フォルダへコピーしたくなることがあ
+ります。この場合 `lc' を利用して下さい。`lc' は、リモート・フォルダで
+実行された場合、キャッシュされたメッセージから、そのリモート・フォルダ
+に特有の情報をヘッダから取り除き、ローカル・フォルダへコピーします。
+(`lc' は、ローカル・フォルダでも実行できます。この場合、同じ世界内での
+コピーになります。)
 
 あるフォルダのメッセージを IMAP のフォルダ(サーバ側)へコピーするには、
 `li' を利用します。
@@ -3538,7 +3537,7 @@ File: mew.ja.info, Node: copy-msg, Next: Virtual, Prev: auto-refile, Up: Refile
 ある世界から他の世界へメッセージをコピーするコマンドを以下にまとめます。
 
 `lc'
-     あるフォルダのメッセージをローカルフォルダへコピーする。
+     あるフォルダのメッセージをローカル・フォルダへコピーする。
 `mlc'
      `*' の付いた複数のメッセージをローカル・フォルダへコピーする。
 `li'
@@ -3554,8 +3553,8 @@ File: mew.ja.info, Node: Virtual, Next: selection, Prev: copy-msg, Up: Top
 仮想フォルダ
 ************
 
-Virtual モードは、必要なメッセージを表示するための仮想的なフォルダであ
-り、「セレクション」と「スレッド」の2種類に分類できます。
+Virtual モードは、必要なメッセージを集めた仮想フォルダを表示するモード
+であり、「セレクション」と「スレッド」の2種類に分類できます。
 
 `セレクション'
      いろいろなフォルダから必要なメッセージだけを集めた仮想フォルダで
@@ -3750,8 +3749,9 @@ From: などの日本語も見つかります(`head=' でも同様です)。icon
 文字列だけを入力して `grep' が呼ばれた場合は、メールのファイルをそのま
 まの形で検索するので、ASCII しか見つかりません。
 
-検索エンジンを使う `k?' と `k/' は、符号化を解いた後の内容に対して索引
-を作ります。よって、本文の非 ASCII の文字列はこちらで探して下さい。
+`k?' と `k/' が使う検索エンジンは、符号化を解いた後の内容に対して索引
+を作ります(索引は `km' や `kM' で作ります)。よって、本文の非 ASCII の
+文字列はこちらで探して下さい。
 
 
 
@@ -3811,12 +3811,12 @@ File: mew.ja.info, Node: condition, Next: dbsearch, Prev: search, Up: Virtual
 
      from=kazu
 
-(b) To: が mew、または、Cc: が mew であるメッセージ
+(b) To: に mew が含まれる、または、Cc: に mew が含まれるメッセージ
 
      to=mew | cc=mew
 
-(c) To: が mew、または、Cc: が mew で、かつ、from が kazu であるメッセー
-ジ
+(c) To: または Cc: に mew が含まれ、かつ、From: に kazu が含まれるメッ
+セージ
 
      (to=mew | cc=mew) & from=kazu
 
@@ -3866,8 +3866,8 @@ File: mew.ja.info, Node: dbsearch, Next: keyword, Prev: condition, Up: Virtual
      定期的に `kM' を実行する必要があります。コマンドラインで、
      "mewest" を実行しても構いません。あるフォルダのインデックスを急い
      で更新したいなら `km' でもよいでしょう。`k?' と`k/' の両方が利用
-     できます。`C-uk/'でフォルダを指定すると、サブディレクトリも検索に
-     なります。
+     できます。`C-uk/'でフォルダを指定すると、サブディレクトリも検索対
+     象になります。
 `Spotlight'
      一度だけ `kM' を実行する必要があります。`km' は必要ありません。
      `k?' と `k/' の両方が利用できます。
@@ -3879,7 +3879,7 @@ File: mew.ja.info, Node: dbsearch, Next: keyword, Prev: condition, Up: Virtual
 
 検索エンジンの初期値は、最初に見つかった利用できるものに自動的に設定さ
 れます。明示的に指定したい場合は、
-`mew-search-method'に'est、'spotlight、'wds, 'google のどれかを指定し
+`mew-search-method'に'est、'spotlight、'wds、'google のどれかを指定し
 て下さい。以下は、Hyper Estraier に設定する例です。
 
      (setq mew-search-method 'est)
@@ -4221,7 +4221,7 @@ Text/Html の設定を完了させて下さい。これで、たとえば WORD �
 
 Message バッファに画像を表示することもできます。Message バッファに表示
 している画像の拡大や縮小は `C-xo' や `h'等でカーソルを画像が表示されて
-いるウィンドウに移動し、`i+' や `i-' (emacs 28 までは `+' や `-') を使
+いるウィンドウに移動し、`i+' や `i-' (Emacs 28 までは `+' や `-') を使
 います。また `C-cC-e' を使い、外部のプログラムに表示させることも可能で
 す。
 
@@ -4286,7 +4286,7 @@ Office 関連のファイルも、`C-cC-e' を使えば、それぞれのアプ�
      (setq mew-prog-msexcel-ext "xdg-open")
      (setq mew-prog-mspowerpoint-ext "xdg-open")
 
-また Office 関連のアプリケーションに対し、`SPC' などでは内容を表示せず、
+また Office 関連のファイルに対し、`SPC' などでは内容を表示せず、
 `C-cC-e' では "wvHtml" などを使って Message バッファに表示するには、以
 下のように設定します。
 
@@ -4443,7 +4443,8 @@ File: mew.ja.info, Node: charset, Next: highlight, Prev: draft-mode, Up: Customi
        1. ISO-8859-1 に収まるなら "iso-8859-1" を利用
        2. そうでないなら "utf-8" を利用
   2. `unify-8859-on-decoding-mode' を利用していない場合：
-       1. ISO-8859-1 と ISO-8859-15 のどちらにも収まる場合、"ISO-8859-1" を利用
+       1. ISO-8859-1 と ISO-8859-15 のどちらにも収まる場合、
+          `mew-charset-latin' を利用
        2. ISO-8859-1 に収まるなら "iso-8859-1" を利用
        3. ISO-8859-15 に収まるなら "iso-8859-15" を利用
        4. そうでないなら、"utf-8" を利用
@@ -4493,7 +4494,7 @@ File: mew.ja.info, Node: highlight, Next: hooks, Prev: charset, Up: Customize
 のボタンをクリックしながら、マウスだけでメッセージを読む際にはとても便
 利です。初期値は `nil' になっています。
 
-`mew-use-highlight-x-face' が `t' で、ヘッダ中の X-Face: が
+`mew-use-highlight-x-face' が `t' の場合、ヘッダ中の X-Face: が
 Message モードでアイコン化されます。初期値は `t' です。この機能を
 利用するには、"netpbm" と "compface" パッケージをインストールして下
 さい。
@@ -4702,7 +4703,7 @@ Mew では、メッセージを受信する際に POP を利用できます。�
      取得する。上限に引っ掛かったメッセージの全体を取得する方法につい
      ては、*Note retrieving:: を参照のこと。
 `mew-pop-body-lines'
-     大きさの上限にひっかかったメッセージの本文を何行取得するかという
+     大きさの上限に引っ掛かったメッセージの本文を何行取得するかという
      値。初期値は 40。
 `mew-pop-header-only'
      POP でメッセージを取得する際に、ヘッダのみにするか、本文も取得するか。
@@ -5137,8 +5138,8 @@ Emacs では、以下の設定を "~/.emacs" に入れると、ビジブルな�
      `?', `/', `tt', `x', `lx', `ma', `Md', `S', `mlc', `mli', `*', `$', `d', `u'
 
 `*', `$', `d', `u' は、直前に数字を入力することで、繰り返しの回数を指
-定することもできます。たとえば、`3*' は 3 つのメールに `*' マークを付
-けます。数字の前に `C-u' は不要です。
+定することもできます。たとえば、`3*' は 3 つのメッセージに `*' マーク
+を付けます。数字の前に `C-u' は不要です。
 
 
 
@@ -5220,12 +5221,12 @@ Mew で利用する前に、TLS サーバに対して "stunnel" で TLS のコ�
 しているので、"openssl" の知識が必要です。また、TLS を使うには、認証局
 方式の信用モデルを理解している必要があります。
 
-信用する証明書を保存しておくディレクトリを "~/.certs" だとしましょう。
-ここに "openssl" の "certs" ディレクトリに付いてくる PEM 形式の証明書
-を"<ハッシュ>.0" という名前でコピーします。
+信用する証明書を保存しておくディレクトリを "~/.certs" としましょう。こ
+こに "openssl" の "certs" ディレクトリに付いてくる PEM 形式の証明書を
+"<ハッシュ>.0" という名前でコピーします。
 
-ここでは、PEM 形式の証明書のファイル名を "ca.pem" だとしましょう。「<
-ハッシュ>」は以下のように計算できます。
+ここでは、PEM 形式の証明書のファイル名を "ca.pem" としましょう。「<ハッ
+シュ>」は以下のように計算できます。
 
      % openssl x509 -hash -noout -in ca.pem
 
@@ -5290,7 +5291,7 @@ GnuTLS を使う場合は前述のとおり `network-security-level' を設定�
 `mew-ssl-verify-level' という変数を用いて証明書の検証レベルを設定して
 いました。この変数で設定した場合との後方互換性を保つため、Mew は
 `mew-ssl-verify-level' が `0' の場合のみ、NSM による検証を行いません。
-これは、その case の Mew による接続のみに影響します。
+これは、そのケースの Mew による接続のみに影響します。
 `mew-ssl-verify-level' のデフォルト値は `1' となっています。`0' 以外の
 値は、どれも同じ意味で、NSM が`network-security-level' に従って検証し
 ます。ローカルにインストールされた証明書で検証する `3' は、GnuTLS では
@@ -5344,8 +5345,8 @@ TLS を有効にすることもできます。STARTTLS を利用したい場合�
 *Note TLS/SSL:: の説明に従って設定して下さい。
 
 STARTTLS は、プロトコルの通常のポート番号と TLS 用のポート番号とを一致
-するように設定することで有効になります。たとえば、POP では以下のように
-します。
+させるように設定することで有効になります。たとえば、POP では以下のよう
+にします。
 
      (setq mew-pop-ssl t)
      ;; The default value of mew-pop-ssl-port is "pop3s" (995)
@@ -5423,9 +5424,9 @@ bsfilter を使う場合は、bsfilter に含まれているマニュアルを�
 
      bogofilter -v -T -B $* | grep S
 
-このスクリプト名を "bogo" だとしましょう。Summary モードで `?' を実行
-し、`RET' を入力し、コマンド名に "bogo" を指定すれば、スパムに`*' マー
-クが付きます。あとは、`md' + `x' などで処理するといいでしょう。
+このスクリプト名を "bogo" としましょう。Summary モードで `?' を実行し、
+`RET' を入力し、コマンド名に "bogo" を指定すれば、スパムに`*' マークが
+付きます。あとは、`md' + `x' などで処理するといいでしょう。
 
 (4) POP サーバを利用しており、サーバ側ではスパムのフィルタを動かせない
 が、メッセージの取得時にマークを付けたい場合：
@@ -5440,29 +5441,29 @@ File: mew.ja.info, Node: spam2, Next: addr-warn, Prev: spam, Up: Tips
 スパム(2)
 =========
 
-Summary モードで読んでいる現在のメッセージを、フィルターにスパムとして
-学習させるには `ls' を使います。同様に、ハム(スパムでないメッセージ)と
-して学習させるには `lh' を利用して下さい。
+Summary モードで読んでいる現在のメッセージを、フィルタにスパムとして学
+習させるには `ls' を使います。同様に、ハム(スパムでないメッセージ)とし
+て学習させるには `lh' を利用して下さい。
 
 両者のコマンドを使用するためには、4 つの変数を設定しておく必要がありま
-す。ここでは bogofilter を例題にとり、3 つの場合について説明します。
+す。ここでは bogofilter を例にとり、3 つの場合について説明します。
 
-(1) ローカルのフィルターに学習させる場合：
+(1) ローカルのフィルタに学習させる場合：
 
      (setq mew-spam-prog "bogofilter")
      (setq mew-spam-prog-args '("-s" "-N" "-v"))
      (setq mew-ham-prog "bogofilter")
      (setq mew-ham-prog-args '("-n" "-S" "-v"))
 
-(2) サーバ(<server>)側のフィルターに SSH 経由で学習させる場合：
+(2) サーバ(<server>)側のフィルタに SSH 経由で学習させる場合：
 
      (setq mew-spam-prog "ssh")
      (setq mew-spam-prog-args '("<server>" "bogofilter" "-s" "-N" "-v"))
      (setq mew-ham-prog "ssh")
      (setq mew-ham-prog-args '("<server>" "bogofilter" "-n" "-S" "-v"))
 
-(3) ファイアウォール(<firewall>)の先のサーバ(<server>)のフィルターに多
-段の SSH 経由で学習させる場合：
+(3) ファイアウォール(<firewall>)の先のサーバ(<server>)のフィルタに多段
+の SSH 経由で学習させる場合：
 
      (setq mew-spam-prog "ssh")
      (setq mew-spam-prog-args '("-A" "<firewall>" "ssh" "<server>" "bogofilter" "-s" "-N" "-v"))
@@ -5522,7 +5523,7 @@ Biff
 Biff の対象となるサーバとプロトコルは、Mew の起動時に `mew-proto'とケー
 ス(`mew-case')から決定されます。
 
-以下の設定をすると、新規メッセージがない状態からある状態に変った際に、
+以下の設定をすると、新規メッセージがない状態からある状態に変わった際に、
 ビープ音が鳴ります。
 
      (setq mew-use-biff-bell t)
@@ -5567,7 +5568,7 @@ Draft モードに似た形で草稿が用意されます。Edit モードでは
 Edit モードでのコマンドをまとめます。
 
 `C-cC-c'
-     編集したメッセージを新しいメッセージに保存。
+     編集したメッセージを新しいメッセージとして保存。
 `C-cC-m'
      `C-cC-c'に同じ。
 `その他'
@@ -5660,31 +5661,31 @@ File: mew.ja.info, Node: Implementation, Next: Avail, Prev: Convention, Up: Top
 ************
 
 "mewl" と "mewencode" が必要なのはなぜ？
-     Mew では、Summary mode でメッセージを取得している間や、一覧を再表
-     示している間に、メッセージを読み進めることができます。これは、プ
-     ログラムの制御の流れが複数必要であることを意味しています。Emacs
+     Mew では、Summary モードでメッセージを取得している間や、一覧を再
+     表示している間に、メッセージを読み進めることができます。これは、
+     プログラムの制御の流れが複数必要であることを意味しています。Emacs
      で制御の流れを複数にするには、サブプロセスを作るか、TCP コネクショ
      ンを張るしか方法がありません(Emacs Lisp には light weight process
      がありません)。POP や SMTP には、TCP コネクションを使うので問題あ
-     りません。しかし、Summary mode の一覧を再表示するためには、何かコ
-     マンドを起動しないといけません。これが、"mewl" が存在する理由です。
-     "mewencode" が存在する理由は、単に速度のためです。MIME の符号化を
-     Emacs Lisp で実装したところ、使い物にならないぐらい遅かったので、
-     "mewencode" を使い続けています。(ただし、Base64 が Emacs で実装さ
-     れていれば、そちらを使います。)
+     りません。しかし、Summary モードの一覧を再表示するためには、何か
+     コマンドを起動しないといけません。これが、"mewl" が存在する理由で
+     す。"mewencode" が存在する理由は、単に速度のためです。MIME の符号
+     化を Emacs Lisp で実装したところ、使い物にならないぐらい遅かった
+     ので、"mewencode" を使い続けています。(ただし、Base64 が Emacs で
+     実装されていれば、そちらを使います。)
 
 文字列検索(`C-s'、`C-r')すると、行末にカーソルが飛ぶのはなぜ？
-     Summary mode において、スレッド情報は表示されません。これは、
-     Summary mode で表示されている行に関しては、表示する瞬間にスレッド
+     Summary モードにおいて、スレッド情報は表示されません。これは、
+     Summaryモードで表示されている行に関しては、表示する瞬間にスレッド
      情報に非表示の属性を付けるからです。非表示の属性がついている部分
-     は文字列検索の対象にはなりません。しかし、Summary mode に表示され
-     ていない行のスレッド情報は、非表示の属性がついていないため、検索
-     の対象となります。そして、合致した行が表示される際に非表示の属性
-     がついて、あたかも行末に合致したかのような錯覚を受けます。Summary
-     mode 全体の行のスレッド情報には、キーの入力がない時間に非表示の属
-     性が付きます。全体に非表示の属性が付くと、Summary mode のモードラ
-     インの右端にある `*' マークが消えます。この状態では、文字列検索が
-     直感通りに働きます。
+     は文字列検索の対象にはなりません。しかし、Summary モードに表示さ
+     れていない行のスレッド情報は、非表示の属性がついていないため、検
+     索の対象となります。そして、合致した行が表示される際に非表示の属
+     性がついて、あたかも行末に合致したかのような錯覚に陥ります。
+     Summary モード全体の行のスレッド情報には、キーの入力がない時間に
+     非表示の属性が付きます。全体に非表示の属性が付くと、Summary モー
+     ドのモードラインの右端にある `*' マークが消えます。この状態では、
+     文字列検索が直感通りに働きます。
 
 Mew 4.3 でファイルを添付すると MS のメールリーダでファイル名が認識できるようになりました
      MS のメールリーダは、ファイル名を符号化する際に、標準化されてない
@@ -6370,111 +6371,111 @@ Node: Top283
 Node: Overview1362
 Node: characteristic2005
 Node: Emacsen3017
-Node: modes3195
-Node: folder convention3705
-Node: configuration5580
-Node: password7909
-Node: start10577
-Node: Viewing11343
-Node: singlepart12322
-Node: multipart13226
-Node: analysis15493
+Node: modes3194
+Node: folder convention3704
+Node: configuration5579
+Node: password7908
+Node: start10575
+Node: Viewing11341
+Node: singlepart12320
+Node: multipart13224
+Node: analysis15491
 Node: cipher-viewing17754
 Node: retrieving20636
 Node: moving23202
-Node: sum-write24767
-Node: features26231
-Node: status-update27805
-Node: invalid28506
-Node: Composing29800
-Node: header31308
-Node: cheader31983
-Node: addr-comp33188
-Node: addrbook34183
-Node: auto-alias36322
-Node: addr-comp137332
-Node: addr-comp239027
-Node: send40388
-Node: cite42498
-Node: mime-comp43899
-Node: charset-guess49478
-Node: longline51697
-Node: reply52835
-Node: forward55844
-Node: resend56436
-Node: shortcut57617
-Node: mark-b-comp61647
-Node: pgp-key64061
-Node: anonymous64636
-Node: Marks65613
-Node: unread mark66756
-Node: delete mark67628
-Node: refile mark69213
-Node: target mark70206
-Node: escape mark71326
-Node: unmark71841
-Node: mark change72458
-Node: sync73323
-Node: off-line74016
-Node: mew-mark75283
-Node: Refile75811
-Node: by-folder76959
-Node: by-alist78141
-Node: by-thread79795
-Node: by-from-folder80411
-Node: by-from81365
-Node: by-newsgroups82576
-Node: by-default82811
-Node: guess-rule83168
-Node: auto-refile84696
-Node: copy-msg86397
-Node: Virtual87266
-Node: selection88384
-Node: sorting88890
-Node: dialog90160
-Node: search90826
-Node: condition92009
-Node: dbsearch94130
-Node: keyword95012
-Node: thread95511
-Node: thread-op96317
-Node: Quit97633
-Node: Customize98056
-Node: summary-mode98744
-Node: message-mode101534
-Node: draft-mode105593
-Node: charset107688
-Node: highlight109318
-Node: hooks111370
-Node: pop114773
-Node: imap115951
-Node: nntp117048
-Node: smtp118243
-Node: config120148
-Node: config2125667
-Node: custom-misc126823
-Node: Tips127540
-Node: region128232
-Node: visiting128741
-Node: SSH129103
-Node: TLS/SSL129691
-Node: Stunnel130432
-Node: GnuTLS131770
-Node: TLS/SSL2133618
-Node: spam134781
-Node: spam2136537
-Node: addr-warn137653
-Node: biff138426
-Node: edit138908
-Node: xauth2139663
-Node: Convention140647
-Node: Implementation141689
-Node: Avail143148
-Node: obtain143397
-Node: ml143621
-Node: Copyright143800
-Node: Privacy Policy144808
-Node: Variable Index145013
-Node: Key Index161764
+Node: sum-write24773
+Node: features26226
+Node: status-update27800
+Node: invalid28501
+Node: Composing29798
+Node: header31306
+Node: cheader31981
+Node: addr-comp33194
+Node: addrbook34189
+Node: auto-alias36328
+Node: addr-comp137338
+Node: addr-comp239032
+Node: send40393
+Node: cite42501
+Node: mime-comp43901
+Node: charset-guess49476
+Node: longline51695
+Node: reply52833
+Node: forward55841
+Node: resend56433
+Node: shortcut57614
+Node: mark-b-comp61644
+Node: pgp-key64058
+Node: anonymous64633
+Node: Marks65610
+Node: unread mark66753
+Node: delete mark67625
+Node: refile mark69210
+Node: target mark70203
+Node: escape mark71323
+Node: unmark71838
+Node: mark change72456
+Node: sync73321
+Node: off-line74014
+Node: mew-mark75281
+Node: Refile75809
+Node: by-folder76957
+Node: by-alist78139
+Node: by-thread79793
+Node: by-from-folder80409
+Node: by-from81363
+Node: by-newsgroups82574
+Node: by-default82809
+Node: guess-rule83166
+Node: auto-refile84694
+Node: copy-msg86395
+Node: Virtual87267
+Node: selection88387
+Node: sorting88893
+Node: dialog90163
+Node: search90829
+Node: condition92035
+Node: dbsearch94164
+Node: keyword95047
+Node: thread95546
+Node: thread-op96352
+Node: Quit97668
+Node: Customize98091
+Node: summary-mode98779
+Node: message-mode101569
+Node: draft-mode105624
+Node: charset107719
+Node: highlight109367
+Node: hooks111421
+Node: pop114824
+Node: imap116002
+Node: nntp117099
+Node: smtp118294
+Node: config120199
+Node: config2125718
+Node: custom-misc126874
+Node: Tips127591
+Node: region128283
+Node: visiting128794
+Node: SSH129156
+Node: TLS/SSL129744
+Node: Stunnel130485
+Node: GnuTLS131821
+Node: TLS/SSL2133666
+Node: spam134830
+Node: spam2136585
+Node: addr-warn137696
+Node: biff138469
+Node: edit138952
+Node: xauth2139709
+Node: Convention140693
+Node: Implementation141735
+Node: Avail143181
+Node: obtain143430
+Node: ml143654
+Node: Copyright143833
+Node: Privacy Policy144841
+Node: Variable Index145046
+Node: Key Index161797
 
 End tag table

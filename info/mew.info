@@ -1381,7 +1381,7 @@ domain of `mew-mail-domain-list'. This completion is looped.
 
 If a single candidate can be determined, it is inserted.
 
-     To: kazu@w`C-cTAB'
+     To: kazu@example.j`C-cTAB'
 
 The above example gives:
 
@@ -4576,7 +4576,7 @@ draft, Mew takes the following steps to decide a charset.
        2. Otherwise, use "utf-8".
   2. If `unify-8859-on-decoding-mode' is not used:
        1. If both ISO-8859-1 and ISO-8859-15 can be used with no loss,
-          "ISO-8859-1" is used.
+          `mew-charset-latin' is used.
        2. Use "iso-8859-1" if no loss.
        3. Use "iso-8859-15" if no loss.
        4. Otherwise, use "utf-8".
@@ -6562,92 +6562,92 @@ Node: invalid43993
 Node: Composing46191
 Node: header48242
 Node: cheader49242
-Node: addr-comp51043
-Node: addrbook52919
-Node: auto-alias56117
-Node: addr-comp157838
-Node: addr-comp260261
-Node: send62478
-Node: cite65584
-Node: mime-comp67835
-Node: charset-guess75190
-Node: longline78876
-Node: reply80715
-Node: forward84532
-Node: resend85406
-Node: shortcut87477
-Node: mark-b-comp93622
-Node: pgp-key96587
-Node: anonymous97471
-Node: Marks99044
-Node: unread mark100697
-Node: delete mark102202
-Node: refile mark104435
-Node: target mark106039
-Node: escape mark107790
-Node: unmark108647
-Node: mark change109629
-Node: sync111073
-Node: off-line112245
-Node: mew-mark114097
-Node: Refile114819
-Node: by-folder116693
-Node: by-alist118593
-Node: by-thread120675
-Node: by-from-folder121517
-Node: by-from122880
-Node: by-newsgroups124457
-Node: by-default124792
-Node: guess-rule125246
-Node: auto-refile127032
-Node: copy-msg129243
-Node: Virtual130511
-Node: selection132173
-Node: sorting132864
-Node: dialog134699
-Node: search135828
-Node: condition137909
-Node: dbsearch140745
-Node: keyword141959
-Node: thread142820
-Node: thread-op144082
-Node: Quit146292
-Node: Customize146840
-Node: summary-mode147657
-Node: message-mode151820
-Node: draft-mode157390
-Node: charset160357
-Node: highlight162580
-Node: hooks165560
-Node: pop170040
-Node: imap171869
-Node: nntp173568
-Node: smtp175068
-Node: config177813
-Node: config2184939
-Node: custom-misc186465
-Node: Tips187492
-Node: region188255
-Node: visiting188945
-Node: SSH189472
-Node: TLS/SSL190450
-Node: Stunnel191474
-Node: GnuTLS193520
-Node: TLS/SSL2196868
-Node: spam198471
-Node: spam2200767
-Node: addr-warn202104
-Node: biff203236
-Node: edit203994
-Node: xauth2205269
-Node: Convention206711
-Node: Implementation208787
-Node: Avail211151
-Node: obtain211458
-Node: ml211750
-Node: Copyright212026
-Node: Privacy Policy213988
-Node: Variable Index214250
-Node: Key Index231014
+Node: addr-comp51051
+Node: addrbook52927
+Node: auto-alias56125
+Node: addr-comp157846
+Node: addr-comp260269
+Node: send62486
+Node: cite65592
+Node: mime-comp67843
+Node: charset-guess75198
+Node: longline78884
+Node: reply80723
+Node: forward84540
+Node: resend85414
+Node: shortcut87485
+Node: mark-b-comp93630
+Node: pgp-key96595
+Node: anonymous97479
+Node: Marks99052
+Node: unread mark100705
+Node: delete mark102210
+Node: refile mark104443
+Node: target mark106047
+Node: escape mark107798
+Node: unmark108655
+Node: mark change109637
+Node: sync111081
+Node: off-line112253
+Node: mew-mark114105
+Node: Refile114827
+Node: by-folder116701
+Node: by-alist118601
+Node: by-thread120683
+Node: by-from-folder121525
+Node: by-from122888
+Node: by-newsgroups124465
+Node: by-default124800
+Node: guess-rule125254
+Node: auto-refile127040
+Node: copy-msg129251
+Node: Virtual130519
+Node: selection132181
+Node: sorting132872
+Node: dialog134707
+Node: search135836
+Node: condition137917
+Node: dbsearch140753
+Node: keyword141967
+Node: thread142828
+Node: thread-op144090
+Node: Quit146300
+Node: Customize146848
+Node: summary-mode147665
+Node: message-mode151828
+Node: draft-mode157398
+Node: charset160365
+Node: highlight162595
+Node: hooks165575
+Node: pop170055
+Node: imap171884
+Node: nntp173583
+Node: smtp175083
+Node: config177828
+Node: config2184954
+Node: custom-misc186480
+Node: Tips187507
+Node: region188270
+Node: visiting188960
+Node: SSH189487
+Node: TLS/SSL190465
+Node: Stunnel191489
+Node: GnuTLS193535
+Node: TLS/SSL2196883
+Node: spam198486
+Node: spam2200782
+Node: addr-warn202119
+Node: biff203251
+Node: edit204009
+Node: xauth2205284
+Node: Convention206726
+Node: Implementation208802
+Node: Avail211166
+Node: obtain211473
+Node: ml211765
+Node: Copyright212041
+Node: Privacy Policy214003
+Node: Variable Index214265
+Node: Key Index231029
 
 End tag table
