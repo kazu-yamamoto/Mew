@@ -75,7 +75,7 @@
 (defun mew-summary-cache-message (fld msg sumbuf &optional unlimit nodisplay)
   "Create a cache for the message specified with FLD and MSG.
 If UNLIMIT is non-nil, decodes it without limitations.
-If nodisplay is non-nil, displays the cached message."
+If NODISPLAY is non-nil, the cached message is not displayed."
   ;; message buffer
   (mew-elet
    (mew-summary-display-preamble)
@@ -114,7 +114,7 @@ If nodisplay is non-nil, displays the cached message."
 ;;;
 
 (defun mew-summary-recenter ()
-  "Make the current line to the center of Summary mode."
+  "Move the current line to the center of Summary mode."
   (interactive)
   (if (or mew-summary-recenter-p (mew-called-interactively-p))
       (recenter (/ (- (window-height) 2) 2))))
@@ -322,7 +322,7 @@ Just display it as is. This function does not create a cache."
 
 (defun mew-summary-display-raw (fld msg size)
   "Display the message specified by FLD and MSG as is.
-If SIZE is specified, truncates it with the size.
+If SIZE is specified, truncates it to that size.
 This function does not create a cache."
   ;; message buffer
   (mew-elet
@@ -359,7 +359,7 @@ This function does not create a cache."
     (mew-summary-analyze-again arg)))
 
 (defun mew-summary-analyze-again (&optional arg)
-  "1) If this command executed on a message, the cache of the
+  "1) If this command is executed on a message, the cache of the
 message is removed and the message is analyzed then displayed.
 
 1a) If the size of the current message exceeds
@@ -433,7 +433,7 @@ displays it."
 
 (defun mew-summary-display-asis ()
   "Insert this message or part into Message mode in the raw format.
-This command treats PGP/MIME transparent. That is an encrypted/signed
+This command treats PGP/MIME transparently. That is, an encrypted/signed
 part is displayed as a decrypted/verified part. Also, if this command
 is used for a message whose entire body is encrypted/signed,
 a decrypted/verified body is displayed."
@@ -497,7 +497,7 @@ a decrypted/verified body is displayed."
        (mew-summary-cursor-postscript)))))
 
 (defun mew-summary-find-file (&optional arg)
-  "Open this message and makes it read-only.
+  "Open this message and make it read-only.
 If called with `\\[universal-argument]', it stays writable."
   (interactive "P")
   (mew-summary-msg-or-part
@@ -650,7 +650,7 @@ ad-hoc solution for putting the review mark on a thread.")
   (if (mew-summary-next) (mew-summary-display)))
 
 (defun mew-summary-display-up (&optional arg)
-  "Move to above then display. Targets includes parts, messages
+  "Move up then display. Targets include parts, messages
 marked with `*', and non-marked messages. When called with `\\[universal-argument]',
 parts are skipped."
   (interactive "P")
@@ -661,7 +661,7 @@ parts are skipped."
   (if (mew-summary-up) (mew-summary-display)))
 
 (defun mew-summary-display-down (&optional arg)
-  "Move to below then display. Targets includes parts, messages
+  "Move down then display. Targets include parts, messages
 marked with `*', and non-marked messages. When called with `\\[universal-argument]',
 parts are skipped."
   (interactive "P")
@@ -676,8 +676,9 @@ parts are skipped."
 ;;;
 
 (defun mew-summary-prev-page ()
-  "\\<mew-summary-mode-map>Back-scroll this message. Unnecessary header fields are hidden
-over the window. Type `\\[mew-summary-prev-page]' to see them when a message is displayed."
+  "\\<mew-summary-mode-map>Back-scroll this message.
+Unnecessary header fields are hidden above the window.  Type
+`\\[mew-summary-prev-page]' to see them when a message is displayed."
   (interactive)
   (mew-summary-scroll-down 'fullpage))
 
@@ -687,7 +688,7 @@ over the window. Type `\\[mew-summary-prev-page]' to see them when a message is 
 ;;;
 
 (defun mew-summary-scroll-up ()
-  "Make this message scroll up with one line."
+  "Make this message scroll up by one line."
   (interactive)
   (mew-summary-msg-or-part
    (let* ((win (selected-window))
@@ -709,7 +710,7 @@ over the window. Type `\\[mew-summary-prev-page]' to see them when a message is 
        (call-interactively 'mew-summary-display)))))
 
 (defun mew-summary-scroll-down (&optional fullpage)
-  "Make this message scroll down with one line."
+  "Make this message scroll down by one line."
   (interactive)
   (mew-summary-msg-or-part
    (let* ((win (selected-window))

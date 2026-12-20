@@ -33,13 +33,13 @@
 (defun mew-dir-list-with-link-count (dir)
   "Collecting a directory list under DIR.
 Subdirectories are expressed by a list.
-This function uses two techniques for speed up.
+This function uses two techniques to speed things up.
 
-One is to gather candidates of directory by matching
+One is to gather directory candidates by matching
 `mew-regex-folder-candidate'. The default is
-\"^[^.0-9]\\|^[0-9].*[^0-9]\". So, typical messages whose name is
+\"^[^.0-9]\\|^[0-9].*[^0-9]\". So, typical messages whose names are
 numeric are not gathered. This makes it faster to check whether or not
-each candidate is a directory in `while' loop.
+each candidate is a directory in the `while' loop.
 
 The other is to see if the link count of a directory is 2. If so, the
 directory does not have subdirectories. So, it is not necessary to
@@ -60,13 +60,13 @@ trace down. This technique can be used on UNIX variants."
 (defun mew-dir-list-without-link-count (dir)
   "Collecting a directory list under DIR.
 Subdirectories are expressed by a list.
-This function uses one technique for speed up.
+This function uses one technique to speed things up.
 
-It is to gather candidates of directory by matching
+It is to gather directory candidates by matching
 `mew-regex-folder-candidate'. The default is
-\"^[^.0-9]\\|^[0-9].*[^0-9]\". So, typical messages whose name is
+\"^[^.0-9]\\|^[0-9].*[^0-9]\". So, typical messages whose names are
 numeric are not gathered. This makes it faster to check whether or not
-each candidate is a directory in `while' loop."
+each candidate is a directory in the `while' loop."
   (let* ((default-directory (expand-file-name dir default-directory))
 	 (dirent (directory-files "." nil mew-regex-folder-candidate)) ;; MUST sort
 	 dirs ent subdirs)
@@ -178,7 +178,7 @@ each candidate is a directory in `while' loop."
 ;;;
 
 (defun mew-local-folder-insert (folder)
-  "Insert FOLDER to `mew-local-folder-alist'.
+  "Insert FOLDER into `mew-local-folder-alist'.
 Binary search is used for speed reasons."
   (let (dir subdir)
     (unless (string-match mew-regex-ignore-folders folder)

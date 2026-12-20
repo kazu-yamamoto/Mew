@@ -125,7 +125,7 @@ This macro is used to prohibit using a command in Virtual mode."
     (t ,@body)))
 
 (defmacro mew-thread-only (&rest body)
-  "See if this buffer is Thread folder.
+  "See if this buffer is a Thread folder.
 This macro is used to prohibit using a command in Summary mode."
   (declare (debug (&rest form)))
   `(cond

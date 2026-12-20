@@ -75,7 +75,7 @@ Execute mew-dinfo-set before calling this."
 
 (defun mew-summary-send-to-others ()
   "Prepare Header mode so that this message is to be sent
-other people by a header re-write."
+to other people by a header re-write."
   (interactive)
   (mew-summary-header-mode mew-field-delete-for-others
     (let ((case (mew-tinfo-get-case)))
@@ -354,9 +354,10 @@ a text object to be saved can be specified."
 ;;;
 
 (defun mew-summary-convert-local-cs (&optional askcs)
-  "Convert the character set of body by using autoconv
+  "Convert the character set of the body by using autoconv
 according to a specified language.
-If executed with '\\[universal-argument]', coding-system is asked."
+If executed with '\\[universal-argument]', you are asked for
+a coding-system."
   (interactive "P")
   (mew-summary-msg-or-part
    ;; need to make a cache or a message buffer.
@@ -547,13 +548,14 @@ If executed with '\\[universal-argument]', coding-system is asked."
 
 (defun mew-summary-burst (&optional arg)
   "Decompose messages embedded in this message.
-You are asked a folder for the decomposition.
+You are asked for a folder for the decomposition.
 
 If executed on a part, only the message part is saved to
 a folder which you specify.
 
 If called with '\\[universal-argument]', any files in this message
-are decomposed. You are asked a new directory name for the decomposition."
+are decomposed. You are asked for a new directory name for the
+decomposition."
   (interactive "P")
   (mew-summary-msg-or-part
    (let ((fld (mew-summary-folder-name))
@@ -659,9 +661,9 @@ typically included in a MIME-encapsulated error message.
 3. Otherwise, the message is copied to +draft and is edited.
 
 For the other folders, if mew-case-guess-when-prepared is `t', each
-fields of the original header is replaced according to a guessed
+field of the original header is replaced according to a guessed
 sending case.  If called with `\\[universal-argument]', the original
-header is reserved.
+header is preserved.
 
 See also mew-summary-edit-again."
   (interactive "P")
@@ -763,7 +765,7 @@ Note that the message is not a valid MIME message."
    (mew-draft-mode-name)))
 
 (defun mew-summary-reedit-for-queue (fld msg)
-  "Edit a message in a folder other than the draft folder.
+  "Edit a message in a queue folder (+queue or +postq).
 The message is assumed to be a valid MIME message."
   ;; Message mode will be invalid so hide it.
   (mew-decode-syntax-delete)
@@ -826,7 +828,7 @@ The message is assumed to be a valid MIME message."
   "----- Original message follows -----\\|----- Unsent message follows -----\\|--- Undelivered message follows ---\\|--- Below this line is a copy of the message.")
 
 (defun mew-summary-edit-again ()
-  "Edit an old fashioned error message in which the original message
+  "Edit an old-fashioned error message in which the original message
 is encapsulated after strings defined in `mew-summary-edit-again-regex'
 An example is \"----- Original message follows -----\". See also
 mew-summary-reedit."
@@ -970,7 +972,7 @@ mew-summary-reedit."
     (mew-remove-buffer buf)))
 
 (defun mew-d2e-singlepart (syntax dir)
-  "De-compose singlepart"
+  "Decompose singlepart"
   (let* ((ctl (mew-syntax-get-ct syntax))
 	 (ct  (mew-syntax-get-value ctl 'cap))
 	 (cdpl (mew-syntax-get-cdp syntax))
@@ -992,7 +994,7 @@ mew-summary-reedit."
     (mew-syntax-set-cid syntax nil)))
 
 (defun mew-d2e-multipart (syntax dir)
-  "De-compose multipart"
+  "Decompose multipart"
   (let ((len (length syntax))
 	(cnt mew-syntax-magic)
 	ct part)
@@ -1020,7 +1022,7 @@ mew-summary-reedit."
     (mew-syntax-set-cdp syntax nil)))
 
 (defun mew-d2e-message (syntax dir)
-  "De-compose message like singlepart"
+  "Decompose message like singlepart"
   (let ((file (mew-random-filename dir 2 t))
 	(beg (mew-syntax-get-begin syntax))
 	(end (mew-syntax-get-end (mew-syntax-get-part syntax))))

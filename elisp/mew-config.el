@@ -577,7 +577,7 @@
 (defun mew-draft-set-case (&optional arg)
   "Guess case and set the case for output to it. The value is
 locally stored in Draft mode. If called with '\\[universal-argument]',
-you can modify the locally stored value. Then this command replace
+you can modify the locally stored value. Then this command replaces
 fields in the header according to the new value."
   (interactive "P")
   (let ((old-case (mew-tinfo-get-case)) new-case)

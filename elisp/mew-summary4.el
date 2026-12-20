@@ -177,7 +177,7 @@ the message is then displayed."
 ;;;
 
 (defun mew-summary-goto-msg-mode ()
-  "Go to Header mode."
+  "Go to Message mode."
   (interactive)
   (let (msgp)
     (with-current-buffer (window-buffer (next-window))
@@ -204,7 +204,7 @@ the message is then displayed."
     (and n (format "%s%d%s" draft-dir n (if mew-use-suffix mew-suffix "")))))
 
 (defun mew-summary-jump-to-draft-buffer ()
-  "Jump to one of drafts if exists."
+  "Jump to one of the drafts, if any exist."
   (interactive)
   (let* ((draft (mew-max-draft-buffer)) buf)
     (if (null draft)
@@ -232,7 +232,7 @@ the top message is then displayed."
 (defun mew-summary-jump-bottom ()
   "Go to the end of this Summary mode.
 If `mew-summary-jump-bottom-then-display' is non-nil,
-the top message is then displayed."
+the bottom message is then displayed."
   (interactive)
   (if mew-use-push-mark (mew-push-mark))
   (goto-char (point-max))
@@ -359,7 +359,7 @@ They are printed as blanks."
 
 (defun mew-summary-store (&optional askcs)
   "Saving a buffer of Message mode to a file.
-If executed with `\\[universal-argument]', coding-system is asked."
+If executed with `\\[universal-argument]', you are asked for a coding system."
   (interactive "P")
   (mew-summary-display 'redisplay)
   (let* ((file (mew-summary-input-file-name))
@@ -455,7 +455,7 @@ marked with `*' as arguments."
 ;;;
 
 (defun mew-summary-cite (&optional arg)
-  "Cite this message to one of drafts."
+  "Cite this message into one of the drafts."
   (interactive "P")
   (let ((draft (mew-max-draft-buffer)) buf)
     (if (null draft)
@@ -520,8 +520,9 @@ If executed with `\\[universal-argument]', you can set the sending case."
 (defun mew-summary-kill-subprocess (&optional kill-ssx)
   "\\<mew-summary-mode-map>
 Kill a process in Summary mode.
-Sometime a process accidentally remains in Summary mode.
-In this situation, you cannot execute `\\[mew-summary-retrieve]', `\\[mew-summary-ls]', nor `\\[mew-summary-exec]'.
+Sometimes a process accidentally remains in Summary mode.
+In this situation, you cannot execute `\\[mew-summary-retrieve]',
+`\\[mew-summary-ls]', or `\\[mew-summary-exec]'.
 Use this command to solve this problem.
 
 If called with `\\[universal-argument]', all SSH processes, if
@@ -645,8 +646,8 @@ any, are killed."
 ;;;
 
 (defun mew-summary-join ()
-  "Concat Message/Partial fragments marked with `*' to an original
-message."
+  "Concatenate Message/Partial fragments marked with `*' into the
+original message."
   (interactive)
   (mew-summary-only
    (mew-summary-with-mewl
@@ -1013,7 +1014,7 @@ the region are handled."
 ;;;
 
 (defun mew-summary-toggle-disp-msg (&optional arg)
-  "Toggle `Summary mode only' and `Summary & Message mode'. If
+  "Toggle between `Summary mode only' and `Summary & Message mode'. If
 you choose `Summary mode only', you can quickly put the delete
 marks since the next message is not displayed."
   (interactive)
@@ -1051,7 +1052,7 @@ marks since the next message is not displayed."
 ;;;
 
 (defun mew-summary-cache-clean-up ()
-  "Clean-up caches of analyzed messages."
+  "Clean up the caches of analyzed messages."
   (interactive)
   (mew-cache-clean-up)
   (message "Mew cache clean up...done"))
@@ -1122,8 +1123,8 @@ If `mew-warning-field-level' is 1, set it to 2."
 ;;;
 
 (defun mew-summary-learn-spam ()
-  "Learn that this message is a spam.
-See also `mew-spam-prog' and `mew-spam-prog-args."
+  "Learn that this message is spam.
+See also `mew-spam-prog' and `mew-spam-prog-args'."
   (interactive)
   (mew-summary-msg
    (let* ((fld (mew-summary-folder-name))
@@ -1146,8 +1147,8 @@ See also `mew-spam-prog' and `mew-spam-prog-args."
 	   (message "%s" (concat "Learned as spam: " (mew-buffer-substring beg end)))))))))
 
 (defun mew-summary-learn-ham ()
-  "Learn that this message is a ham.
-See also `mew-ham-prog' and `mew-ham-prog-args."
+  "Learn that this message is ham.
+See also `mew-ham-prog' and `mew-ham-prog-args'."
   (interactive)
   (mew-summary-msg
    (let* ((fld (mew-summary-folder-name))

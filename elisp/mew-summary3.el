@@ -209,13 +209,13 @@ the current message is copied to To: in a draft."
 Values of To:, Cc:, and Newsgroups: are prepared according to
 three alists.
 
-\(1) If called with `\\[universal-argument]', replying to the
+\(1) If called with `\\[universal-argument]', reply to the
     sender/poster only. In this case, `mew-reply-sender-alist' is used.
 
-\(2) If this message is sent by ME, you probably intend to reply with
+\(2) If this message was sent by you, you probably intend to reply with
     the original header. In this case, `mew-reply-fromme-alist' is used.
 
-\(3) Otherwise, replying to all people listed. In this case,
+\(3) Otherwise, reply to all people listed. In this case,
     `mew-reply-all-alist' is used.
 
 The default value of `mew-reply-sender-alist' is as follows:
@@ -248,9 +248,9 @@ The default value of `mew-reply-fromme-alist' is as follows:
 
 This is read as follows:
 
-	(2.1) Copying the value of To: to new To: and
-              copying the value of Cc: to new Cc: and
-              copying the value of Newsgroups: to new Newsgroups:.
+	(2.1) Copy the value of To: to new To:,
+              copy the value of Cc: to new Cc:, and
+              copy the value of Newsgroups: to new Newsgroups:.
 
 The default value of `mew-reply-all-alist' is as follows:
 
@@ -269,18 +269,18 @@ The default value of `mew-reply-all-alist' is as follows:
 
 This is read as follows:
 
-	(3.1) If the value of Followup-To: is \"poster\", copying the
+	(3.1) If the value of Followup-To: is \"poster\", copy the
               value of From: to new To:.
-	(3.2) If Followup-To: exists, copying the values of
+	(3.2) If Followup-To: exists, copy the values of
               Followup-To: and Newsgroups: to new Newsgroups:.
-	(3.3) If Newsgroups: exists, copying the value of Newsgroups:
-              to Newsgroups:.
-	(3.4) If Reply-To: exists, copying the values of Reply-To: and
-              From: to new To:. And copying the values of To:, Cc: and
+	(3.3) If Newsgroups: exists, copy the value of Newsgroups:
+              to new Newsgroups:.
+	(3.4) If Reply-To: exists, copy the values of Reply-To: and
+              From: to new To:. And copy the values of To:, Cc: and
               Apparently-To: to new Cc:.
 
-	(3.5) Otherwise, copying the value of From: to new To:. And
-              copying the values of To:, Cc: and Apparently-To: to
+	(3.5) Otherwise, copy the value of From: to new To:. And
+              copy the values of To:, Cc: and Apparently-To: to
               new Cc:.
 
 You may want to set `mew-reply-all-alist' to:
@@ -365,7 +365,7 @@ You may want to set `mew-reply-all-alist' to:
 ;;;
 
 (defun mew-summary-reply-with-citation (&optional replysender)
-  "Answer to this message. A new draft is prepared in Draft mode.
+  "Reply to this message. A new draft is prepared in Draft mode.
 And this message is automatically cited. See also `mew-summary-reply'."
   (interactive "P")
   (mew-summary-msg-or-part
@@ -435,7 +435,7 @@ Draft mode and this message is automatically attached."
 
 (defun mew-summary-multi-forward ()
   "Forward messages marked with `*' to a third person. A new draft
-is prepared in Draft mode and this message is automatically
+is prepared in Draft mode and these messages are automatically
 attached."
   (interactive)
   (mew-summary-multi-msgs

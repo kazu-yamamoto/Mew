@@ -26,7 +26,7 @@ This is used in `mew-input-complete'.")
 
 (defvar mew-input-exit-minibuffer-function nil
   "A function to be called when RET is typed in minibuffer.
-This function are used to check validity of `case' and sort key.")
+This function is used to check validity of `case' and sort key.")
 
 (defun mew-input-exit-minibuffer ()
   "Ensure the input meets a condition."
@@ -527,7 +527,7 @@ it is deleted automatically."
       (car (mew-input-folder-check (list ret))))))
 
 (defun mew-input-folders (case:folder)
-  "Input a folder from the minibuffer."
+  "Input folders from the minibuffer."
   (mew-input-clear)
   (mew-input-folder-clean-up)
   (let* ((init (mew-canonicalize-case-folder case:folder))

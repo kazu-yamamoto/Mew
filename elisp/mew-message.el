@@ -23,7 +23,7 @@
 ;;;
 
 (defun mew-message-mode ()
-  "A  major mode for display a message.
+  "A major mode for displaying a message.
 
 \\{mew-message-mode-map}"
   (interactive)
@@ -47,7 +47,8 @@
       (setq mode-line-process (format " %s %s/%s" flag fld msg)))))
 
 (defun mew-message-next-page (&optional lines)
-  "Scroll up this message. Return `nil' if more pages. Otherwise, return `t'."
+  "Scroll up this message. Return `nil' if there are more pages.
+Otherwise, return `t'."
   (interactive)
   (if (save-excursion
 	(goto-char (window-end))
@@ -77,7 +78,7 @@
     nil))
 
 (defun mew-message-prev-page (&optional lines)
-  "Back-scroll this message. Return `nil' if more pages.
+  "Back-scroll this message. Return `nil' if there are more pages.
 Otherwise, return `t'."
   (interactive)
   (move-to-window-line 0)
@@ -142,14 +143,14 @@ Otherwise, return `t'."
 	(mew-summary-move-and-display msg))))))
 
 (defun mew-message-reply ()
-  "Answer to this message. A new draft is prepared in Draft mode.
+  "Reply to this message. A new draft is prepared in Draft mode.
 Mew automatically decides To: and Cc:."
   (interactive)
   (mew-message-goto-summary)
   (call-interactively 'mew-summary-reply))
 
 (defun mew-message-reply-with-citation ()
-  "Answer to this message. A new draft is prepared in Draft mode.
+  "Reply to this message. A new draft is prepared in Draft mode.
 Mew automatically decides To: and Cc: and cites the body."
   (interactive)
   (mew-message-goto-summary)
@@ -266,7 +267,7 @@ confused. Please use '\\[mew-message-forward]' instead."
   (setq truncate-lines nil))
 
 (defcustom mew-wrap-lines-column fill-column
-  "*Number of fill column to wrap line."
+  "*Fill column at which lines are wrapped."
   :group 'mew-message
   :type 'integer)
 
@@ -298,12 +299,12 @@ confused. Please use '\\[mew-message-forward]' instead."
 ;;;
 
 (defun mew-message-scroll-left ()
-  "Scroll the Message window to the right."
+  "Scroll the text in the Message window to the left."
   (interactive)
   (call-interactively 'scroll-left))
 
 (defun mew-message-scroll-right ()
-  "Scroll the Message window to the left."
+  "Scroll the text in the Message window to the right."
   (interactive)
   (call-interactively 'scroll-right))
 

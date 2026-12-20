@@ -44,7 +44,8 @@
 ;;;
 
 (defvar mew-debug nil
-  "'`ecode', `encode', `net', `pgp', `thread', `sort', `t' for all.")
+  "Debug category: `decode', `encode', `ls', `net', `passwd-debug', `pgp',
+`smime', `sort', or `thread'; `t' for all.")
 (defun mew-debug (category)
   (or (eq mew-debug t) (eq mew-debug category)))
 
@@ -58,19 +59,19 @@
 ;;;###autoload
 (defun mew (&optional arg)
   "Execute Mew first unless Mew is running. And retrieve arrived
-messages or just visit to the default folder.
+messages or just visit the default folder.
 
 `proto' is determined by `mew-proto' and `mew-case'.
 
-If `proto' is `+' (ie a local folder), a mailbox is determined
-according to `mew-mailbox-type'. Otherwise (ie a remote folder), an
+If `proto' is `+' (i.e., a local folder), a mailbox is determined
+according to `mew-mailbox-type'. Otherwise (i.e., a remote folder), an
 appropriate protocol to retrieve messages is chosen according to
 `proto'.
 
 If `mew-auto-get' is `t', arrived messages are asynchronously fetched
-and listed up in Summary mode.
+and listed in Summary mode.
 
-`mew-auto-get' is `nil', just visit to the folder determined by
+If `mew-auto-get' is `nil', just visit the folder determined by
 `proto'.
 
 When executed with `\\[universal-argument]', `mew-auto-get' is
@@ -92,7 +93,7 @@ considered reversed."
 
 ;;;###autoload
 (defun mew-send (&optional to cc subject)
-  "Execute Mew then prepare a draft. This may be used as library
+  "Execute Mew then prepare a draft. This may be used as a library
 function."
   (interactive)
   (mew-current-set-window-config)
@@ -104,8 +105,8 @@ function."
 					 switch-function _yank-action
 					 _send-actions
 					 &rest _dummy)
-  "Set up message composition draft with Mew.
-This is `mail-user-agent' entry point to Mew.
+  "Set up a message composition draft with Mew.
+This is the `mail-user-agent' entry point to Mew.
 
 The optional arguments TO and SUBJECT specify recipients and the
 initial Subject field, respectively.
@@ -260,7 +261,7 @@ of the current world is also updated."
     (message "Updating status...done"))))
 
 (defvar mew-mime-content-type-list nil
-  "Candidate of Content-Type: when CT: is changed in draft buffer.")
+  "Candidates for Content-Type: when CT: is changed in a draft buffer.")
 
 (defun mew-ct-setup ()
   (dolist (ct (mapcar 'car mew-mime-content-type))
@@ -356,12 +357,12 @@ of the current world is also updated."
 
 (defun mew-window-configure (action)
   "Configure windows according to ACTION.
-ACTION should be symbol or a list of two numbers.
-Predefined symbol is `summary', `message', and `draft'.
+ACTION should be a symbol or a list of two numbers.
+Predefined symbols are `summary', `message', and `draft'.
 They are used as a key of `mew-window-configuration' to get
 a list of two numbers.
 
-Two numbers means the ratio of the upper window and
+The two numbers mean the ratio of the upper window and
 the lower window (i.e. the window of Message buffer).
 
 If Message buffer does not exist, it will be created. If the height of
@@ -475,7 +476,7 @@ the lower window is not zero, switch to the buffer."
 
 (defun mew-temp-dir-init ()
   "Setting temporary directory for Mew.
-mew-temp-file must be local and readable for the user only
+mew-temp-file must be local and readable by the user only
 for privacy/speed reasons."
   ;; make-temp-file creates the directory itself, with mkdir and mode
   ;; 700, and gives up a name which is already taken.  make-temp-name

@@ -1385,7 +1385,7 @@ is the draft before encoding: the plain text of an encrypted message."
 	(mew-insert-file-contents back)))))
 
 (defun mew-encode-undo ()
-  "Get back to the draft before making MIME message."
+  "Get back to the draft before making the MIME message."
   (interactive)
   (mew-elet
    (if (not (mew-encode-load-syntax))

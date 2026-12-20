@@ -828,7 +828,7 @@ If you want to change the stored keyword, execute this command with '\\[universa
 ;;;
 
 (defun mew-summary-grep-old ()
-  "Obsoleted command."
+  "Obsolete command."
   (interactive)
   (mew-message-for-summary "This command was obsoleted. Use '\\[mew-summary-pick]'"))
 

@@ -21,7 +21,7 @@
 ;;
 
 (defun mew-draft-prepare-attachments (&optional no-scroll)
-  "Prepare an attachment region in the bottom of the draft.
+  "Prepare an attachment region at the bottom of the draft.
 To compose a multipart message, you should execute this command first."
   (interactive)
   (if (mew-attach-p)
@@ -358,13 +358,13 @@ attachments region.
 
 (defun mew-attach-link (&optional from to)
   "Link a file with a symbolic link on '.' in attachments.
-FROM must be absolute path. TO must be a file name."
+FROM must be an absolute path. TO must be a file name."
   (interactive)
   (mew-attach-duplicate 'mew-symbolic-link "link" nil from to))
 
 (defun mew-attach-copy (&optional from to)
   "Copy a file (via networks) on '.' in attachments.
-FROM must be absolute path. TO must be a file name.
+FROM must be an absolute path. TO must be a file name.
 To copy a remote file, use the \"/[user@]hostname:/filepath\" syntax."
   (interactive)
   (mew-attach-duplicate 'copy-file "copy" t from to))
@@ -436,7 +436,7 @@ on '.' in attachments."
 	(local-set-key "\C-c\C-q" 'mew-kill-buffer)))))
 
 (defun mew-attach-audio ()
-  "Sampling voice and insert as audio file on '.' in attachments"
+  "Sample voice and insert it as an audio file on '.' in attachments"
   (interactive)
   (if (not (mew-attach-not-line012-1))
       (message "Cannot attach audio data here")
@@ -527,7 +527,7 @@ on '.' in attachments."
   (mew-attach-charset-base "charset"))
 
 (defun mew-attach-icharset ()
-  "Specify a input coding-system for a text file in attachments."
+  "Specify an input coding-system for a text file in attachments."
   (interactive)
   (mew-attach-charset-base "icharset"))
 
@@ -621,7 +621,7 @@ on '.' in attachments."
 (defun mew-attach-gzip64 ()
   "Put the `G' mark to encode with Gzip64 in attachments. This is
 applicable only to Text/Plain and Application/Postscript since compression
-is not effective other objects. For example, JPEG is already compressed."
+is not effective for other objects. For example, JPEG is already compressed."
   (interactive)
   (if (not (mew-attach-not-line0-1-dot))
       (message "Cannot apply gzip here")
@@ -730,7 +730,7 @@ tell."
 	(mew-encode-syntax-print mew-encode-syntax)))))))
 
 (defun mew-attach-pgp-enc ()
-  "Put the `PE' mark to encrypt with PGP in attachment.
+  "Put the `PE' mark to encrypt with PGP in attachments.
 Input decrypters' addresses."
   (interactive)
   (cond
@@ -761,7 +761,7 @@ Input decrypters' addresses."
 	(mew-encode-syntax-print mew-encode-syntax)))))))
 
 (defun mew-attach-smime-sign ()
-  "Put the `PS' mark to sign with S/MIME in attachments."
+  "Put the `SS' mark to sign with S/MIME in attachments."
   (interactive)
   (cond
    ((not (mew-attach-not-line0-1-dot))
@@ -784,7 +784,7 @@ Input decrypters' addresses."
 	(mew-encode-syntax-print mew-encode-syntax)))))))
 
 (defun mew-attach-smime-enc ()
-  "Put the `SE' mark to encrypt with S/MIME in attachment.
+  "Put the `SE' mark to encrypt with S/MIME in attachments.
 Input decrypters' addresses."
   (interactive)
   (cond

@@ -225,7 +225,7 @@
       (funcall mew-highlight-x-face-function beg end)))
 
 (defvar mew-highlight-x-face-function (if mew-icon-p 'mew-highlight-x-face-original)
-  "*A function to display-Xface")
+  "*A function to display X-Face.")
 
 (defun mew-highlight-x-face-original (beg end)
   (save-excursion

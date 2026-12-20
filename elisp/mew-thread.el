@@ -18,7 +18,7 @@
 
 First pass -  Repeat the following procedure in numerical order:
 	(1.0) Pick one message from the message list.
-	(1.1) Register the current message-id: to DB.
+	(1.1) Register the current message-id: in DB.
 	(1.2) Find its parent message-id: in DB.
 	(1.3) If found, register the current message as a child of
 	      the parent.
@@ -50,12 +50,12 @@ should understand this risk."
 (defcustom mew-thread-indent-strings [" +" " +" " |" "  "]
   "*Vector of strings to be used for indentation of thread.
 
-This consists of four members; 1st member for prefixing to a child
+This consists of four members; the 1st member is for prefixing to a child
 message that is not the last one, 2nd member is for prefixing to the
 last child, 3rd and 4th members are for prefixing to grand-child thread trees,
 4th member is for the child tree of the last child message.
 
-Example1: [\" +\" \" +\" \" |\" \"  \"] makes thread view below.
+Example1: [\" +\" \" +\" \" |\" \"  \"] makes the thread view below.
 
     Message 1
      +Message 2
@@ -63,7 +63,7 @@ Example1: [\" +\" \" +\" \" |\" \"  \"] makes thread view below.
      +Message 4
        +Message 5
 
-Example2: [\"  \" \"  \" \"  \" \"  \"] makes thread view below.
+Example2: [\"  \" \"  \" \"  \" \"  \"] makes the thread view below.
 
     Message 1
       Message 2
@@ -213,7 +213,7 @@ mode or Selection."
 	(mew-summary-thread-region (point-min) (point-max) nil msg))))))
 
 (defun mew-summary-regexp-make-thread (&optional args)
-  "Make threads for messages matched to a specified regular expression."
+  "Make threads for messages matching a specified regular expression."
   (interactive "P")
   (mew-decode-syntax-delete)
   (let ((regex "") iter)
@@ -850,7 +850,7 @@ a top node, move onto the top of the previous thread."
     (beginning-of-line)))
 
 (defun mew-summary-thread-get-msglst (tree &optional add-separator)
-  "Get a list of message in the thread order specified by TREE."
+  "Get a list of messages in the thread order specified by TREE."
   (let ((tree-stack nil) (level 0) msgs me cld)
     (while tree
       (setq me (car tree))

@@ -381,7 +381,7 @@ A tag name ends with a white space, \"/\" or \">\"."
 (defun mew-html-insert-head (csp)
   "Put the UTF-8 charset and CSP at the top of the HTML in the current buffer.
 They go after <!DOCTYPE>, since anything else before it would
-put the browser into the quirks mode.  White spaces, comments and an
+put the browser into quirks mode.  Whitespace, comments and an
 XML declaration may come before <!DOCTYPE>.  A comment ends where a
 browser ends it, that is, at \"-->\" or \"--!>\", or right away at
 \"<!-->\" or \"<!--->\"; otherwise what follows \"<!--x--!>\" would
@@ -804,7 +804,7 @@ If this command is executed on the entire message, the first part
 is chosen as a target.
 
 If Content-Type of the target part is Application/Octet-Stream,
-Content-Type is automatically asked. And if it has both
+you are automatically asked for Content-Type. And if it has both
 internal and external visualization mechanisms, you are asked
 which you want to use.
 

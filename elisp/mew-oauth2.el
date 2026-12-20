@@ -67,7 +67,7 @@
   (format "oauth2-redirect-handler:%d" port))
 
 (defun mew-oauth2-setup-redirect-handler (port state)
-  "Setup OAuth2 redirect server bound to PORT and return it.
+  "Set up an OAuth2 redirect server bound to PORT and return it.
 It serves http://localhost:PORT and accepts a code with STATE only."
   (let ((server (make-network-process
 		 :name (mew-oauth2-redirect-handler-name port)

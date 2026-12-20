@@ -275,7 +275,7 @@
       (list encoded-word))))
 
 (defun mew-header-encode-split-string (str)
-  "Split STR to need-to-encode string and non-encode-string."
+  "Split STR into a need-to-encode string and a non-encode string."
   (let ((start 0) beg end ret)
     (while (string-match "\\(^\\|[ \t]+\\)[\t -~]+\\($\\|[ \t]+\\)" str start)
       (setq beg (match-beginning 0))
@@ -744,8 +744,8 @@ comma would otherwise split the address."
       (mew-xinfo-get-warning)))))
 
 (defun mew-header-decode-region (key rbeg rend &optional draftp)
-  "RFC 2047 decoding. This is liberal on the one point from RFC 2047.
-That is, each line may be more than 75."
+  "RFC 2047 decoding. This is liberal on one point compared
+with RFC 2047: each line may be longer than 75 characters."
   (setq key (capitalize key))
   (let* ((type (mew-field-type-for-decoding key)) (nl "\0"))
     (save-restriction

@@ -355,9 +355,9 @@
 ;;;
 
 (defun mew-summary-sort (&optional arg)
-  "Sort messages and list them up again.
+  "Sort messages and list them again.
 If called with '\\[universal-argument]', sort the region.
-After sorting, the cursor moves onto the beginning of the buffer
+After sorting, the cursor moves to the beginning of the buffer
 or the region. "
   (interactive "P")
   (mew-summary-only
@@ -435,7 +435,7 @@ or the region. "
      (forward-line))))
 
 (defun mew-summary-pack (&optional force)
-  "Pack messages and list them up again.
+  "Pack messages and list them again.
 After packing, the cursor stays in the current message.
 If this command is used in a remote folder,
 local cache messages are packed."

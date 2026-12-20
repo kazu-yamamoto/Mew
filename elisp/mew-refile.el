@@ -21,13 +21,13 @@
 ;;;
 
 (defvar mew-refile-msgid-alist nil
-  "Alist of message-id and folder pair")
+  "Alist of message-id and folder pairs")
 
 (defvar mew-refile-from-alist nil
-  "Alist of From: address and folder pair")
+  "Alist of From: address and folder pairs")
 
 (defvar mew-refile-last-folder nil
-  "Folder name previously you refiled")
+  "Name of the folder you previously refiled to")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -489,7 +489,7 @@ values."
 
 (defun mew-refile-folder-check (folder &optional force-to-create)
   "A function to see if FOLDER exists.
-Return t if exists or created. Otherwise, return nil."
+Return t if it exists or is created. Otherwise, return nil."
   (when (stringp folder)
     (cond
      ((mew-folder-popp  folder) nil)
@@ -599,8 +599,9 @@ the current folder as a candidate in addition to guessed folders."
   "Put the refile mark(default is `o') on this message. If already
 marked with `o', it prints where this message will be refiled. This
 can overlay other marks. When it overlays, the cursor stays on the
-message. If it marks newly, displays the next message. If executed
-with `\\[universal-argument]', it displays how the refile rules work in Message mode."
+message. If it puts a new mark, it displays the next message. If
+executed with `\\[universal-argument]', it displays how the refile
+rules work in Message mode."
   (interactive "P")
   (mew-summary-msg-or-part
    (mew-summary-refilable
@@ -833,7 +834,7 @@ refile folder."
 `mew-refile-auto-refile-skip-any-mark' is non-nil,
 any previously marked message will be skipped.
 If `\\[universal-argument]' is specified, only messages marked with
-`mew-mark-review' will be concerned."
+`mew-mark-review' are processed."
   (interactive "P")
   (mew-summary-refilable
    (mew-decode-syntax-delete)
