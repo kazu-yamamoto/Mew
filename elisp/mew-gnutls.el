@@ -14,6 +14,13 @@
 (require 'gnutls)
 (require 'nsm)
 
+(eval-when-compile
+  (declare-function mew-smtp-helo-domain "mew-config.el")
+  (declare-function mew-ssl-algorithm-priority "mew-config.el")
+  (declare-function mew-ssl-client-keycert-list "mew-config.el")
+  (declare-function mew-ssl-trustfiles "mew-config.el")
+  (declare-function mew-ssl-verify-level "mew-config.el"))
+
 (defvar mew-gnutls-min-prime-bits 2048
   "Default prime bits for GnuTLS connection.")
 

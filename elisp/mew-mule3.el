@@ -8,7 +8,8 @@
 
 (eval-when-compile
   (require 'mew-env0)
-  (require 'mew-func))
+  (require 'mew-func)
+  (declare-function mew-set-coding-priority "mew-env.el"))
 
 (eval-when-compile
   (mew-no-warning-defun charset-priority-list))
