@@ -1,6 +1,6 @@
 # Release note
 
-This is stable releases of Mew 7.1.
+This is the stable release of Mew 7.1.
 
 ## Differences between Mew 7.1 and Mew 6.11
 
@@ -322,6 +322,9 @@ security, and all Lisp files now use lexical binding.
   [#238](https://github.com/kazu-yamamoto/Mew/pull/238)
   [#261](https://github.com/kazu-yamamoto/Mew/pull/261)
   [#262](https://github.com/kazu-yamamoto/Mew/pull/262)
+  [#268](https://github.com/kazu-yamamoto/Mew/pull/268)
+  [#282](https://github.com/kazu-yamamoto/Mew/pull/282)
+  [#286](https://github.com/kazu-yamamoto/Mew/pull/286)
   [#317](https://github.com/kazu-yamamoto/Mew/pull/317)
   [#322](https://github.com/kazu-yamamoto/Mew/pull/322)
   [#323](https://github.com/kazu-yamamoto/Mew/pull/323)
