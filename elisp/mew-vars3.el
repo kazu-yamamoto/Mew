@@ -7,7 +7,8 @@
 ;;; Code:
 
 (eval-when-compile
-  (require 'mew-env))
+  (require 'mew-env)
+  (declare-function mew-alist-get-value "mew-func.el"))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

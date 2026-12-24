@@ -7,7 +7,17 @@
 ;;; Code:
 
 (eval-when-compile
-  (require 'mew-env0))
+  (require 'mew-env0)
+  (declare-function mew-assoc-equal "mew-func.el")
+  (declare-function mew-coding-system-p "mew-mule3.el")
+  (declare-function mew-cs-encode-string "mew-mule3.el")
+  (declare-function mew-dcsdb-get-charset "mew-mule3.el" t t)
+  (declare-function mew-dcsdb-get-cs "mew-mule3.el" t t)
+  (declare-function mew-ecsdb-cs-for-arg "mew-mule3.el")
+  (declare-function mew-ecsdb-get-cs "mew-mule3.el" t t)
+  (declare-function mew-ecsdb-get-cte "mew-mule3.el" t t)
+  (declare-function mew-ecsdb-get-lcs "mew-mule3.el" t t)
+  (declare-function mew-find-cs-region "mew-mule3.el"))
 
 ;;
 ;; Charset

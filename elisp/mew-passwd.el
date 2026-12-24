@@ -8,7 +8,15 @@
 
 (eval-when-compile
   (declare-function auth-source-delete "auth-source.el")
-  (declare-function auth-source-forget+ "auth-source.el"))
+  (declare-function auth-source-forget+ "auth-source.el")
+  (declare-function mew-debug "mew.el")
+  (declare-function mew-file-get-size "mew-func.el")
+  (declare-function mew-let-user-read "mew-func.el")
+  (declare-function mew-make-temp-name "mew-func.el")
+  (declare-function mew-timer "mew-env.el")
+  (declare-function mew-timing "mew-func.el")
+  (declare-function mew-warn "mew-func.el")
+  (declare-function mew-which-exec "mew-func.el"))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
