@@ -7,7 +7,7 @@
 
 #include "mew.h"
 
-private char version_message[] = "version 7.1 20261218 Mew developing team";
+private char version_message[] = "version 7.1 20261225 Mew developing team";
 
 #include <stdio.h>
 #include <stdlib.h>
