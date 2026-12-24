@@ -301,6 +301,9 @@ security, and all Lisp files now use lexical binding.
   [#389](https://github.com/kazu-yamamoto/Mew/pull/389)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
+* Native compilation no longer warns that functions are not known to be
+  defined.
+  [#403](https://github.com/kazu-yamamoto/Mew/pull/403)
 * The Japanese manual can be read with the standalone info command;
   most nodes could not be found.
   [#401](https://github.com/kazu-yamamoto/Mew/issues/401)
