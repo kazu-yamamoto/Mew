@@ -301,6 +301,9 @@ security, and all Lisp files now use lexical binding.
   [#389](https://github.com/kazu-yamamoto/Mew/pull/389)
 * mew-pinentry accepts passphrases with "%", "\" or leading spaces.
   [#297](https://github.com/kazu-yamamoto/Mew/pull/297)
+* Loading or saving passwords no longer hangs when gpg exits while other
+  processes in Emacs keep producing output.
+  [#404](https://github.com/kazu-yamamoto/Mew/pull/404)
 * Native compilation no longer warns that functions are not known to be
   defined.
   [#403](https://github.com/kazu-yamamoto/Mew/pull/403)
