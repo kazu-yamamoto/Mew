@@ -340,8 +340,17 @@ just obtained, so that the refresh token gets a new one next time."
   "Wait until gpg of PRO is done, whatever happens to other gpg."
   (condition-case nil
       (let ((inhibit-quit nil))
-	(while (not (process-get pro 'mew-passwd-done))
-	  (accept-process-output pro 0.1 nil t)))
+	;; JUST-THIS-ONE of accept-process-output is t in both loops:
+	;; otherwise, filters of other connections could call
+	;; mew-passwd-save inside another mew-passwd-save.
+
+	;; Emacs puts off the sentinel while output of other processes
+	;; is left unread, so check whether gpg is alive, too.
+	(while (and (not (process-get pro 'mew-passwd-done))
+		    (process-live-p pro))
+	  (accept-process-output pro 0.1 nil t))
+	;; the rest of the output
+	(while (accept-process-output pro 0 nil t)))
     (quit nil)))
 
 (defun mew-passwd-load ()

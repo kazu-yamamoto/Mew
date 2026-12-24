@@ -1338,6 +1338,24 @@ Another gpg finishing meanwhile used to end the wait too early."
       (delete-process other)
       (when (process-live-p pro) (delete-process pro)))))
 
+(ert-deftest mew-test-passwd-rendezvous-noisy-process ()
+  "Waiting for gpg ends even if another process keeps talking.
+Emacs does not run the sentinel of gpg then."
+  (let* ((process-connection-type nil)
+         (noisy (make-process :name "mew-test-noisy" :noquery t :filter #'ignore
+                              :command '("sh" "-c" "while :; do echo x; done")))
+         (pro (make-process :name "mew-test-gpg" :noquery t
+                            :command '("sh" "-c" "sleep 0.3; echo last")
+                            :filter (lambda (p s) (process-put p 'out s))
+                            :sentinel #'mew-passwd-sentinel)))
+    (unwind-protect
+        (progn
+          (should (with-timeout (5 nil) (mew-passwd-rendezvous pro) t))
+          (should-not (process-live-p pro))
+          (should (equal (process-get pro 'out) "last\n")))
+      (delete-process noisy)
+      (delete-process pro))))
+
 (ert-deftest mew-test-passwd-nested-load ()
   "A password asked for while the password file is loaded does not
 start another load nor use the minibuffer, which is in use."
